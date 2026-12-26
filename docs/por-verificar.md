@@ -20,15 +20,14 @@ la wifi, direcciones e identificadores, y esto es público.
 
 ## Una de 2017 a 2021
 
-Probada una de 2017 (`17_KANTM_UHD`, Tizen 3) el 24 de diciembre de 2026: **se instala con la firma de casa, arranca y va fluida**. Lo que no se
-sabe con detalle todavía:
+Probada una de 2017 (`17_KANTM_UHD`, Tizen 3) en diciembre de 2026: **se instala con la firma de casa, arranca, va fluida y se actualiza**. Lo
+que no se sabe con detalle todavía:
 
 - a. Al pulsar la casa, ¿sale la fila de abajo, con «APPS» a la izquierda de lo iluminado?
 - b. ¿Se abre la ventana al escribir el móvil 1 2 3 4 5 en la página de las apps? ¿Es como la de las nuevas, y la rellena bien?
 - c. ¿Se guarda el número al reiniciarla? En una MU6670 de 2017, alguien contó que salía vacío.
-- d. ¿Se actualiza sin quitar la anterior?
-- e. ¿Reproduce 4K, HDR y DTS?
-- f. Todo lo mismo en una de 2018 a 2021.
+- d. ¿Reproduce 4K, HDR y DTS?
+- e. Todo lo mismo en una de 2018 a 2021.
 
 ## La firma
 
