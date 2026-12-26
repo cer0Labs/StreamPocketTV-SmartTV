@@ -226,7 +226,7 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
     Screen.whichHome => Column(
       spacing: 12,
       children: [
-        for (final kind in HomeKind.values) HomeCard(kind: kind, copy: _copy, onPressed: () => _pick(() => _guide.pickHome(kind))),
+        for (final kind in HomeKind.recent) HomeCard(kind: kind, copy: _copy, onPressed: () => _pick(() => _guide.pickHome(kind))),
       ],
     ),
     Screen.boxWithPhone || Screen.boxByHand => NumberBoxes(parts: _guide.addressParts, lit: _guide.box),

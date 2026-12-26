@@ -157,6 +157,12 @@
       "buttons": ["It is lit now"],
       "aloud": "At the top of the TV there is a row of pictures. Press right on the ring of the remote until the last one. Below it says {tvApps}. When it lights up, tap: It is lit now."
     },
+    "chooseApps.row": {
+      "title": "Go to “APPS” and press the centre",
+      "body": "It is in the row at the bottom. Press left on the ring until it lights up.",
+      "buttons": ["I’m in"],
+      "aloud": "On the TV there is now a row at the bottom. Press left on the ring of the remote until the square that says Apps. When it lights up, press the centre. Then tap: I’m in."
+    },
     "chooseApps.tile": {
       "title": "Go to “APPS” and press the centre",
       "body": "It is the first square in the row of apps, on the left.",
@@ -442,9 +448,9 @@
     },
     "tooOld": {
       "title": "{app} doesn’t work on this TV",
-      "body": "It needs a Samsung from 2022 or newer.",
+      "body": "It needs a Samsung from 2017 or newer.",
       "buttons": ["Close", "Look for another TV"],
-      "aloud": "{app} doesn’t work on this TV. It needs a Samsung from 2022 or newer."
+      "aloud": "{app} doesn’t work on this TV. It needs a Samsung from 2017 or newer."
     },
     "trouble": {
       "title": "Something did not go well",
@@ -456,7 +462,7 @@
       "title": "Hold down the power button",
       "body": "Point the remote at the TV. Don’t let go even if it goes black: let go when you see letters like these.",
       "buttons": ["", "It doesn’t turn off"],
-      "aloud": "Now we’ll turn the TV off and on. Point the remote at the TV and hold down the power button: it is the red one, at the very top. Don’t let go even if the screen goes black. Let go when you see letters. Nothing gets deleted.",
+      "aloud": "Now we’ll turn the TV off and on. Point the remote at the TV and hold down the power button: it is at the very top. Don’t let go even if the screen goes black. Let go when you see letters. Nothing gets deleted.",
       "more": "Point the tip of the remote at the TV, as if it were a torch. Count slowly to ten without letting go of the button."
     },
     "turnOnTv": {

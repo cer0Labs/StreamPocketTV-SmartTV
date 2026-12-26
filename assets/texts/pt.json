@@ -157,6 +157,12 @@
       "buttons": ["Já está iluminado"],
       "aloud": "Em cima, na TV, há uma fila de desenhos. Carrega para a direita no anel do comando até ao último. Por baixo diz {tvApps}. Quando se iluminar, toca em: Já está iluminado."
     },
+    "chooseApps.row": {
+      "title": "Vai a «APPS» e carrega no centro",
+      "body": "Está na fila de baixo. Carrega para a esquerda no anel até se iluminar.",
+      "buttons": ["Já entrei"],
+      "aloud": "Na TV apareceu uma fila, em baixo. Carrega para a esquerda no anel do comando até ao quadrado que diz Apps. Quando se iluminar, carrega no centro. Depois toca em: Já entrei."
+    },
     "chooseApps.tile": {
       "title": "Vai a «APPS» e carrega no centro",
       "body": "É o primeiro quadrado da fila das aplicações, à esquerda.",
@@ -442,9 +448,9 @@
     },
     "tooOld": {
       "title": "{app} não funciona nesta TV",
-      "body": "É preciso uma Samsung de 2022 ou mais nova.",
+      "body": "É preciso uma Samsung de 2017 ou mais nova.",
       "buttons": ["Fechar", "Procurar outra TV"],
-      "aloud": "{app} não funciona nesta TV. É preciso uma Samsung de 2022 ou mais nova."
+      "aloud": "{app} não funciona nesta TV. É preciso uma Samsung de 2017 ou mais nova."
     },
     "trouble": {
       "title": "Alguma coisa não correu bem",
@@ -456,7 +462,7 @@
       "title": "Mantém carregado o botão de ligar",
       "body": "Aponta o comando para a TV. Não o largues mesmo que fique preta: larga-o quando aparecerem letras como estas.",
       "buttons": ["", "Não se desliga"],
-      "aloud": "Agora vamos desligar e ligar a TV. Aponta o comando para a TV e mantém carregado o botão de ligar: é o vermelho, o que está mais em cima. Não o largues mesmo que o ecrã fique preto. Larga-o quando aparecerem letras. Não se apaga nada.",
+      "aloud": "Agora vamos desligar e ligar a TV. Aponta o comando para a TV e mantém carregado o botão de ligar: é o que está mais em cima. Não o largues mesmo que o ecrã fique preto. Larga-o quando aparecerem letras. Não se apaga nada.",
       "more": "Aponta a ponta do comando para a TV, como se fosse uma lanterna. Conta devagar até dez sem largar o botão."
     },
     "turnOnTv": {

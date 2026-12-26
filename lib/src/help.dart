@@ -7,7 +7,7 @@ import 'theme.dart';
 import 'widgets/buttons.dart';
 
 /// La versión del instalador. Un test comprueba que es la de `pubspec.yaml`.
-const installerVersion = '1.0.0';
+const installerVersion = '1.1.1';
 
 /// Qué hace la app con los datos de quien la usa.
 final _privacy = Uri.https('github.com', '/cer0Labs/StreamPocketTV-samsung/blob/main/PRIVACY.md');

@@ -1,8 +1,7 @@
 # Lo que se sabe de estas teles
 
 Reunido en diciembre de 2026 de los manuales de Samsung, del código abierto de Tizen, de vídeos grabados en teles de verdad y de cientos
-de casos contados por gente en GitHub. **Nada de esto se ha probado aún en una tele propia**: lo que falta por comprobar está en
-[por-verificar.md](por-verificar.md).
+de casos contados por gente en GitHub. **Solo se ha probado en una tele propia, de 2017.** Lo que falta por comprobar está en [por-verificar.md](por-verificar.md).
 
 ## Qué tele es
 
@@ -10,21 +9,22 @@ de casos contados por gente en GitHub. **Nada de esto se ha probado aún en una 
 (`developerMode`) y a qué dirección deja instalar (`developerIP`). El campo `model` empieza por el año: `22_KANTSU2E_…`. Puede ser anterior
 al año de venta: hay teles vendidas en 2025 que dicen `24_`.
 
-- Hace falta Tizen 6.5, que es la de 2022. La versión exacta solo se sabe al conectar (`capability:` → `platform_version`).
+- Hace falta Tizen 3, que es la de 2017. Hasta Tizen 6 se le pone otro paquete, con la app traducida para su navegador. La versión exacta solo se sabe al conectar (`capability:` → `platform_version`).
 - Una barra de sonido Samsung contesta como una tele. Se reconoce por el modelo, que empieza por `HW-`.
 - Recién encendida puede no dar su nombre. No es motivo para descartarla.
 
-## Las tres pantallas de inicio
+## Las pantallas de inicio
 
 | | Cómo es | Quién la tiene |
 | --- | --- | --- |
 | Palabras | Tres palabras en el centro: «Para usted», «Directo», «Aplic.» | 2024 y 2025, y las de 2022 y 2023 al día |
 | Iconos | Una barra de iconos arriba; el último es Apps | 2026 |
 | Cuadro | Una fila de apps que empieza por «APPS» | 2022 y 2023 que nunca se han actualizado |
+| Fila | Una fila abajo: ajustes, fuente, buscar, «APPS» y «TV en directo», que sale iluminada | 2017, según su [manual](https://downloadcenter.samsung.com/content/UM/201801/20180123102314699/ENG_US_KTMATSCL-3.0.8.pdf). De 2018 a 2021 se da por hecho |
 
 En las dos primeras, 1 2 3 4 5 se escribe **dentro de los ajustes de las apps**, al final del todo de la página de apps: es lo que dice Samsung, y
 ahí no se conoce ningún fallo. En la propia página de apps ha ido en unas teles y en otras no. Si se baja de más se ilumina un círculo con una
-flecha; una vez hacia arriba está «Configuración de la aplicación». En la tercera se escribe en la propia página de apps.
+flecha; una vez hacia arriba está «Configuración de la aplicación». En las otras dos se escribe en la propia página de apps.
 
 El final de `model` dice si la tele se ha puesto al día: `_OS80`, `_T09` y `_T10` son Tizen 8, 9 y 10. Las que tienen `_T10` llevan el menú de 2026.
 
@@ -75,11 +75,13 @@ La única prueba de que está lista es que el puerto 26101 **salude**. Que esté
 
 | Tizen | Firma hecha con el SDK | Certificado de una cuenta de Samsung |
 | --- | --- | --- |
+| 3.0 y 4.0 (2017 y 2018) | Sí: comprobado en una de 2017 | Solo si antes se le manda `device-profile.xml`: no lo hacemos |
+| 5.0 a 6.0 (2019 a 2021) | Sí: consta en una de 2019 | Sí |
 | 6.5 (2022) | Sí, con el distribuidor de 2012 | Sí |
 | 7.0 (2023 sin actualizar) | A veces; una actualización borra la app | Sí |
 | 8.0 en adelante | No: «Invalid certificate chain» | Sí |
 
-Por eso la app de la tele ya viene firmada de casa para las de 2022, y para las demás firma el móvil.
+Por eso la app de la tele ya viene firmada de casa para las de 2017 a 2022, y para las demás firma el móvil.
 
 - **La trampa del 1 de enero de 2027.** Ese día caduca «Tizen Developers CA», quien emite el certificado de autor. La tele comprueba la firma con
   la fecha de hoy si el certificado vale hoy, y si no, con la mitad de su vida (`BaseValidator::preStep`, en `cert-svc`). Uno que acabe

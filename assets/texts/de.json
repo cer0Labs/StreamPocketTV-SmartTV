@@ -157,6 +157,12 @@
       "buttons": ["Es leuchtet"],
       "aloud": "Oben auf dem Fernseher ist eine Reihe Bilder. Drücken Sie am Ring der Fernbedienung nach rechts bis zum letzten. Darunter steht {tvApps}. Wenn es leuchtet, tippen Sie auf: Es leuchtet."
     },
+    "chooseApps.row": {
+      "title": "Gehen Sie auf „APPS“ und drücken Sie",
+      "body": "Es ist in der Reihe unten. Drücken Sie am Ring nach links, bis es leuchtet, und dann in die Mitte.",
+      "buttons": ["Ich bin drin"],
+      "aloud": "Auf dem Fernseher ist unten eine Reihe erschienen. Drücken Sie am Ring der Fernbedienung nach links bis zu dem Kästchen, auf dem Apps steht. Wenn es leuchtet, drücken Sie in die Mitte. Tippen Sie dann auf: Ich bin drin."
+    },
     "chooseApps.tile": {
       "title": "Gehen Sie auf „APPS“ und drücken Sie",
       "body": "Es ist das erste Kästchen in der Reihe der Apps, ganz links. Drücken Sie in die Mitte vom Ring.",
@@ -442,9 +448,9 @@
     },
     "tooOld": {
       "title": "{app} geht auf diesem Fernseher nicht",
-      "body": "Es muss ein Samsung von 2022 oder neuer sein.",
+      "body": "Es muss ein Samsung von 2017 oder neuer sein.",
       "buttons": ["Schließen", "Anderen Fernseher suchen"],
-      "aloud": "{app} geht auf diesem Fernseher nicht. Es muss ein Samsung von 2022 oder neuer sein."
+      "aloud": "{app} geht auf diesem Fernseher nicht. Es muss ein Samsung von 2017 oder neuer sein."
     },
     "trouble": {
       "title": "Etwas hat nicht geklappt",
@@ -456,7 +462,7 @@
       "title": "Halten Sie den Einschaltknopf gedrückt",
       "body": "Zeigen Sie mit der Fernbedienung auf den Fernseher. Nicht loslassen, auch wenn er schwarz wird: erst, wenn solche Buchstaben kommen.",
       "buttons": ["", "Er geht nicht aus"],
-      "aloud": "Jetzt schalten wir den Fernseher aus und wieder ein. Zeigen Sie mit der Fernbedienung auf den Fernseher und halten Sie den Einschaltknopf gedrückt: Es ist der rote, ganz oben. Lassen Sie nicht los, auch wenn der Bildschirm schwarz wird. Lassen Sie los, wenn Buchstaben kommen. Es wird nichts gelöscht.",
+      "aloud": "Jetzt schalten wir den Fernseher aus und wieder ein. Zeigen Sie mit der Fernbedienung auf den Fernseher und halten Sie den Einschaltknopf gedrückt: Er ist ganz oben. Lassen Sie nicht los, auch wenn der Bildschirm schwarz wird. Lassen Sie los, wenn Buchstaben kommen. Es wird nichts gelöscht.",
       "more": "Zeigen Sie mit der Spitze der Fernbedienung auf den Fernseher, wie mit einer Taschenlampe. Zählen Sie langsam bis zehn, ohne den Knopf loszulassen."
     },
     "turnOnTv": {

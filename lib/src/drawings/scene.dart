@@ -70,8 +70,8 @@ class Scene extends StatelessWidget {
 
   String _tv(String name) => copy.tv(name);
 
-  /// Lo que pone arriba donde se escribe 1 2 3 4 5. En el menú antiguo es la misma página de las apps.
-  String get _appsTitle => _tv(guide.home == HomeKind.tile ? 'apps' : 'settings');
+  /// Lo que pone arriba donde se escribe 1 2 3 4 5. En los menús antiguos es la misma página de las apps.
+  String get _appsTitle => _tv(guide.home.writesInApps ? 'apps' : 'settings');
 
   Widget _draw(Screen screen, double glow) => switch (screen) {
     Screen.welcome || Screen.resume || Screen.newVersion => _Pair(
@@ -95,7 +95,11 @@ class Scene extends StatelessWidget {
     Screen.pressHome => _Pair(tv: _home(guide.home, 0, isLit: false), button: RemoteButton.home, glow: glow),
     Screen.chooseApps => _Pair(
       tv: _home(guide.home, glow),
-      button: guide.home == HomeKind.tile ? RemoteButton.ok : RemoteButton.right,
+      button: switch (guide.home) {
+        HomeKind.tile => RemoteButton.ok,
+        HomeKind.row => RemoteButton.left,
+        HomeKind.words || HomeKind.icons => RemoteButton.right,
+      },
       glow: glow,
     ),
     // Primero hacia abajo, y luego una hacia arriba.
@@ -146,7 +150,7 @@ class Scene extends StatelessWidget {
     Screen.turnOff => _Pair(
       // Se ve encendida, se pone negra y salen las letras: ahí se suelta, y así se queda el dibujo al pararse.
       tv: glow < 0.12
-          ? _home(HomeKind.words, 0, isLit: false)
+          ? _home(guide.home, 0, isLit: false)
           : glow < 0.34
           ? const BlackScreen()
           : const StartingScreen(),

@@ -81,7 +81,7 @@ class HomeCard extends StatelessWidget {
             copy.fixed(switch (kind) {
               HomeKind.words => 'whichWords',
               HomeKind.icons => 'whichIcons',
-              HomeKind.tile => 'whichTile',
+              HomeKind.tile || HomeKind.row => 'whichTile',
             }),
             style: const TextStyle(fontSize: 21, height: 1.2, fontWeight: FontWeight.w700, color: Palette.ink),
           ),

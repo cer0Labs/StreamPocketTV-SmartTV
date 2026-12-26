@@ -1,13 +1,14 @@
-/// Trae la app de la tele para compilar el instalador con ella dentro, y la firma para las teles de 2022:
+/// Trae la app de la tele para compilar el instalador con ella dentro, y la firma para las teles de 2017 a 2022:
 ///
-///     dart run tool/bring_app.dart [camino/StreamPocketTV.wgt] [--keys carpeta]
+///     dart run tool/bring_app.dart [carpeta] [--keys carpeta]
 ///
-/// Sin camino, coge la del proyecto de al lado, que la hace con `npm run wgt`. Sin carpeta, busca las claves en `tizen`, junto a la
+/// Son dos paquetes, el normal y el de las teles de 2017 a 2021. Sin carpeta, los coge del proyecto de al lado, que los hace con
+/// `npm run wgt` y `npm run antiguas:wgt`. Sin la de las claves, las busca en `tizen`, junto a la
 /// clave de Android que dice `android/key.properties`. Son cuatro ficheros que no están en el repositorio: `author.key.pem`,
 /// `author.chain.pem`, `distributor.key.pem` y `distributor.chain.pem` (en README.md se explica de dónde salen).
 ///
 /// Las teles de 2023 en adelante no admiten esa firma: para ellas firma el móvil, con la cuenta de Samsung del usuario. Sin las
-/// claves se puede compilar igual, pero entonces harán falta esa cuenta y esa firma también en las de 2022.
+/// claves se puede compilar igual, pero entonces harán falta esa cuenta y esa firma también en las demás.
 library;
 
 import 'dart:io';
@@ -26,20 +27,31 @@ void main(List<String> arguments) {
     for (final (index, argument) in arguments.indexed)
       if (index != at && index != at + 1 || at < 0) argument,
   ];
-  final from = File(paths.firstOrNull ?? '../StreamPocketTV-tizen/build/sin-firmar/StreamPocketTV.wgt');
-  if (!from.existsSync()) _stop('No está ${from.path}. Hazlo antes con «npm run wgt» en StreamPocketTV-tizen.');
-
-  var package = TvPackage.read(from.readAsBytesSync());
-  if (package.appId != _appId) _stop('Es otra app: ${package.appId}');
-  if (keys.existsSync()) {
-    package = TvPackage.read(
-      signPackage(package.bytes, SigningProfile(author: _signer(keys, 'author'), distributor: _signer(keys, 'distributor'))),
-    );
+  final from = paths.firstOrNull ?? '../StreamPocketTV-tizen/build/sin-firmar';
+  final packages = [
+    for (final (name, script) in const [('StreamPocketTV.wgt', 'wgt'), ('StreamPocketTV-2017.wgt', 'antiguas:wgt')])
+      (name: name, package: _bring(File('$from/$name'), script, keys)),
+  ];
+  if (packages.map((each) => each.package.version).toSet().length > 1) _stop('Los dos paquetes tienen que ser de la misma versión');
+  if (compareVersions(packages.last.package.requiredTizen, '3.0') > 0) _stop('El de las teles antiguas pide una tele más nueva');
+  for (final (:name, :package) in packages) {
+    File('assets/tv/$name').writeAsBytesSync(package.bytes);
+    stdout.writeln('$name: versión ${package.version}, desde Tizen ${package.requiredTizen} (${package.bytes.length ~/ 1024} KB).');
   }
-  File('assets/tv/StreamPocketTV.wgt').writeAsBytesSync(package.bytes);
   stdout.writeln(
-    'Copiada la versión ${package.version}, que necesita Tizen ${package.requiredTizen} (${package.bytes.length ~/ 1024} KB). '
-    '${package.isSigned ? 'Va firmada para las teles de 2022.' : 'SIN FIRMAR: no están las claves. Todas las teles pedirán una cuenta de Samsung.'}',
+    keys.existsSync()
+        ? 'Van firmados para las teles de 2017 a 2022.'
+        : 'SIN FIRMAR: no están las claves. Todas las teles pedirán una cuenta de Samsung.',
+  );
+}
+
+TvPackage _bring(File from, String script, Directory keys) {
+  if (!from.existsSync()) _stop('No está ${from.path}. Hazlo antes con «npm run $script» en StreamPocketTV-tizen.');
+  final package = TvPackage.read(from.readAsBytesSync());
+  if (package.appId != _appId) _stop('Es otra app: ${package.appId}');
+  if (!keys.existsSync()) return package;
+  return TvPackage.read(
+    signPackage(package.bytes, SigningProfile(author: _signer(keys, 'author'), distributor: _signer(keys, 'distributor'))),
   );
 }
 

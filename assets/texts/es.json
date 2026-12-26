@@ -157,6 +157,12 @@
       "buttons": ["Ya está iluminado"],
       "aloud": "Arriba en la tele hay unos dibujos en fila. Pulsa a la derecha en el aro del mando hasta el último. Debajo pone {tvApps}. Cuando se ilumine, toca: Ya está iluminado."
     },
+    "chooseApps.row": {
+      "title": "Ponte en «APPS» y pulsa en el centro",
+      "body": "Está en la fila de abajo. Pulsa a la izquierda en el aro hasta que se ilumine.",
+      "buttons": ["Ya he entrado"],
+      "aloud": "En la tele ha salido una fila, abajo. Pulsa a la izquierda en el aro del mando hasta el cuadro que pone Apps. Cuando se ilumine, pulsa en el centro. Luego toca: Ya he entrado."
+    },
     "chooseApps.tile": {
       "title": "Ponte en «APPS» y pulsa en el centro",
       "body": "Es el primer cuadro de la fila de las aplicaciones, a la izquierda.",
@@ -442,9 +448,9 @@
     },
     "tooOld": {
       "title": "{app} no funciona en esta tele",
-      "body": "Hace falta una Samsung de 2022 o más nueva.",
+      "body": "Hace falta una Samsung de 2017 o más nueva.",
       "buttons": ["Cerrar", "Buscar otra tele"],
-      "aloud": "{app} no funciona en esta tele. Hace falta una Samsung de 2022 o más nueva."
+      "aloud": "{app} no funciona en esta tele. Hace falta una Samsung de 2017 o más nueva."
     },
     "trouble": {
       "title": "Algo no ha salido bien",
@@ -456,7 +462,7 @@
       "title": "Deja pulsado el botón de encender",
       "body": "Apunta con el mando a la tele. No lo sueltes aunque se ponga negra: suéltalo cuando salgan letras como estas.",
       "buttons": ["", "No se apaga"],
-      "aloud": "Ahora vamos a apagar y encender la tele. Apunta a la tele con el mando y deja pulsado el botón de encender: es el rojo, arriba del todo. No lo sueltes aunque la pantalla se ponga negra. Suéltalo cuando salgan letras. No se borra nada.",
+      "aloud": "Ahora vamos a apagar y encender la tele. Apunta a la tele con el mando y deja pulsado el botón de encender: está arriba del todo. No lo sueltes aunque la pantalla se ponga negra. Suéltalo cuando salgan letras. No se borra nada.",
       "more": "Apunta con la punta del mando a la tele, como si fuera una linterna. Cuenta despacio hasta diez sin soltar el botón."
     },
     "turnOnTv": {

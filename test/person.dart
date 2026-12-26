@@ -42,30 +42,38 @@ final _sdk = FakeSdk();
 final _homeKey = RsaKey.generate();
 
 /// StreamPocketTV, sin nada dentro. Firmada, salvo que se diga lo contrario.
-Uint8List tvPackage(String version, {String id = TvAppSource.appId, bool isSigned = true, RsaKey? key}) {
-  final package = _package(version, id);
+Uint8List tvPackage(String version, {String id = TvAppSource.appId, bool isSigned = true, RsaKey? key, String tizen = '6.5'}) {
+  final package = _package(version, id, tizen);
   return isSigned ? signPackage(package, _sdk.profile(key ?? _homeKey)) : package;
 }
 
-Uint8List _package(String version, String id) => zip([
+Uint8List _package(String version, String id, String tizen) => zip([
   (
     name: 'config.xml',
     content: Uint8List.fromList(
-      '<widget version="$version" id="x"><tizen:application id="$id" package="${id.split('.').first}" required_version="6.5"/></widget>'
+      '<widget version="$version" id="x"><tizen:application id="$id" package="${id.split('.').first}" required_version="$tizen"/></widget>'
           .codeUnits,
     ),
   ),
   (name: 'index.html', content: Uint8List.fromList('<title>x</title>'.codeUnits)),
 ]);
 
-/// Los ficheros que lleva dentro el instalador.
+/// Los ficheros que lleva dentro el instalador: la app y, si se le da, la de las teles antiguas.
 class FakeBundle extends CachingAssetBundle {
-  FakeBundle(this.package);
+  FakeBundle(this.package, [this.oldPackage]);
 
   final Uint8List? package;
+  final Uint8List? oldPackage;
 
   @override
-  Future<ByteData> load(String key) async => ByteData.sublistView(package ?? (throw FlutterError('No está $key')));
+  Future<ByteData> load(String key) async {
+    final wanted = switch (key) {
+      'assets/tv/StreamPocketTV.wgt' => package,
+      'assets/tv/StreamPocketTV-2017.wgt' => oldPackage,
+      _ => null,
+    };
+    return ByteData.sublistView(wanted ?? (throw FlutterError('No está $key')));
+  }
 }
 
 /// Un móvil de mentira.
@@ -167,15 +175,17 @@ class House {
   final TvPorts _ports;
   final _guides = <Guide>[];
 
-  /// Abre el instalador, que lleva dentro la versión [bundled] de la app.
-  Future<Guide> openGuide({String? bundled = '0.1.0', Pace? pace, bool isSigned = true}) async {
+  /// Abre el instalador, que lleva dentro la versión [bundled] de la app, y la [oldBundled] para teles antiguas si es otra.
+  Future<Guide> openGuide({String? bundled = '0.1.0', String? oldBundled, Pace? pace, bool isSigned = true}) async {
     final guide = Guide(
       phone: phone,
       store: await Store.open(folder),
       source: TvAppSource(
         folder: folder,
         releases: Uri.parse('http://127.0.0.1:1/'),
-        bundle: FakeBundle(bundled == null ? null : tvPackage(bundled, isSigned: isSigned)),
+        bundle: bundled == null
+            ? FakeBundle(null)
+            : FakeBundle(tvPackage(bundled, isSigned: isSigned), tvPackage(oldBundled ?? bundled, isSigned: isSigned, tizen: '3.0')),
       ),
       samsung: SamsungCertificates(server: samsung.address, issuers: samsung.issuers, retryPause: Duration.zero),
       remote: (host, pass) => TvRemote(host, pass: pass, port: tv.remotePort!),
@@ -266,6 +276,12 @@ class Person {
         guide.answer(0);
       case Screen.whichHome:
         guide.pickHome(HomeKind.words);
+      case Screen.chooseApps when menu.isOld:
+        while (!menu.isAppsLit) {
+          press('LEFT');
+        }
+        press('ENTER');
+        guide.answer(0);
       case Screen.chooseApps:
         press('RIGHT RIGHT');
         guide.answer(0);

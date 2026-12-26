@@ -75,7 +75,7 @@ typedef RemoteMaker = TvRemote Function(String host, String pass);
 /// Los puertos de la tele. Solo cambian en los tests.
 typedef TvPorts = ({int info, int install});
 
-/// Las tres clases de pantalla de inicio que hay en las teles de 2022 en adelante.
+/// Las clases de pantalla de inicio que hay.
 enum HomeKind {
   /// Tres palabras en el centro: «Para usted», «Directo» y «Aplic.». Teles de 2022 a 2025 al día.
   words,
@@ -85,6 +85,15 @@ enum HomeKind {
 
   /// Una fila de apps que empieza por «APPS». Teles de 2022 y 2023 que nunca se han actualizado.
   tile,
+
+  /// Una fila abajo, con «APPS» a la izquierda de «TV en directo». Teles de 2017 a 2021, y de otras no: por eso no se pregunta.
+  row;
+
+  /// Las que puede tener una tele de 2022 en adelante.
+  static const recent = [words, icons, tile];
+
+  /// Si 1 2 3 4 5 se escribe en la propia página de las apps, y no en sus ajustes.
+  bool get writesInApps => this == tile || this == row;
 }
 
 /// La guía: en qué pantalla se está y a cuál se va. No sabe nada de cómo se pintan.
@@ -122,7 +131,7 @@ class Guide extends ChangeNotifier {
   /// Las pantallas por las que se ha pasado, para poder volver.
   final _past = <Screen>[];
 
-  Future<TvPackage?>? _latest;
+  final _latest = <TvApp, Future<TvPackage?>>{};
   Future<Wallet>? _wallet;
   TvRemote? _remote;
   TvInstaller? _installer;
@@ -237,21 +246,31 @@ class Guide extends ChangeNotifier {
   void open() => _start(_open());
 
   Future<void> _open() async {
-    final latest = _latest = source.latest();
+    _latest.clear();
     final finished = store.tvs.where((tv) => tv.version.isNotEmpty).toList();
+    // Descargarla tarda: se va haciendo mientras la persona lee.
+    for (final app in {TvApp.current, ...finished.map((tv) => tv.app)}) {
+      _latestFor(app).ignore();
+    }
     if (finished.isEmpty) return _go(store.tvs.isEmpty ? Screen.welcome : Screen.resume);
     _go(Screen.looking);
     final isHere = _stay();
-    final package = await latest;
+    final versions = {for (final app in finished.map((tv) => tv.app).toSet()) app: (await _latestFor(app))?.version};
+    String latestOf(KnownTv tv) => versions[tv.app] ?? tv.version;
     final gone = await _firstWithout(finished);
     if (!isHere()) return;
-    _version = package?.version ?? finished.first.version;
-    final old = finished.where((tv) => compareVersions(_version, tv.version) > 0).firstOrNull;
-    _known = gone ?? old ?? finished.first;
+    final old = finished.where((tv) => compareVersions(latestOf(tv), tv.version) > 0).firstOrNull;
+    final known = _known = gone ?? old ?? finished.first;
+    _version = latestOf(known);
     if (gone != null) return _go(Screen.appGone);
     if (old != null) return _go(Screen.newVersion);
     _go(hasUnfinished ? Screen.resume : Screen.upToDate);
   }
+
+  Future<TvPackage?> _latestFor(TvApp app) => _latest[app] ??= source.latest(app);
+
+  /// El paquete que le va a la tele elegida.
+  TvApp get _app => TvApp.forTv(year: _tv?.year, tizen: _tizen);
 
   /// La primera de [tvs] que dice que ya no tiene la app: las actualizaciones grandes la borran. Si no contesta, se supone que sí está.
   Future<KnownTv?> _firstWithout(List<KnownTv> tvs) async {
@@ -328,9 +347,9 @@ class Guide extends ChangeNotifier {
         // Si el menú ya estaba abierto, el botón de la casa lo ha cerrado: a la segunda se abre.
         _go(_driveTries < 2 ? Screen.opening : Screen.pressHome);
       case (Screen.pressHome, _):
-        _go(_home == HomeKind.icons ? Screen.chooseApps : Screen.whichHome);
+        _go(_home == HomeKind.icons || _home == HomeKind.row ? Screen.chooseApps : Screen.whichHome);
       case (Screen.chooseApps, _):
-        _home == HomeKind.tile ? _typeCode() : _go(Screen.chooseSettings);
+        _home.writesInApps ? _typeCode() : _go(Screen.chooseSettings);
       case (Screen.chooseSettings, 0):
         _typeCode();
       case (Screen.chooseSettings, _):
@@ -546,17 +565,19 @@ class Guide extends ChangeNotifier {
 
   Future<void> _choose(TvInfo tv) async {
     _tv = tv;
-    if (tv.year case final year? when year < 2022) return _go(Screen.tooOld);
+    if (tv.year case final year? when year < 2017) return _go(Screen.tooOld);
     // Hacer la clave tarda unos segundos: se va haciendo mientras la persona prepara la tele.
     if ((tv.year ?? 2023) >= 2023) _openWallet().ignore();
     if (tv.id != _lastId) {
       // Otra tele: lo que se llevaba contado era de la anterior.
       _unplugTries = _sleepTries = _permissionTries = _offlineTries = _lostTries = _certificateTries = 0;
       _isReversed = _mustRestart = false;
+      _tizen = '';
       _lastId = tv.id;
     }
-    final known = store.tv(tv.id);
-    await store.rememberTv(known?.copyWith(host: tv.host, name: tv.name) ?? KnownTv(id: tv.id, host: tv.host, name: tv.name));
+    _latestFor(_app).ignore();
+    final known = store.tv(tv.id) ?? KnownTv(id: tv.id, host: tv.host, name: tv.name);
+    await store.rememberTv(known.copyWith(host: tv.host, name: tv.name, app: _app));
     await _closeTv();
     await _decide();
   }
@@ -629,7 +650,7 @@ class Guide extends ChangeNotifier {
     final isHere = _stay();
     final there = await TvInfo.versionOf(_tv!.host, _appIdOf(store.tv(_tv!.id)!), port: ports.info) ?? '';
     if (!isHere() || there.isEmpty) return false;
-    final package = await (_latest ??= source.latest());
+    final package = await _latestFor(_app);
     if (!isHere() || package == null || compareVersions(there, package.version) < 0) return false;
     _version = there;
     await _remember((known) => known.copyWith(version: there));
@@ -680,7 +701,11 @@ class Guide extends ChangeNotifier {
   Future<void> _prepare() async {
     _allowTries = _driveTries = _codeTries = _compareTries = 0;
     _isFilledByPhone = _isConfirmed = false;
-    _home = _tv!.hasIconMenu ? HomeKind.icons : HomeKind.words;
+    _home = switch (_tv!) {
+      TvInfo(year: final year?) when year < 2022 => HomeKind.row,
+      TvInfo(hasIconMenu: true) => HomeKind.icons,
+      _ => HomeKind.words,
+    };
     final pass = store.tv(_tv!.id)?.pass ?? '';
     if (!usesPhone && pass.isNotEmpty) {
       // La tele ya dejó pasar a este móvil: no suele volver a preguntar.
@@ -960,13 +985,14 @@ class Guide extends ChangeNotifier {
     final isHere = _stay();
     try {
       await phone.useWifi(true);
-      final latest = await (_latest ??= source.latest());
-      if (!isHere()) return;
-      if (latest == null) return _fail('El instalador no lleva ninguna app dentro');
-      _version = latest.version;
       final details = await _tvInstaller.readDetails();
       _tizen = details.tizen;
       _deviceId = details.id;
+      final latest = await _latestFor(_app);
+      if (!isHere()) return;
+      if (latest == null) return _fail('El instalador no lleva la app para esta tele');
+      _version = latest.version;
+      await _remember((known) => known.copyWith(app: _app));
       if (!isHere()) return;
       if (details.tizen.isNotEmpty && compareVersions(details.tizen, latest.requiredTizen) < 0) return _go(Screen.tooOld);
       final package = _packageFor(latest);
@@ -997,6 +1023,10 @@ class Guide extends ChangeNotifier {
 
   /// Hasta Tizen 6.5, que es de 2022, vale la firma que ya trae la app. Desde Tizen 7, solo la de una cuenta de Samsung.
   bool _needsAccount(String tizen) => tizen.isEmpty ? (_tv?.year ?? 2023) >= 2023 : compareVersions(tizen, '7.0') >= 0;
+
+  /// Las de 2017 y 2018 (Tizen 3 y 4) no se fían de un certificado de Samsung si antes no se les manda un fichero suyo, que el
+  /// instalador no tiene: pedir la cuenta no serviría de nada.
+  bool get _takesAccount => compareVersions(_tizen, '4.0') > 0;
 
   /// La app con el identificador que le toca a esta tele.
   TvPackage _packageFor(TvPackage package) {
@@ -1036,6 +1066,7 @@ class Guide extends ChangeNotifier {
     switch (report.failure) {
       case InstallFailure.untrusted || InstallFailure.expired || InstallFailure.tooSoon when profile == null:
         // No le vale la firma que trae: con una cuenta de Samsung, sí.
+        if (!_takesAccount) return _go(Screen.trouble);
         await _remember((known) => known.copyWith(usesAccount: true));
         await _install();
       case InstallFailure.untrusted when _certificateTries++ == 0:
@@ -1108,7 +1139,7 @@ class Guide extends ChangeNotifier {
     _go(Screen.preparing);
     final isHere = _stay();
     try {
-      final isGone = await _tvInstaller.remove(_packageFor((await _latest)!).appId);
+      final isGone = await _tvInstaller.remove(_appIdOf(store.tv(_tv!.id)!));
       if (!isHere()) return;
       if (isGone) return await _install();
       _deletesOwn = true;

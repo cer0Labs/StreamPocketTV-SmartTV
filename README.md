@@ -1,9 +1,9 @@
 # StreamPocketTV para teles Samsung
 
-Una app de móvil que pone StreamPocketTV en una tele Samsung de 2022 o más nueva, paso a paso y sin saber de tecnología. Es gratis y de
+Una app de móvil que pone StreamPocketTV en una tele Samsung de 2017 o más nueva, paso a paso y sin saber de tecnología. Es gratis y de
 código abierto.
 
-*A phone app that installs StreamPocketTV on a Samsung TV (2022 or newer), one step at a time, for people with no technical knowledge.
+*A phone app that installs StreamPocketTV on a Samsung TV (2017 or newer), one step at a time, for people with no technical knowledge.
 [English summary below](#in-english).*
 
 ![Cuatro pasos de la app](docs/pantallas.png)
@@ -45,22 +45,24 @@ dart run tool/bring_app.dart        # mete dentro la app de la tele
 flutter build apk --release --target-platform android-arm,android-arm64
 ```
 
-La app de la tele (`StreamPocketTV.wgt`) es de código cerrado y no está aquí. Sin ella, el instalador compila y se pueden pasar todas las pruebas,
+La app de la tele (`StreamPocketTV.wgt` y, para las de 2017 a 2021, `StreamPocketTV-2017.wgt`) es de código cerrado y no está aquí. Sin ella, el instalador compila y se pueden pasar todas las pruebas,
 pero no tiene nada que instalar.
 
 Hay dos claves que no se suben nunca:
 
 - La de Android, que dice `android/key.properties`. Sin ella, el APK va firmado con la de depuración: vale para probar, no para repartirlo.
-- La de autor de la app de la tele. `tool/bring_app.dart` la usa para firmarla para las teles de 2022. Cómo se hace, en
+- La de autor de la app de la tele. `tool/bring_app.dart` la usa para firmarla para las teles de 2017 a 2022. Cómo se hace, en
   [docs/teles-samsung.md](docs/teles-samsung.md#firmar).
 
 ### Publicar una versión
 
-En **cada** publicación de GitHub, aunque solo cambie el instalador, van dos ficheros:
+En **cada** publicación de GitHub, aunque solo cambie el instalador, van tres ficheros:
 
 1. El APK.
 2. `assets/tv/StreamPocketTV.wgt`, **ya firmado** por `tool/bring_app.dart`, con el nombre `StreamPocketTV-<versión>.wgt`: es lo que se descargan los
    móviles que ya tienen el instalador. Solo lo aceptan si lo firmó la misma clave que el que llevan dentro.
+3. `assets/tv/StreamPocketTV-2017.wgt`, con el nombre `StreamPocketTV-2017-<versión>.wgt`: lo mismo, para las teles de 2017 a 2021. Los dos, siempre
+   de la misma versión.
 
 Tiene que ser una publicación normal: las marcadas como «pre-release» no las ven.
 
@@ -70,6 +72,8 @@ Tiene que ser una publicación normal: las marcadas como «pre-release» no las 
 cd packages/samsung_tv
 dart run bin/fake_tv.dart --tizen 6.5 --phone 10.0.2.15
 ```
+
+Con `--tizen 3.0` es una tele de 2017, con su menú.
 
 Enciende una tele de mentira que un emulador de Android encuentra solo. Se maneja desde <http://localhost:8099>. Con `--tizen 7.0` o más, la app
 pide una cuenta de Samsung de verdad.

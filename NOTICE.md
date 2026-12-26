@@ -32,7 +32,7 @@ cada programador: «Samsung VD Author CA» y «VD DEVELOPER Public CA Class». L
 > used by the certificate manager to build TV signing profiles. Copyright Samsung Electronics Co., Ltd.
 
 Del SDK de Tizen no va ninguna clave ni herramienta, ni en el repositorio ni en la app, porque su licencia no deja repartirlo. La app de la
-tele se firma en el PC de quien la hace para las teles de 2022, y lleva dentro los certificados públicos que forman parte de esa firma. Para las
+tele se firma en el PC de quien la hace para las teles de 2017 a 2022, y lleva dentro los certificados públicos que forman parte de esa firma. Para las
 demás teles firma el móvil, con el certificado que Samsung le da a su dueño.
 
 ## Bibliotecas

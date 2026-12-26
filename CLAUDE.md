@@ -2,7 +2,8 @@ Instalador de StreamPocketTV para teles Samsung: una app de móvil (Flutter; And
 aunque sea mayor y no sepa de tecnología. Eso manda sobre todo lo demás.
 
 Los otros proyectos, al lado de este:
-- `../StreamPocketTV-tizen` hace la app de la tele. Su `npm run wgt` deja el paquete que se mete aquí con `dart run tool/bring_app.dart`.
+- `../StreamPocketTV-tizen` hace la app de la tele. Su `npm run wgt` y su `npm run antiguas:wgt` (teles de 2017 a 2021) dejan los dos
+  paquetes que se meten aquí con `dart run tool/bring_app.dart`. Van siempre a la vez y con la misma versión.
 - Esa app es de código cerrado y este repositorio es público: el `.wgt` no entra nunca en git. Sí se adjunta, ya firmado, a cada publicación de
   GitHub: cómo, en README.md, «Publicar una versión».
 
@@ -38,6 +39,7 @@ Trampas ya encontradas:
   (`authorOf`): cambiar cómo se escribe la firma dejaría sin actualizaciones a los instaladores que ya hay.
 - Una guía que falla a la primera se nota; la que falla a la segunda deja a la gente dando vueltas. Cada «no» tiene que llevar a otro sitio.
 - Con la pantalla apagada, Android corta las conexiones a los pocos segundos: por eso no se deja apagar.
+- Comprobar la firma del paquete cuesta segundos en un móvil lento: fuera del hilo principal, o la pantalla se queda parada.
 - `flutter test` tarda: los tests de la guía van en varios ficheros para que se pasen a la vez.
 
 Licencias: solo se puede tomar código MIT, BSD o Apache. Apps2Samsung es MIT hasta la 3.2.1 incluida; las siguientes son GPL y no se abren ni

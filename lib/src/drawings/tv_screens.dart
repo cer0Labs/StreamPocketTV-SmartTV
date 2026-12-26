@@ -50,6 +50,7 @@ class HomeScreen extends StatelessWidget {
       HomeKind.words => _words(),
       HomeKind.icons => _icons(),
       HomeKind.tile => _tile(),
+      HomeKind.row => _row(),
     },
   );
 
@@ -163,6 +164,41 @@ class HomeScreen extends StatelessWidget {
             _Strip(colors: _shows, width: 112, height: 70),
             SizedBox(height: 16),
             _Strip(colors: _apps, width: 50, height: 50, radius: 18),
+          ],
+        ),
+      ),
+    ],
+  );
+
+  /// Sobre lo que se esté viendo, una fila abajo: los ajustes, la fuente, la búsqueda, «APPS», la tele en directo y las apps.
+  Widget _row() => Column(
+    children: [
+      const Spacer(),
+      Container(
+        height: 104,
+        color: const Color(0xCC0B1220),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(
+          spacing: 10,
+          children: [
+            for (final icon in const [Icons.settings, Icons.input_rounded, Icons.search]) Icon(icon, size: 26, color: Colors.white),
+            Spotlight(
+              glow: glow,
+              isOn: isLit,
+              child: Container(
+                width: 84,
+                height: 66,
+                decoration: BoxDecoration(color: isLit ? Colors.white : const Color(0xFF2B3A55), borderRadius: BorderRadius.circular(6)),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.apps_rounded, size: 26, color: isLit ? Palette.navy : Colors.white),
+                    Text('APPS', style: tvText(18, color: isLit ? Palette.navy : Colors.white)),
+                  ],
+                ),
+              ),
+            ),
+            const Expanded(child: _Strip(colors: _apps, width: 84, height: 66)),
           ],
         ),
       ),

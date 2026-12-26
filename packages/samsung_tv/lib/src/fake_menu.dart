@@ -3,13 +3,13 @@ enum FakePlace {
   /// Viendo un canal.
   channel,
 
-  /// El menú de inicio, con las tres palabras del centro.
+  /// El menú de inicio: las tres palabras del centro o, en las antiguas, la fila de abajo.
   home,
 
   /// La página de las apps, en alguna de sus filas.
   apps,
 
-  /// Los ajustes de las apps: una fila de apps grandes.
+  /// Los ajustes de las apps: una fila de apps grandes. En las antiguas, la propia página de las apps.
   settings,
 
   /// La ventana del modo desarrollador.
@@ -21,7 +21,15 @@ enum FakePlace {
 
 /// Lo que se ve en una tele Samsung de 2022 a 2025 al día y cómo responde al mando, según las grabaciones que hay de teles de verdad.
 class FakeMenu {
-  FakeMenu({required this.onAccept});
+  FakeMenu({required this.onAccept, this.isOld = false});
+
+  /// Si es de 2017 a 2021. Según su manual, la casa abre una fila abajo con «TV en directo» iluminado, y a su izquierda están, por
+  /// este orden, los ajustes, la fuente, la búsqueda y «APPS». Los números se escriben en la página de las apps.
+  final bool isOld;
+  static const _liveTv = 4;
+
+  /// Si está iluminado el cuadro «APPS» de una antigua.
+  bool get isAppsLit => isOld && place == FakePlace.home && word == _liveTv - 1;
 
   /// Lo que pasa al aceptar la ventana: el modo y las cuatro casillas.
   final void Function(bool isOn, List<String> boxes) onAccept;
@@ -62,7 +70,8 @@ class FakeMenu {
     if (key == 'KEY_HOME') {
       // Con el menú ya abierto, lo cierra.
       place = place == FakePlace.home ? FakePlace.channel : FakePlace.home;
-      word = row = 0;
+      row = 0;
+      word = isOld ? _liveTv : 0;
       return;
     }
     final digit = RegExp(r'^KEY_(\d)$').firstMatch(key)?.group(1);
@@ -82,6 +91,7 @@ class FakeMenu {
   }
 
   void _move(String key) {
+    if (isOld) return _moveInRow(key);
     switch (key) {
       case 'KEY_RIGHT' when row == 0 && word < words - 1:
         word++;
@@ -94,6 +104,18 @@ class FakeMenu {
         row--;
         if (row == 0) place = FakePlace.home;
       case 'KEY_ENTER' when isSettingsLit:
+        place = FakePlace.settings;
+        _typed = '';
+    }
+  }
+
+  void _moveInRow(String key) {
+    switch (key) {
+      case 'KEY_LEFT' when word > 0:
+        word--;
+      case 'KEY_RIGHT' when word < 12:
+        word++;
+      case 'KEY_ENTER' when isAppsLit:
         place = FakePlace.settings;
         _typed = '';
     }

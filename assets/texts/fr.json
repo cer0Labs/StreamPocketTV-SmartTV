@@ -157,6 +157,12 @@
       "buttons": ["Il est allumé"],
       "aloud": "En haut de la télé, il y a une rangée de dessins. Appuyez vers la droite sur l’anneau de la télécommande jusqu’au dernier. En dessous, il y a écrit {tvApps}. Quand il s’allume, touchez : Il est allumé."
     },
+    "chooseApps.row": {
+      "title": "Allez sur « APPS », appuyez au centre",
+      "body": "C’est dans la rangée du bas. Appuyez vers la gauche sur l’anneau jusqu’à ce qu’il s’allume.",
+      "buttons": ["J’y suis"],
+      "aloud": "Sur la télé, une rangée est apparue en bas. Appuyez vers la gauche sur l’anneau de la télécommande jusqu’au carré marqué Apps. Quand il s’allume, appuyez au centre. Puis touchez : J’y suis."
+    },
     "chooseApps.tile": {
       "title": "Allez sur « APPS », appuyez au centre",
       "body": "C’est le premier carré de la rangée des applications, à gauche.",
@@ -442,9 +448,9 @@
     },
     "tooOld": {
       "title": "{app} ne marche pas sur cette télé",
-      "body": "Il faut une Samsung de 2022 ou plus récente.",
+      "body": "Il faut une Samsung de 2017 ou plus récente.",
       "buttons": ["Fermer", "Chercher une autre télé"],
-      "aloud": "{app} ne marche pas sur cette télé. Il faut une Samsung de 2022 ou plus récente."
+      "aloud": "{app} ne marche pas sur cette télé. Il faut une Samsung de 2017 ou plus récente."
     },
     "trouble": {
       "title": "Quelque chose n’a pas marché",
@@ -456,7 +462,7 @@
       "title": "Gardez le bouton d’allumage enfoncé",
       "body": "Pointez la télécommande vers la télé. Ne lâchez pas même si l’écran devient noir : lâchez quand des lettres comme celles-ci apparaissent.",
       "buttons": ["", "Elle ne s’éteint pas"],
-      "aloud": "Maintenant, on éteint et on rallume la télé. Pointez la télécommande vers la télé et gardez enfoncé le bouton d’allumage : c’est le rouge, tout en haut. Ne lâchez pas même si l’écran devient noir. Lâchez quand des lettres apparaissent. Rien ne s’efface.",
+      "aloud": "Maintenant, on éteint et on rallume la télé. Pointez la télécommande vers la télé et gardez enfoncé le bouton d’allumage : il est tout en haut. Ne lâchez pas même si l’écran devient noir. Lâchez quand des lettres apparaissent. Rien ne s’efface.",
       "more": "Pointez le bout de la télécommande vers la télé, comme une lampe de poche. Comptez lentement jusqu’à dix sans lâcher le bouton."
     },
     "turnOnTv": {

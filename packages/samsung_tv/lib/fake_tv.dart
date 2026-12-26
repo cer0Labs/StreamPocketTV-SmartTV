@@ -101,6 +101,7 @@ class FakeTv {
 
   /// Lo que se ve en ella.
   late final menu = FakeMenu(
+    isOld: year < 2022,
     onAccept: (isOn, boxes) {
       isDeveloperOn = isOn;
       developerHost = boxes.join('.');
@@ -371,8 +372,11 @@ class FakeTv {
   }
 
   Stream<String> _install(String id, String path) async* {
-    String failed(String code, [String? reason]) =>
-        'app_id[$id] install failed[$code]${reason == null ? '' : ', reason: $reason'}\nspend time for wascmd is [3205]ms\n';
+    // Hasta Tizen 4 el código va todo junto: `118012` en vez de `118, -12`.
+    final isShort = compareVersions(tizen, '4.0') <= 0;
+    String failed(int code, String reason) =>
+        'app_id[$id] install failed[${isShort ? '118${'$code'.padLeft(3, '0')}' : '118, -$code'}], reason: $reason\n'
+        'spend time for wascmd is [3205]ms\n';
     yield 'app_id[$id] install start\n';
     final package = files[path];
     if (package == null || !hasSpace) {
@@ -380,7 +384,7 @@ class FakeTv {
       return;
     }
     if (needsRestart) {
-      yield failed('118, -4', 'Operation not allowed : :Load archive info fail');
+      yield failed(4, 'Operation not allowed : :Load archive info fail');
       return;
     }
     yield 'app_id[$id] installing[8]\n';
@@ -389,16 +393,20 @@ class FakeTv {
     try {
       author = _FakeValidator(this).check(unzip(package));
     } on _Rejection catch (rejection) {
-      yield failed('118, -12', 'Check certificate error : :${rejection.text}:<${rejection.code}>');
+      yield failed(12, 'Check certificate error : :${rejection.text}:<${rejection.code}>');
+      return;
+    }
+    if (compareVersions(TvPackage.read(package).requiredTizen, tizen) > 0) {
+      yield failed(19, 'Parsing error');
       return;
     }
     if (blocked.contains(id.split('.').first)) {
-      yield failed('118, -22', 'Security error : :Invalid function parameter was given:<2>');
+      yield failed(22, 'Security error : :Invalid function parameter was given:<2>');
       return;
     }
     final before = apps[id];
     if (before != null && !sameBytes(before.author, author)) {
-      yield failed('118, -11', 'Author certificate not match :');
+      yield failed(11, 'Author certificate not match :');
       return;
     }
     for (final percent in [30, 55, 78, 100]) {

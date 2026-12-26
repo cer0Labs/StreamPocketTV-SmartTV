@@ -27,6 +27,10 @@ Future<void> main(List<String> arguments) async {
 
   final tizen = option('tizen', '6.5');
   final year = switch (double.parse(tizen)) {
+    < 4 => 2017,
+    < 5 => 2018,
+    < 5.5 => 2019,
+    < 6 => 2020,
     < 6.5 => 2021,
     < 7 => 2022,
     < 8 => 2023,

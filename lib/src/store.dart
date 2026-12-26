@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:samsung_tv/samsung_tv.dart';
 
+import 'tv_app.dart';
+
 /// Lo que se recuerda de una tele. No sale del móvil.
 class KnownTv {
   const KnownTv({
@@ -14,6 +16,7 @@ class KnownTv {
     this.version = '',
     this.package = '',
     this.usesAccount = false,
+    this.app = TvApp.current,
   });
 
   /// El identificador que da la tele en la red: no cambia aunque cambie su dirección.
@@ -34,7 +37,10 @@ class KnownTv {
   /// firma, la tele obliga a quitar la app, con sus datos.
   final bool usesAccount;
 
-  KnownTv copyWith({String? host, String? name, String? pass, String? version, String? package, bool? usesAccount}) => KnownTv(
+  /// Cuál de los dos paquetes le va.
+  final TvApp app;
+
+  KnownTv copyWith({String? host, String? name, String? pass, String? version, String? package, bool? usesAccount, TvApp? app}) => KnownTv(
     id: id,
     host: host ?? this.host,
     name: name ?? this.name,
@@ -42,6 +48,7 @@ class KnownTv {
     version: version ?? this.version,
     package: package ?? this.package,
     usesAccount: usesAccount ?? this.usesAccount,
+    app: app ?? this.app,
   );
 
   Map<String, Object?> toJson() => {
@@ -52,6 +59,7 @@ class KnownTv {
     'version': version,
     'package': package,
     'usesAccount': usesAccount,
+    'app': app.name,
   };
 
   static KnownTv? fromJson(Object? json) {
@@ -65,6 +73,7 @@ class KnownTv {
         version: text('version'),
         package: text('package'),
         usesAccount: json['usesAccount'] == true,
+        app: json['app'] == TvApp.old.name ? TvApp.old : TvApp.current,
       );
     }
     return null;

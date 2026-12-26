@@ -157,6 +157,12 @@
       "buttons": ["È illuminato"],
       "aloud": "In alto sulla TV c’è una fila di disegni. Premi a destra sull’anello del telecomando fino all’ultimo. Sotto c’è scritto {tvApps}. Quando si illumina, tocca: È illuminato."
     },
+    "chooseApps.row": {
+      "title": "Vai su «APPS» e premi al centro",
+      "body": "È nella fila in basso. Premi a sinistra sull’anello finché si illumina.",
+      "buttons": ["Ci sono"],
+      "aloud": "Sulla TV è uscita una fila, in basso. Premi a sinistra sull’anello del telecomando fino al riquadro con scritto Apps. Quando si illumina, premi al centro. Poi tocca: Ci sono."
+    },
     "chooseApps.tile": {
       "title": "Vai su «APPS» e premi al centro",
       "body": "È il primo riquadro della fila delle applicazioni, a sinistra.",
@@ -442,9 +448,9 @@
     },
     "tooOld": {
       "title": "{app} non funziona su questa TV",
-      "body": "Serve una Samsung del 2022 o più nuova.",
+      "body": "Serve una Samsung del 2017 o più nuova.",
       "buttons": ["Chiudi", "Cerca un’altra TV"],
-      "aloud": "{app} non funziona su questa TV. Serve una Samsung del 2022 o più nuova."
+      "aloud": "{app} non funziona su questa TV. Serve una Samsung del 2017 o più nuova."
     },
     "trouble": {
       "title": "Qualcosa non è andato bene",
@@ -456,7 +462,7 @@
       "title": "Tieni premuto il pulsante di accensione",
       "body": "Punta il telecomando verso la TV. Non lasciarlo anche se diventa nera: lascialo quando escono lettere come queste.",
       "buttons": ["", "Non si spegne"],
-      "aloud": "Adesso spegniamo e riaccendiamo la TV. Punta il telecomando verso la TV e tieni premuto il pulsante di accensione: è quello rosso, più in alto di tutti. Non lasciarlo anche se lo schermo diventa nero. Lascialo quando escono delle lettere. Non si cancella niente.",
+      "aloud": "Adesso spegniamo e riaccendiamo la TV. Punta il telecomando verso la TV e tieni premuto il pulsante di accensione: è il più in alto di tutti. Non lasciarlo anche se lo schermo diventa nero. Lascialo quando escono delle lettere. Non si cancella niente.",
       "more": "Punta la parte davanti del telecomando verso la TV, come se fosse una torcia. Conta piano fino a dieci senza lasciare il pulsante."
     },
     "turnOnTv": {

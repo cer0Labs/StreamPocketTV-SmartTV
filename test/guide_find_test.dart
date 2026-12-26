@@ -84,8 +84,8 @@ void main() {
       }
     });
 
-    test('una anterior a 2022 no vale, y se dice antes de hacer nada', () async {
-      final house = await House.build(tizen: '6.0', year: 2021);
+    test('una anterior a 2017 no vale, y se dice antes de hacer nada', () async {
+      final house = await House.build(tizen: '2.4', year: 2016);
       final person = Person(house, await house.openGuide());
       await person.follow(end: {Screen.tooOld});
       expect(person.seen, [Screen.welcome, Screen.searching, Screen.found, Screen.tooOld]);
