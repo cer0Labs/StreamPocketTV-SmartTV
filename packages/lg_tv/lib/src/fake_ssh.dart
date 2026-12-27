@@ -36,6 +36,8 @@ class FakeSsh {
   FakeSsh(this._socket, {required this.isOld, required this.hostKey, required this.allowed, required this.shell}) {
     _socket.add(ascii.encode('$_ident\r\n'));
     _sendKexInit();
+    // Si quien llama cuelga antes de leer la contestación, no pasa nada.
+    _socket.done.ignore();
     _socket.listen(_onBytes, onDone: _end, onError: (_) => _end(), cancelOnError: true);
   }
 
