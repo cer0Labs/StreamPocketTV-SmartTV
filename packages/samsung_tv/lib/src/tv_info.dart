@@ -8,7 +8,7 @@ import 'package:tv_core/tv_core.dart';
 const infoPort = 8001;
 
 /// Lo que una tele Samsung dice de sí misma en la red de casa, sin haberla preparado.
-class TvInfo {
+class TvInfo implements HomeTv {
   const TvInfo({
     required this.host,
     required this.id,
@@ -94,15 +94,17 @@ class TvInfo {
     }
   }
 
+  @override
   final String host;
-
-  /// Su identificador en la red: no cambia aunque cambie su dirección.
+  @override
   final String id;
 
   /// Como la ha llamado su dueño: «Tele del salón».
+  @override
   final String name;
 
   /// El modelo de la etiqueta: `UE43BU8000`.
+  @override
   final String model;
 
   /// El año del modelo, si lo dice.
@@ -115,7 +117,7 @@ class TvInfo {
   /// Falso si está apagada con el mando: sigue en la red un rato, pero no atiende.
   final bool isAwake;
 
-  /// El idioma en el que está, como «es_ES». Vacío si no lo dice.
+  @override
   final String language;
 
   /// Si es una The Frame. En ellas, dejar pulsado el botón de encender casi nunca las reinicia: hay que desenchufarlas.

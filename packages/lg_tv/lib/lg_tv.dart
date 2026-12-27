@@ -4,7 +4,7 @@
 /// tele, cifrada con el código de seis caracteres que enseña. Al contrario que en Samsung, no hay certificados ni se firma nada.
 library;
 
-export 'package:tv_core/tv_core.dart' show LocalNetwork, TvException, TvProblem, compareVersions;
+export 'package:tv_core/tv_core.dart' show HomeTv, LocalNetwork, TvException, TvProblem, compareVersions;
 
 export 'src/key.dart' show LgKey, keyPort;
 export 'src/installer.dart' show LgInstallReport, LgInstaller;
@@ -13,3 +13,4 @@ export 'src/package.dart' show LgPackage;
 export 'src/scanner.dart' show findLgTvs;
 export 'src/setup.dart' show LgSetup, readLgSetup;
 export 'src/shell.dart' show shellPort;
+export 'src/term.dart' show renewTerm;

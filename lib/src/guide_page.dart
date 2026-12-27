@@ -15,6 +15,7 @@ import 'theme.dart';
 import 'voice.dart';
 import 'widgets/buttons.dart';
 import 'widgets/cards.dart';
+import 'widgets/code_field.dart';
 import 'widgets/countdown.dart';
 import 'widgets/number_boxes.dart';
 import 'widgets/step_page.dart';
@@ -35,8 +36,8 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
   Guide get _guide => widget.guide;
   Copy get _copy => widget.copy.forTv(_guide.tv?.language ?? '');
 
-  /// Lo que se está viendo, para notar los cambios: la pantalla y, en las de las casillas, cuál toca.
-  (Screen, int)? _seen;
+  /// Lo que se está viendo, para notar los cambios: la pantalla, en las de las casillas, cuál toca, y en las de LG, en qué versión se dice.
+  (Screen, int, String)? _seen;
 
   /// Si acaba de tocar un botón: entonces el cambio no le pilla por sorpresa.
   bool _hasTapped = false;
@@ -69,7 +70,7 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
 
   void _changed() {
     final screen = _guide.screen;
-    final seen = (screen, screen == Screen.boxWithPhone || screen == Screen.boxByHand ? _guide.box : 0);
+    final seen = (screen, screen == Screen.boxWithPhone || screen == Screen.boxByHand ? _guide.box : 0, _guide.lgVariant);
     if (seen == _seen) return;
     _seen = seen;
     _fresh?.cancel();
@@ -102,7 +103,14 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
         1,
       ):
         unawaited(askForHelp(_guide, _copy));
-      case (Screen.done || Screen.upToDate || Screen.tooOld, 0) || (Screen.anotherDay, _) || (Screen.numberChanged || Screen.oldCopy, 1):
+      case (Screen.lgStore || Screen.lgModeOn || Screen.lgKeyServer || Screen.lgCode, 1) when _guide.lgVariant == 'again':
+        unawaited(askForHelp(_guide, _copy));
+      // Antes de irse hay que saber que en estas la app caduca.
+      case (Screen.done, 0) || (Screen.anotherDay, _) when _guide.isLg:
+        _guide.answer(button);
+      case (Screen.done || Screen.upToDate || Screen.tooOld, 0) ||
+          (Screen.anotherDay || Screen.lgKeep, _) ||
+          (Screen.numberChanged || Screen.oldCopy, 1):
         _close();
       case (Screen.newVersion, 1) when !_guide.hasUnfinished:
         _close();
@@ -198,7 +206,7 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
       phaseText: screen.phase == 0 ? '' : _copy.fixed('phase${screen.phase}'),
       bar: _bar(text),
       moreText: _copy.fixed('more'),
-      isDrawingExtra: extra is NumberBoxes || extra is Countdown,
+      isDrawingExtra: extra is NumberBoxes || extra is Countdown || extra is CodeField,
       drawingShape: Scene.shapeOf(screen),
       drawing: plain.contains(screen)
           ? null
@@ -239,6 +247,13 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
       ],
     ),
     Screen.installing => _Progress(_guide.progress),
+    Screen.lgCode => CodeField(
+      label: _copy.fixed('lgCode'),
+      length: lgCodeLength,
+      initial: _guide.lgCode,
+      onChanged: (code) => _guide.lgCode = code,
+      onDone: () => _answer(0),
+    ),
     _ when _guide.until != null => Countdown(until: _guide.until!, text: (time) => _copy.fixed('countdown', {'time': time})),
     _ => null,
   };

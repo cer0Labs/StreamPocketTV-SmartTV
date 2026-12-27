@@ -86,6 +86,21 @@ enum Screen {
   done(Turn.phone, 4),
   anotherDay(Turn.tv, 4),
 
+  // Lo que es solo de las LG. Primero, la cuenta que piden, y encender el modo desarrollador.
+  lgAccount(Turn.phone, 2),
+  lgStore(Turn.tv, 2),
+  lgSignIn(Turn.tv, 2),
+  lgNoEntry(Turn.phone, 2),
+  lgModeOn(Turn.tv, 2),
+  // La tele se reinicia sola.
+  lgRestarting(Turn.wait, 3),
+  // Que dé su clave, y el código que la abre.
+  lgKeyServer(Turn.tv, 4),
+  lgCode(Turn.phone, 4),
+
+  /// Al acabar: hay que alargarle el plazo de vez en cuando, o la tele borra la app.
+  lgKeep(Turn.phone, 4),
+
   // Lo que puede fallar al instalar.
   lostTv(Turn.tv, 4),
   phoneOffline(Turn.phone, 4),

@@ -9,8 +9,10 @@ Contestan por un WebSocket en `wss://TELE:3001` y, las antiguas, también en `ws
 
 - Al saludo `{"type":"hello"}` contestan sin pedir permiso: identificador, versión del sistema y a veces el nombre.
 - Después, `ssap://system/getSystemInfo` da el modelo. Las nuevas lo dicen sin permiso; las otras contestan con un error y se sigue sin él.
-- LG le pone nombre de año al sistema: webOS 22 es la versión 7 por dentro, webOS 23 la 8, y así hasta webOS 26, que es la 11. La app de la tele pide
-  webOS 22.
+- LG le pone nombre de año al sistema: webOS 22 es la versión 7 por dentro, webOS 23 la 8, y así hasta webOS 26, que es la 11. A las
+  de antes las llama por su número: las de 2018 y 2019 dicen 4.4, 4.9 o 4.10; las de 2020, 5, y las de 2021, 6.
+- Hay dos paquetes de la app: uno para webOS 4, 5 y 6 y otro desde webOS 22. A la que no dice su versión se le pone el primero, que funciona en todas.
+  Las de antes de 2018 llevan un navegador demasiado antiguo (Chromium 38).
 
 ## El modo desarrollador
 
@@ -23,6 +25,15 @@ Lo enciende la persona. El móvil no puede, por ahora:
 
 **Caduca.** Dura 1000 horas, según otros proyectos; LG no dice cuántas. Al acabarse, la tele apaga el modo desarrollador y borra las apps que se
 instalaron con él. Se alarga con **EXTEND**, en esa misma app, antes de que llegue a cero.
+
+### Alargar el plazo sin tocar la tele
+
+1. La tele guarda el identificador del plazo en `/var/luna/preferences/devmode_enabled`: 64 letras y números. Se lee con la misma conexión de instalar.
+2. `https://developer.lge.com/secure/ResetDevModeSession.dev?sessionToken=…` lo pone otra vez en 1000 horas. Contesta `{"result":"success"}`.
+3. `CheckDevModeSession.dev`, igual, dice en `errorMsg` lo que queda: `999:59:58`.
+
+LG no documenta ninguna de las dos direcciones; las usan Dev Manager y otros. El móvil lo alarga al instalar, y así sabe si funciona, y cada vez que se abre
+con la tele encendida. Al abrir la app le pasa el identificador (`params.devModeToken`), y desde entonces lo alarga ella, una vez al día como mucho.
 
 ## Instalar
 
@@ -39,8 +50,8 @@ con otras no se sabe qué pasaría.
 3. `luna-send-pub -i luna://com.webos.appInstallService/dev/install`, y leer hasta que `details.state` diga `installed` o algo con `failed`.
 4. Borrar lo copiado.
 
-**El paquete no va firmado.** En una Samsung, el móvil sabe que una actualización es nuestra por la firma del `.wgt`. Aquí hay que darle otra manera
-antes de que se descargue ninguna.
+**El paquete no va firmado.** En una Samsung, el móvil sabe que una actualización es nuestra por la firma del `.wgt`. Aquí la firma va al lado, en un
+`.ipk.sig`: SHA-512 con RSA de todo el fichero, con la clave de autor de la de Samsung. La tele ni se entera.
 
 ## Trampas
 
@@ -65,6 +76,7 @@ npx -p @webos-tools/cli ares-install -d falsa fichero.ipk
 
 - [Developer Mode](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app) y
   [la herramienta](https://webostv.developer.lge.com/develop/tools/cli-dev-guide), de LG.
+- [Dev Manager](https://github.com/webosbrew/dev-manager-desktop), Apache 2.0: el identificador del plazo.
 - [aiowebostv](https://github.com/home-assistant-libs/aiowebostv) y
   [Connect SDK](https://github.com/ConnectSDK/Connect-SDK-Android-Core), los dos Apache 2.0: el saludo.
 - [stremio-webos26](https://github.com/n0n3333/stremio-webos26) y la

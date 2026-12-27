@@ -11,6 +11,7 @@ app.*.map.json
 # La app de la tele es de código cerrado: se pone al compilar (tool/bring_app.dart) y no se sube nunca.
 *.wgt
 *.ipk
+*.ipk.sig
 !/packages/samsung_tv/test/data/*.wgt
 
 # Las claves con las que se firma la app de Android. NUNCA en el repositorio.

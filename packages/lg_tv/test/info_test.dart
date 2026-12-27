@@ -30,7 +30,7 @@ void main() {
       expect((await LgInfo.read(tv.host, ports: (secure: free, plain: tv.ports.plain)))?.name, 'Tele del salón');
     });
 
-    test('el año del sistema sale de su versión, y sin versión no se la da por antigua', () {
+    test('el año del sistema y el paquete que le va salen de su versión', () {
       LgInfo? tv(String? version) => LgInfo.parse('h', {
         'type': 'hello',
         'payload': {'deviceUUID': 'x', 'deviceOSReleaseVersion': ?version},
@@ -41,8 +41,25 @@ void main() {
         ],
         [22, 23, 25, 26],
       );
-      expect((tv('6.3.0')!.webOs, tv('6.3.0')!.isTooOld), (null, true));
-      expect((tv(null)!.webOs, tv(null)!.isTooOld), (null, false));
+      final kinds = {
+        for (final version in ['3.9.0', '4.4.0', '4.10.0', '5.5.0', '6.3.0', '7.0.0', '11.2.0', null]) version: tv(version)!,
+      };
+      expect(
+        [
+          for (final each in kinds.entries)
+            if (each.value.isTooOld) each.key,
+        ],
+        ['3.9.0'],
+      );
+      // La que no lo dice lleva el de las antiguas, que funciona en todas.
+      expect(
+        [
+          for (final each in kinds.entries)
+            if (!each.value.isTooOld && each.value.isOld) each.key,
+        ],
+        ['4.4.0', '4.10.0', '5.5.0', '6.3.0', null],
+      );
+      expect((tv('6.3.0')!.webOs, tv(null)!.webOs), (null, null));
     });
 
     test('lo que no es una LG no lo parece', () {
@@ -76,7 +93,8 @@ void main() {
   });
 
   group('qué le falta', () {
-    Future<LgSetup> setup(FakeLgTv tv, {bool hasKey = false}) => readLgSetup(tv.host, hasKey: hasKey, shell: tv.shellPort, key: tv.keyPort);
+    Future<LgSetup> setup(FakeLgTv tv, {bool hasKey = false}) =>
+        readLgSetup(tv.host, hasKey: hasKey, ports: tv.ports, shell: tv.shellPort, key: tv.keyPort);
 
     test('paso a paso, hasta que está lista', () async {
       final tv = await startTv();
@@ -85,6 +103,13 @@ void main() {
       expect(await setup(tv), LgSetup.keyServerOff);
       await tv.turnKeyServerOn();
       expect(await setup(tv), LgSetup.ready);
+    });
+    test('mientras se enciende no está, aunque su dirección siga ahí', () async {
+      final tv = await startTv();
+      tv.isOnline = false;
+      expect(await setup(tv), LgSetup.away);
+      await tv.flipDeveloperMode();
+      expect(await setup(tv), LgSetup.keyServerOff);
     });
 
     test('con la clave de otra vez no hace falta «Key Server»', () async {

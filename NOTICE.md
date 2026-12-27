@@ -4,7 +4,7 @@ El código de este proyecto es libre, con [licencia MIT](LICENSE). Aquí se dice
 
 ## StreamPocketTV para la tele no es parte de este proyecto
 
-El instalador lleva dentro la app de la tele (`assets/tv/StreamPocketTV.wgt`). Esa app es gratuita pero su código es cerrado: la
+El instalador lleva dentro la app de la tele (los `.wgt` y los `.ipk` de `assets/tv`). Esa app es gratuita pero su código es cerrado: la
 licencia MIT de aquí no la cubre. Por eso el fichero no está en el repositorio, y quien compile el instalador por su cuenta tiene
 que poner el suyo.
 
@@ -41,8 +41,8 @@ demás teles firma el móvil, con el certificado que Samsung le da a su dueño.
 | --- | --- | --- |
 | [Flutter](https://flutter.dev) y `webview_flutter` | BSD de 3 cláusulas | The Flutter Authors |
 | [pointycastle](https://pub.dev/packages/pointycastle) | MIT | The Legion of the Bouncy Castle |
-| [dartssh2](https://pub.dev/packages/dartssh2) y `pinenacl`, solo en el motor de LG | MIT | Sus autores |
-| `asn1lib` y `convert`, solo en el motor de LG | BSD de 3 cláusulas | Sus autores |
+| [dartssh2](https://pub.dev/packages/dartssh2) y `pinenacl` | MIT | Sus autores |
+| `asn1lib` y `convert` | BSD de 3 cláusulas | Sus autores |
 | [AndroidX](https://developer.android.com/jetpack/androidx) | Apache 2.0 | The Android Open Source Project |
 | [Kotlin](https://kotlinlang.org) y `kotlinx.coroutines` | Apache 2.0 | JetBrains |
 | [ReLinker](https://github.com/KeepSafe/ReLinker) | Apache 2.0 | KeepSafe Software |

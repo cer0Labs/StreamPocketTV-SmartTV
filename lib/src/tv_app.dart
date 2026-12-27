@@ -6,29 +6,38 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:lg_tv/lg_tv.dart';
 import 'package:samsung_tv/samsung_tv.dart';
 
-/// Los dos paquetes de la app de la tele. Es la misma: el de las antiguas va traducido para su navegador. Van siempre a la vez y con la
-/// misma versión.
+/// Los paquetes de la app de la tele, dos de cada marca. Los dos son la misma app: el de las antiguas va traducido para su navegador. Van siempre a
+/// la vez y con la misma versión.
 enum TvApp {
   /// Para las teles de 2022 en adelante, que son de Tizen 6.5 o más.
   current(''),
 
   /// Para las de 2017 a 2021.
-  old('-2017');
+  old('-2017'),
+
+  /// Para las LG de 2022 en adelante, que son webOS 22 o más. Los de LG son de otra clase: se piden con [TvAppSource.lg].
+  lg(''),
+
+  /// Para las LG de 2018 a 2021.
+  lgOld('-2018');
 
   const TvApp(this.suffix);
 
   /// Lo que lleva detrás su nombre de fichero.
   final String suffix;
 
-  /// El que le va a una tele de [year] o, si ya se sabe, de esa versión de Tizen, que es lo que cuenta.
+  bool get isLg => this == lg || this == lgOld;
+
+  /// El que le va a una Samsung de [year] o, si ya se sabe, de esa versión de Tizen, que es lo que cuenta.
   static TvApp forTv({required int? year, String tizen = ''}) =>
       (tizen.isEmpty ? (year ?? 2022) < 2022 : compareVersions(tizen, '6.5') < 0) ? old : current;
 }
 
 /// De dónde sale la app que se pone en la tele: la que trae el instalador o, si hay una más nueva publicada, esa. Una descarga solo vale
-/// si la firmó la misma clave que la que trae: aunque alguien se hiciera con la cuenta de GitHub, no podría poner otra cosa en las teles.
+/// si la firmó la misma clave que la de Samsung que trae, también la de LG: aunque alguien se hiciera con la cuenta de GitHub, no podría poner otra cosa en las teles.
 class TvAppSource {
   TvAppSource({required this.folder, Uri? releases, AssetBundle? bundle})
     : _releases = releases ?? Uri.parse('https://api.github.com/repos/cer0Labs/StreamPocketTV-SmartTV/releases/latest'),
@@ -36,6 +45,9 @@ class TvAppSource {
 
   /// El identificador de StreamPocketTV en la tele. No se instala ninguna otra cosa.
   static const appId = 'StrmPocket.StreamPocketTV';
+
+  /// Y en una LG.
+  static const lgAppId = 'com.lab0126.streampockettv';
 
   final Directory folder;
   final Uri _releases;
@@ -73,6 +85,69 @@ class TvAppSource {
     return best;
   }
 
+  /// La más nueva de [app], que es una de las de LG, que se pueda conseguir. Nula si el instalador no la trae.
+  ///
+  /// Su paquete no va firmado por dentro: la firma está en otro fichero, con el mismo nombre y `.sig` detrás. En GitHub se llaman
+  /// `StreamPocketTV-1.2.3.ipk` y, para las antiguas, `StreamPocketTV-2018-1.2.3.ipk`.
+  Future<LgPackage?> lg(TvApp app) async {
+    final bundled = await _bundledLg(app);
+    final samsung = bundled == null ? null : await _bundled(TvApp.current);
+    final author = samsung == null ? null : await _authorOf(samsung.bytes);
+    if (author == null) return bundled;
+
+    /// [bytes], si es la app, es más nueva que [other] y [signature] es su firma.
+    Future<LgPackage?> newer(Uint8List bytes, Uint8List signature, LgPackage other) async {
+      final package = _readLg(bytes);
+      if (package == null || compareVersions(package.version, other.version) <= 0) return null;
+      return await Isolate.run(() => RsaKey.verifySha512(author, bytes, signature)) ? package : null;
+    }
+
+    final file = File('${folder.path}/StreamPocketTV${app.suffix}.ipk');
+    final proof = File('${file.path}.sig');
+    var best = bundled!;
+    try {
+      if (file.existsSync() && proof.existsSync()) {
+        best = await newer(await file.readAsBytes(), await proof.readAsBytes(), best) ?? best;
+      }
+      final files = await _releaseFiles();
+      for (final (:name, :address, :size) in files) {
+        final version = _versionIn(name, app, 'ipk');
+        final signature = files.where((each) => each.name == '$name.sig').firstOrNull;
+        if (version == null || signature == null || compareVersions(version, best.version) <= 0) continue;
+        final proven = await _download(signature.address, _signatureBytes);
+        if (await newer(await _download(address, size), proven, best) case final package?) {
+          best = package;
+          await file.writeAsBytes(package.bytes, flush: true);
+          await proof.writeAsBytes(proven, flush: true);
+        }
+      }
+    } on Exception {
+      // Sin internet, sin nada publicado o sin sitio en el móvil: se instala la que haya.
+    }
+    return best;
+  }
+
+  /// Lo que ocupa una firma, con margen.
+  static const _signatureBytes = 1024;
+
+  Future<LgPackage?> _bundledLg(TvApp app) async {
+    try {
+      return _readLg(Uint8List.sublistView(await _bundle.load('assets/tv/StreamPocketTV${app.suffix}.ipk')));
+    } on FlutterError {
+      return null;
+    }
+  }
+
+  static LgPackage? _readLg(Uint8List bytes) {
+    try {
+      final package = LgPackage.read(bytes);
+      return package.appId == lgAppId ? package : null;
+    } catch (_) {
+      // Lo mismo que en [_read].
+      return null;
+    }
+  }
+
   /// Comprobar la firma cuesta varios segundos en un móvil lento: en otro isolate, para que la pantalla no se pare.
   static Future<Uint8List?> _authorOf(Uint8List package) => Isolate.run(() => authorOf(package));
 
@@ -97,19 +172,26 @@ class TvAppSource {
 
   /// La última publicada en GitHub: un fichero llamado `StreamPocketTV-1.2.3.wgt` o, para las antiguas, `StreamPocketTV-2017-1.2.3.wgt`.
   Future<({String version, Uri address, int size})?> _published(TvApp app) async {
-    final json = jsonDecode(utf8.decode(await _download(_releases, 1 << 20, patience: const Duration(seconds: 6))));
-    if (json case {'assets': final List<Object?> assets}) {
-      for (final asset in assets) {
-        if (asset case {'name': final String name, 'browser_download_url': final String address, 'size': final int size}) {
-          final version = RegExp(
-            '^StreamPocketTV${app.suffix}'
-            r'-(\d+(?:\.\d+)+)\.wgt$',
-          ).firstMatch(name)?.group(1);
-          if (version != null) return (version: version, address: Uri.parse(address), size: size);
-        }
-      }
+    for (final (:name, :address, :size) in await _releaseFiles()) {
+      final version = _versionIn(name, app, 'wgt');
+      if (version != null) return (version: version, address: address, size: size);
     }
     return null;
+  }
+
+  /// La versión de [app] que dice el fichero [name], o nulo si es otra cosa.
+  static String? _versionIn(String name, TvApp app, String kind) =>
+      RegExp('^StreamPocketTV${app.suffix}-(\\d+(?:\\.\\d+)+)\\.$kind\$').firstMatch(name)?.group(1);
+
+  /// Los ficheros de la última publicación de GitHub.
+  Future<List<({String name, Uri address, int size})>> _releaseFiles() async {
+    final json = jsonDecode(utf8.decode(await _download(_releases, 1 << 20, patience: const Duration(seconds: 6))));
+    return [
+      if (json case {'assets': final List<Object?> assets})
+        for (final asset in assets)
+          if (asset case {'name': final String name, 'browser_download_url': final String address, 'size': final int size})
+            (name: name, address: Uri.parse(address), size: size),
+    ];
   }
 
   static Future<Uint8List> _download(Uri address, int most, {Duration patience = const Duration(seconds: 60)}) async {

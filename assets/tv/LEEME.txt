@@ -1,2 +1,4 @@
 Aquí va StreamPocketTV.wgt, la app de la tele. No está en el repositorio porque su código es cerrado.
 La copia «dart run tool/bring_app.dart».
+
+Y StreamPocketTV.ipk y StreamPocketTV-2018.ipk, la de las teles LG. Las copia «dart run tool/bring_lg.dart».

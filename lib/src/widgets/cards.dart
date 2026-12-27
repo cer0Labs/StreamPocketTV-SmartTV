@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:samsung_tv/samsung_tv.dart';
+import 'package:tv_core/tv_core.dart';
 
 import '../copy.dart';
 import '../drawings/tv.dart';
 import '../drawings/tv_screens.dart';
 import '../guide.dart';
+import '../screen_copy.dart';
 import '../theme.dart';
 
 /// Una tele encontrada, con su nombre en grande. Se toca entera.
 class TvCard extends StatelessWidget {
   const TvCard({super.key, required this.tv, required this.copy, this.onPressed});
 
-  final TvInfo tv;
+  final HomeTv tv;
   final Copy copy;
 
   /// Nulo si solo se enseña.
@@ -19,8 +20,8 @@ class TvCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Lo único del modelo que se puede comprobar mirando la tele es el tamaño: UE43BU8000 es de 43 pulgadas.
-    final inches = RegExp(r'^[A-Z]{2}(\d{2,3})').firstMatch(tv.model)?.group(1);
+    // Lo único del modelo que se puede comprobar mirando la tele es el tamaño: UE43BU8000 es de 43 pulgadas, y en LG, 43UQ75006LF y OLED55C3.
+    final inches = RegExp(r'^[A-Z]*(\d{2,3})').firstMatch(tv.model)?.group(1);
     return _Card(
       onPressed: onPressed,
       child: Row(
@@ -37,7 +38,7 @@ class TvCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tv.name.isEmpty ? copy.fixed('unknownTv') : tv.name,
+                  nameOf(tv, copy),
                   style: const TextStyle(fontSize: 25, height: 1.15, fontWeight: FontWeight.w700, color: Palette.ink),
                 ),
                 if (inches != null) ...[

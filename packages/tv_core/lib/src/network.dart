@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-/// Cuántas direcciones se prueban a la vez: más, y un móvil se queda sin conexiones.
+/// Cuántas puertas se prueban a la vez: más, y un móvil se queda sin conexiones.
 const _atOnce = 64;
 
 /// Hay teles que tardan más de un segundo en contestar.
@@ -41,20 +41,19 @@ class LocalNetwork {
   }
 }
 
-/// Pregunta a todos los aparatos de [networks] que escuchan en [port], y da lo que [read] saque de cada uno en cuanto conteste. Con nulo, no
-/// era lo que se buscaba. Termina al haber preguntado a todos.
-Stream<T> findOnNetwork<T extends Object>(
-  Iterable<LocalNetwork> networks, {
-  required int port,
-  required Future<T?> Function(String host) read,
-}) {
-  final hosts = networks.expand((network) => network.neighbours).toSet().iterator;
+/// Pregunta a todos los aparatos de [networks] y da lo que se saque de cada uno en cuanto conteste. En [ports] va cada puerto en el que hay
+/// que mirar y qué hacer con quien escuche en él; con nulo, no era lo que se buscaba. Termina al haber preguntado a todos.
+Stream<T> findOnNetwork<T extends Object>(Iterable<LocalNetwork> networks, {required Map<int, Future<T?> Function(String host)> ports}) {
+  final doors = [
+    for (final host in networks.expand((network) => network.neighbours).toSet())
+      for (final MapEntry(key: port, value: read) in ports.entries) (host: host, port: port, read: read),
+  ].iterator;
   final found = StreamController<T>();
   var isCancelled = false;
 
   Future<void> search() async {
-    while (!isCancelled && hosts.moveNext()) {
-      final host = hosts.current;
+    while (!isCancelled && doors.moveNext()) {
+      final (:host, :port, :read) = doors.current;
       if (!await _isListening(host, port) || isCancelled) continue;
       final tv = await read(host);
       if (tv != null && !isCancelled) found.add(tv);

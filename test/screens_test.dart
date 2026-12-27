@@ -115,6 +115,17 @@ void main() {
     expect(guide.answers, [0]);
   });
 
+  testWidgets('en una LG, lo último que se dice depende de si la app alarga sola el plazo', (tester) async {
+    setPhone(tester, const Size(412, 915));
+    for (final (isRenewed, words) in [(true, 'Ábrela al menos una vez al mes'), (false, 'Una vez al mes, pulsa «EXTEND»')]) {
+      final (copy, guide) = (await tester.runAsync(
+        () async => (await Copy.load('es'), await StillGuide.at(Screen.lgKeep, isLgRenewed: isRenewed)),
+      ))!;
+      await _show(tester, guide, copy);
+      expect(find.text(words), findsOneWidget);
+    }
+  });
+
   testWidgets('cada botón contesta lo suyo', (tester) async {
     setPhone(tester, const Size(412, 915));
     final (copy, guide) = (await tester.runAsync(() async => (await Copy.load('es'), await StillGuide.at(Screen.window))))!;

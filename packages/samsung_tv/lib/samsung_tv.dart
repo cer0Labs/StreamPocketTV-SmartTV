@@ -1,7 +1,7 @@
 /// Busca teles Samsung en la red de casa, dice qué les falta para admitir una app propia y la instala.
 library;
 
-export 'package:tv_core/tv_core.dart' show LocalNetwork, TvException, TvProblem, compareVersions;
+export 'package:tv_core/tv_core.dart' show HomeTv, LocalNetwork, TvException, TvProblem, compareVersions;
 
 export 'src/install_report.dart' show InstallFailure, InstallReport;
 export 'src/installer.dart' show TvDetails, TvInstaller;

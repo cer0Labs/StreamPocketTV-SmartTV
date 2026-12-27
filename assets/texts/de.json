@@ -21,7 +21,7 @@
     "helpData": "Angaben für Ihre Helfer",
     "helpAbout": "Über diese App",
     "close": "Schließen",
-    "share": "Hallo. Ich installiere {app} auf meinem Samsung-Fernseher und komme bei „{title}“ nicht weiter. Hilfst du mir?",
+    "share": "Hallo. Ich installiere {app} auf meinem Fernseher und komme bei „{title}“ nicht weiter. Hilfst du mir?",
     "leaveTitle": "Machen wir an einem anderen Tag weiter?",
     "leaveBody": "Ich merke mir, wo Sie sind. Von dort geht es dann weiter.",
     "leaveStay": "Jetzt weitermachen",
@@ -36,7 +36,7 @@
     "googleBody": "Tippen Sie unten auf den Link, in dem Google vorkommt. Schreiben Sie Ihre Google-Adresse, und Samsung schickt einen Code dorthin.",
     "understood": "Verstanden",
     "tryAgain": "Noch einmal versuchen",
-    "aboutBody": "Diese Handy-App bringt {app} auf Ihren Samsung-Fernseher. Sie ist kostenlos und quelloffen. Sie ist nicht von Samsung gemacht oder genehmigt.",
+    "aboutBody": "Diese Handy-App bringt {app} auf Ihren Fernseher von Samsung oder LG. Sie ist kostenlos und quelloffen. Sie ist nicht von Samsung oder LG gemacht oder genehmigt.",
     "ordinal1": "erste",
     "ordinal2": "zweite",
     "ordinal3": "dritte",
@@ -56,7 +56,9 @@
     "inches": "{inches} Zoll",
     "anyApp": "eine, die Sie nicht nutzen",
     "permissionIphone": "Lokales Netzwerk",
-    "permissionAndroid": "Geräte in der Nähe"
+    "permissionAndroid": "Geräte in der Nähe",
+    "unknownLg": "LG-Fernseher",
+    "lgCode": "Die 6 Zeichen vom Fernseher"
   },
   "screens": {
     "account": {
@@ -103,11 +105,23 @@
       "buttons": ["Verstanden"],
       "aloud": "So öffnen Sie sie am Fernseher. Drücken Sie auf der Fernbedienung den Knopf mit dem Haus, und gehen Sie zu {tvApps}. Meist ist sie ganz am Ende. Suchen Sie ein Bild wie dieses. Darunter steht {app}."
     },
+    "anotherDay.lg": {
+      "title": "So öffnen Sie sie am Fernseher",
+      "body": "Drücken Sie auf der Fernbedienung den Knopf mit dem Haus und gehen Sie ans Ende Ihrer Apps: Suchen Sie dieses Bild.",
+      "buttons": ["Verstanden"],
+      "aloud": "So öffnen Sie sie am Fernseher. Drücken Sie auf der Fernbedienung den Knopf mit dem Haus, und gehen Sie ans Ende Ihrer Apps. Suchen Sie ein Bild wie dieses. Darunter steht {app}."
+    },
     "appGone": {
       "title": "Die App ist nicht mehr auf dem Fernseher",
       "body": "Manchmal löscht der Fernseher sie, wenn er sich aktualisiert. Schalten Sie ihn ein, und wir bringen sie wieder drauf.",
       "buttons": ["Wieder draufbringen"],
       "aloud": "Die App ist nicht mehr auf dem Fernseher. Manchmal löscht der Fernseher sie, wenn er sich aktualisiert. Schalten Sie den Fernseher ein und tippen Sie auf: Wieder draufbringen."
+    },
+    "appGone.lg": {
+      "title": "Die App ist nicht mehr auf dem Fernseher",
+      "body": "Der Fernseher löscht sie, wenn man sie lange nicht benutzt. Schalten Sie ihn ein, und wir bringen sie wieder drauf.",
+      "buttons": ["Wieder draufbringen"],
+      "aloud": "Die App ist nicht mehr auf dem Fernseher. Er löscht sie, wenn man sie lange nicht benutzt. Schalten Sie den Fernseher ein und tippen Sie auf: Wieder draufbringen."
     },
     "askNetwork": {
       "title": "Ihr Handy wird Sie etwas fragen",
@@ -207,11 +221,23 @@
       "buttons": ["Beenden", "Wie öffne ich sie?"],
       "aloud": "Geschafft! Sie haben {app} auf Ihrem Fernseher. Sie hat sich gerade geöffnet: Machen Sie dort mit der Fernbedienung weiter. Wenn Sie sie nicht sehen, tippen Sie auf: Wie öffne ich sie? Das haben Sie sehr gut gemacht."
     },
+    "done.lg": {
+      "title": "Geschafft! Sie ist auf dem Fernseher",
+      "body": "Sie hat sich gerade geöffnet. Wenn nicht, tippen Sie auf „Wie öffne ich sie?“. Eins ist noch wichtig: Tippen Sie auf „Weiter“.",
+      "buttons": ["Weiter", "Wie öffne ich sie?"],
+      "aloud": "Geschafft! Sie haben {app} auf Ihrem Fernseher. Sie hat sich gerade geöffnet. Wenn Sie sie nicht sehen, tippen Sie auf: Wie öffne ich sie? Eins ist noch wichtig. Tippen Sie auf: Weiter."
+    },
     "found": {
       "title": "Ist das Ihr Fernseher?",
       "body": "Wenn Sie nur einen Samsung-Fernseher zu Hause haben, ist er es.",
       "buttons": ["Ja, das ist er", "Nein, ein anderer"],
       "aloud": "Ich habe einen Fernseher gefunden. Er heißt {name}. Wenn Sie nur einen Samsung-Fernseher zu Hause haben, ist er es. Tippen Sie auf: Ja, das ist er."
+    },
+    "found.lg": {
+      "title": "Ist das Ihr Fernseher?",
+      "body": "Wenn Sie nur einen LG-Fernseher zu Hause haben, ist er es.",
+      "buttons": ["Ja, das ist er", "Nein, ein anderer"],
+      "aloud": "Ich habe einen Fernseher gefunden. Er heißt {name}. Wenn Sie nur einen LG-Fernseher zu Hause haben, ist er es. Tippen Sie auf: Ja, das ist er."
     },
     "found.account": {
       "title": "Ist das Ihr Fernseher?",
@@ -452,6 +478,12 @@
       "buttons": ["Schließen", "Anderen Fernseher suchen"],
       "aloud": "{app} geht auf diesem Fernseher nicht. Es muss ein Samsung von 2017 oder neuer sein."
     },
+    "tooOld.lg": {
+      "title": "{app} geht auf diesem Fernseher nicht",
+      "body": "Es muss ein LG von 2018 oder neuer sein.",
+      "buttons": ["Schließen", "Anderen Fernseher suchen"],
+      "aloud": "{app} geht auf diesem Fernseher nicht. Es muss ein LG von 2018 oder neuer sein."
+    },
     "trouble": {
       "title": "Etwas hat nicht geklappt",
       "body": "Sie haben nichts falsch gemacht. Wir versuchen es noch einmal.",
@@ -516,6 +548,18 @@
       "buttons": ["Schließen", "Auf anderem Fernseher"],
       "aloud": "{app} ist aktuell. Sie haben die neueste Version. Um sie am Fernseher zu öffnen, drücken Sie auf der Fernbedienung den Knopf mit dem Haus und gehen zu {tvApps}. Meist ist sie ganz am Ende."
     },
+    "upToDate.lg": {
+      "title": "{app} ist aktuell",
+      "body": "Sie haben die neueste Version. Denken Sie daran: Öffnen Sie einmal im Monat „Developer Mode“ und drücken Sie „EXTEND“.",
+      "buttons": ["Schließen", "Auf anderem Fernseher"],
+      "aloud": "{app} ist aktuell. Sie haben die neueste Version. Denken Sie daran: Öffnen Sie einmal im Monat am Fernseher Developer Mode und drücken Sie Extend. Sonst löscht der Fernseher sie."
+    },
+    "upToDate.lgAuto": {
+      "title": "{app} ist aktuell",
+      "body": "Sie haben die neueste Version. Öffnen Sie sie am Fernseher mindestens einmal im Monat, dann wird sie nicht gelöscht.",
+      "buttons": ["Schließen", "Auf anderem Fernseher"],
+      "aloud": "{app} ist aktuell. Sie haben die neueste Version. Öffnen Sie sie am Fernseher mindestens einmal im Monat, dann wird sie nicht gelöscht."
+    },
     "vpn": {
       "title": "Schalten Sie das VPN am Handy kurz aus",
       "body": "Das ist eine App, durch die ich den Fernseher nicht sehe. Manchmal kommt sie mit dem Virenschutz. Schalten Sie sie aus, und ich mache weiter.",
@@ -530,9 +574,9 @@
     },
     "welcome": {
       "title": "Wir bringen {app} auf den Fernseher",
-      "body": "Schalten Sie den Fernseher ein und nehmen Sie seine Fernbedienung, die von Samsung. Ich führe Sie Schritt für Schritt, ohne Eile.",
+      "body": "Schalten Sie den Fernseher ein und nehmen Sie seine eigene Fernbedienung. Ich führe Sie Schritt für Schritt, ohne Eile.",
       "buttons": ["Anfangen"],
-      "aloud": "Guten Tag. Wir bringen {app} auf Ihren Samsung-Fernseher. Schalten Sie den Fernseher ein und nehmen Sie seine Fernbedienung: die von Samsung, nicht die von Ihrem Internet- oder Fernsehanbieter. Ich führe Sie Schritt für Schritt, ohne Eile. Wenn Sie so weit sind, tippen Sie auf den großen Knopf unten: Anfangen."
+      "aloud": "Guten Tag. Wir bringen {app} auf Ihren Fernseher von Samsung oder LG. Schalten Sie den Fernseher ein und nehmen Sie seine eigene Fernbedienung, nicht die von Ihrem Internet- oder Fernsehanbieter. Ich führe Sie Schritt für Schritt, ohne Eile. Wenn Sie so weit sind, tippen Sie auf den großen Knopf unten: Anfangen."
     },
     "whichHome": {
       "title": "Welches Bild gleicht Ihrem Fernseher?",
@@ -556,6 +600,97 @@
       "body": "Da vertut man sich leicht. Wir gehen zurück zu dem Fenster und schreiben sie noch einmal.",
       "buttons": ["Noch einmal schreiben"],
       "aloud": "Die Zahl am Fernseher ist anders. Da vertut man sich leicht. Wir gehen zurück zu dem Fenster und schreiben sie noch einmal."
+    },
+    "lgAccount": {
+      "title": "Legen Sie ein LG-Konto an",
+      "body": "LG verlangt es zum Installieren. Es ist kostenlos. Tippen Sie auf der Seite oben rechts auf „SIGN IN“ und legen Sie Ihr Konto an.",
+      "buttons": ["LG-Seite öffnen", "Ich habe ein Konto"],
+      "aloud": "LG verlangt ein Konto zum Installieren. Es ist kostenlos. Tippen Sie auf: LG-Seite öffnen. Dort tippen Sie oben rechts auf Sign in, und legen Ihr Konto an. Schreiben Sie sich die E-Mail und das Passwort auf, denn Sie geben beides später am Fernseher ein. Wenn Sie es haben, kommen Sie hierher zurück und tippen auf: Ich habe ein Konto.",
+      "more": "Es ist ein Konto für Entwickler, auch wenn Sie keiner sind: Es sorgt nur dafür, dass der Fernseher Apps annimmt. Die Seite ist auf Englisch."
+    },
+    "lgStore": {
+      "title": "Installieren Sie „Developer Mode“",
+      "body": "Drücken Sie auf der Fernbedienung den Knopf mit dem Haus und öffnen Sie den App-Store. Suchen Sie mit der Lupe „Developer Mode“.",
+      "buttons": ["Ich habe sie", "Ich finde sie nicht"],
+      "aloud": "Jetzt am Fernseher. Drücken Sie auf der Fernbedienung den Knopf mit dem Haus, und öffnen Sie den App-Store. Suchen Sie mit der Lupe nach Developer Mode. Installieren Sie die App, und tippen Sie dann hier auf: Ich habe sie."
+    },
+    "lgStore.again": {
+      "title": "Suchen wir sie in Ruhe",
+      "body": "Der Store heißt „Apps“ oder „LG Content Store“. Wählen Sie die Lupe und schreiben Sie nur „developer“. Der Fernseher braucht Internet.",
+      "buttons": ["Ich habe sie", "Jemanden fragen"],
+      "aloud": "Suchen wir sie in Ruhe. Der Store am Fernseher heißt Apps oder LG Content Store. Wählen Sie die Lupe und schreiben Sie nur das erste Wort, developer. Der Fernseher braucht Internet."
+    },
+    "lgSignIn": {
+      "title": "Öffnen Sie sie und melden Sie sich an",
+      "body": "Öffnen Sie „Developer Mode“ und geben Sie E-Mail und Passwort von Ihrem LG-Konto ein.",
+      "buttons": ["Ich bin angemeldet", "Es geht nicht"],
+      "aloud": "Öffnen Sie Developer Mode am Fernseher. Geben Sie mit der Fernbedienung die E-Mail und das Passwort von Ihrem LG-Konto ein. Wenn Sie drin sind, tippen Sie auf: Ich bin angemeldet."
+    },
+    "lgNoEntry": {
+      "title": "Wir testen Ihr Konto hier",
+      "body": "Öffnen Sie die LG-Seite am Handy und melden Sie sich mit derselben E-Mail an. Wenn Sie etwas annehmen sollen, nehmen Sie es an.",
+      "buttons": ["LG-Seite öffnen", "Noch einmal am Fernseher"],
+      "aloud": "Wir testen Ihr Konto am Handy. Tippen Sie auf: LG-Seite öffnen, und melden Sie sich mit derselben E-Mail und demselben Passwort an. Wenn Sie etwas annehmen sollen, nehmen Sie es an. Dann kommen Sie hierher zurück und tippen auf: Noch einmal am Fernseher."
+    },
+    "lgModeOn": {
+      "title": "Schalten Sie „Dev Mode Status“ ein",
+      "body": "Das ist der erste Knopf am Fernseher. Danach geht der Fernseher von selbst aus und wieder an. Ich sage Bescheid.",
+      "buttons": ["", "Es passiert nichts"],
+      "aloud": "Schalten Sie am Fernseher den ersten Knopf ein: Er heißt Dev Mode Status. Danach geht der Fernseher von selbst aus und wieder an. Es wird nichts gelöscht. Ich sage Bescheid."
+    },
+    "lgModeOn.again": {
+      "title": "Noch einmal „Dev Mode Status“",
+      "body": "Gehen Sie mit dem Ring der Fernbedienung zu diesem Knopf und drücken Sie in die Mitte. Wenn der Fernseher etwas fragt, sagen Sie Ja.",
+      "buttons": ["Neu anmelden", "Jemanden fragen"],
+      "aloud": "Versuchen wir es noch einmal. Gehen Sie mit dem Ring der Fernbedienung zum Knopf Dev Mode Status, und drücken Sie in die Mitte. Wenn der Fernseher etwas fragt, sagen Sie Ja. Wenn Sie den Knopf nicht sehen, tippen Sie auf: Neu anmelden."
+    },
+    "lgRestarting": {
+      "title": "Der Fernseher geht gerade an",
+      "body": "Es kann eine Minute dauern. Ich sage Bescheid.",
+      "buttons": ["", "Er ist schon an"],
+      "aloud": "Sehr gut. Der Fernseher geht gerade an. Es kann eine Minute dauern. Ich sage Bescheid."
+    },
+    "lgKeyServer": {
+      "title": "Öffnen Sie wieder „Developer Mode“",
+      "body": "Schalten Sie diesmal „Key Server“ ein. Sobald Sie das tun, mache ich weiter.",
+      "buttons": ["", "Ich finde es nicht"],
+      "aloud": "Öffnen Sie am Fernseher wieder Developer Mode. Schalten Sie diesmal den untersten Knopf ein: Er heißt Key Server. Sobald Sie das tun, mache ich weiter."
+    },
+    "lgKeyServer.again": {
+      "title": "Suchen Sie „Key Server“",
+      "body": "Drücken Sie den Knopf mit dem Haus und öffnen Sie „Developer Mode“: Sie ist bei Ihren Apps. „Key Server“ ist der unterste Knopf.",
+      "buttons": ["", "Jemanden fragen"],
+      "aloud": "Drücken Sie auf der Fernbedienung den Knopf mit dem Haus. Suchen Sie Developer Mode bei Ihren Apps und öffnen Sie sie. Der Knopf Key Server ist der unterste. Schalten Sie ihn ein. Sobald Sie das tun, mache ich weiter."
+    },
+    "lgCode": {
+      "title": "Schreiben Sie die 6 Zeichen ab",
+      "body": "Sie stehen am Fernseher unten links. Achten Sie darauf, welche Buchstaben groß sind.",
+      "buttons": ["Fertig", "Ich sehe sie nicht"],
+      "aloud": "Am Fernseher stehen jetzt unten links sechs Buchstaben und Zahlen. Schreiben Sie sie hier genauso ab. Achten Sie darauf, welche Buchstaben groß sind. Wenn Sie fertig sind, tippen Sie auf: Fertig."
+    },
+    "lgCode.again": {
+      "title": "Schauen Sie unten links",
+      "body": "Sie stehen hinter „Passphrase“, auf derselben Seite wie „Key Server“. Es sind sechs Buchstaben und Zahlen.",
+      "buttons": ["Fertig", "Jemanden fragen"],
+      "aloud": "Schauen Sie am Fernseher unten links, auf derselben Seite, wo Sie Key Server eingeschaltet haben. Dort steht Passphrase, und dahinter sechs Buchstaben und Zahlen. Schreiben Sie sie hier ab, und tippen Sie auf: Fertig."
+    },
+    "lgCode.wrong": {
+      "title": "Es ist nicht wie am Fernseher",
+      "body": "Schauen Sie noch einmal, Zeichen für Zeichen. O und 0 sehen ähnlich aus, und auch I, l und 1.",
+      "buttons": ["Noch einmal", "Ich sehe sie nicht"],
+      "aloud": "Es ist nicht wie am Fernseher. Das verwechselt man leicht. Schauen Sie noch einmal, Zeichen für Zeichen, und achten Sie auf große Buchstaben. Der Buchstabe O und die Null sehen ähnlich aus, und auch das I, das L und die Eins. Ändern Sie es und tippen Sie auf: Noch einmal."
+    },
+    "lgKeep": {
+      "title": "Einmal im Monat „EXTEND“ drücken",
+      "body": "Öffnen Sie am Fernseher „Developer Mode“ und drücken Sie diesen Knopf. Sonst löscht der Fernseher {app}, und sie muss neu drauf.",
+      "buttons": ["Verstanden"],
+      "aloud": "Das ist wichtig. Öffnen Sie einmal im Monat am Fernseher Developer Mode und drücken Sie den Knopf Extend. Wenn Sie länger warten, löscht der Fernseher {app}, und sie muss neu drauf. Schreiben Sie es in Ihren Kalender. Wir sind fertig: Das haben Sie sehr gut gemacht."
+    },
+    "lgKeep.auto": {
+      "title": "Öffnen Sie sie mindestens einmal im Monat",
+      "body": "Dann löscht der Fernseher sie nicht. Wenn sie einmal fehlt, kommen Sie hierher zurück, und wir bringen sie wieder drauf.",
+      "buttons": ["Verstanden"],
+      "aloud": "Noch eine letzte Sache. Öffnen Sie {app} am Fernseher mindestens einmal im Monat. Dann löscht der Fernseher sie nicht. Wenn sie einmal fehlt, kommen Sie hierher zurück, und wir bringen sie wieder drauf. Wir sind fertig: Das haben Sie sehr gut gemacht."
     }
   }
 }

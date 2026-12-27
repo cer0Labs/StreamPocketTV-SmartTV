@@ -121,14 +121,30 @@ class LgInstaller {
     return await installedVersion(appId) == null;
   }
 
-  /// Abre la app en la tele. Si no lo consigue no pasa nada: ya está instalada.
-  Future<void> launch(String appId) {
+  /// El identificador del plazo del modo desarrollador, con el que se alarga ([renewTerm]). Nulo si no se puede leer. Quien lo tenga puede
+  /// alargarlo, y nada más; aun así, ni se enseña ni se registra.
+  ///
+  /// Esta orden no la da la herramienta de LG, sino Dev Manager y otros.
+  Future<String?> termToken() async {
+    try {
+      final text = (await _dropping(
+        _connected().then((shell) => shell.run('cat /var/luna/preferences/devmode_enabled', patience: patience)),
+      )).trim();
+      return RegExp(r'^[0-9a-zA-Z]{8,128}$').hasMatch(text) ? text : null;
+    } on TvException {
+      return null;
+    }
+  }
+
+  /// Abre la app en la tele. Con [termToken], le pasa el identificador del plazo para que lo alargue ella sola. Si no lo consigue no pasa nada:
+  /// ya está instalada.
+  Future<void> launch(String appId, {String? termToken}) {
     _mustBeAppId(appId);
     return _retrying(
       (shell) => shell.ask('com.webos.applicationManager/launch', {
         'id': appId,
         'subscribe': false,
-        'params': <String, Object?>{},
+        'params': {'devModeToken': ?termToken},
       }, patience: patience),
     ).then((_) {}, onError: (_) {});
   }

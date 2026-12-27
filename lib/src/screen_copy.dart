@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:lg_tv/lg_tv.dart';
+
 import 'copy.dart';
 import 'guide.dart';
 import 'screens.dart';
@@ -11,6 +13,11 @@ ScreenCopy copyFor(Guide guide, Copy copy) {
   return copy.of(
     guide.screen,
     variant: switch (guide.screen) {
+      Screen.found when guide.tvs.first is LgInfo => 'lg',
+      Screen.upToDate when guide.isLg && guide.isLgRenewed => 'lgAuto',
+      Screen.lgKeep => guide.isLgRenewed ? 'auto' : '',
+      Screen.tooOld || Screen.done || Screen.anotherDay || Screen.upToDate || Screen.appGone when guide.isLg => 'lg',
+      Screen.lgStore || Screen.lgModeOn || Screen.lgKeyServer || Screen.lgCode => guide.lgVariant,
       Screen.found => guide.willAskAccount(guide.tvs.first) ? 'account' : '',
       Screen.newVersion => guide.knownName.isEmpty ? '' : 'several',
       Screen.allowAgain => guide.tvs.length > 1 ? 'several' : '',
@@ -41,11 +48,14 @@ ScreenCopy copyFor(Guide guide, Copy copy) {
   );
 }
 
-/// El nombre que le ha puesto su dueño a la tele, o «Tele Samsung» si no tiene.
-String tvName(Guide guide, Copy copy) {
-  final name = guide.tvs.firstOrNull?.name ?? guide.tv?.name ?? '';
-  return name.isEmpty ? copy.fixed('unknownTv') : name;
-}
+/// El nombre que le ha puesto su dueño a la tele de la que se habla.
+String tvName(Guide guide, Copy copy) => nameOf(guide.tvs.firstOrNull ?? guide.tv, copy);
+
+/// El nombre que le ha puesto su dueño a [tv], o «Tele Samsung» o «Tele LG» si no tiene.
+String nameOf(HomeTv? tv, Copy copy) => switch (tv?.name ?? '') {
+  '' => copy.fixed(tv is LgInfo ? 'unknownLg' : 'unknownTv'),
+  final name => name,
+};
 
 /// Un número dicho cifra a cifra: 192 se lee «1, 9, 2».
 String _spoken(String number) => number.split('').join(', ');

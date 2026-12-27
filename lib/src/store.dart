@@ -17,6 +17,9 @@ class KnownTv {
     this.package = '',
     this.usesAccount = false,
     this.app = TvApp.current,
+    this.key = '',
+    this.code = '',
+    this.renews = false,
   });
 
   /// El identificador que da la tele en la red: no cambia aunque cambie su dirección.
@@ -37,10 +40,30 @@ class KnownTv {
   /// firma, la tele obliga a quitar la app, con sus datos.
   final bool usesAccount;
 
-  /// Cuál de los dos paquetes le va.
+  /// Cuál de los paquetes le va. Dice también de qué marca es.
   final TvApp app;
 
-  KnownTv copyWith({String? host, String? name, String? pass, String? version, String? package, bool? usesAccount, TvApp? app}) => KnownTv(
+  /// En una LG, la clave que da ella, cifrada, y el código que la abre. Vacíos si aún no se tienen.
+  final String key;
+  final String code;
+
+  /// En una LG, si la app alarga sola el plazo del modo desarrollador. Si no, hay que hacerlo a mano en la tele.
+  final bool renews;
+
+  bool get isLg => app.isLg;
+
+  KnownTv copyWith({
+    String? host,
+    String? name,
+    String? pass,
+    String? version,
+    String? package,
+    bool? usesAccount,
+    TvApp? app,
+    String? key,
+    String? code,
+    bool? renews,
+  }) => KnownTv(
     id: id,
     host: host ?? this.host,
     name: name ?? this.name,
@@ -49,6 +72,9 @@ class KnownTv {
     package: package ?? this.package,
     usesAccount: usesAccount ?? this.usesAccount,
     app: app ?? this.app,
+    key: key ?? this.key,
+    code: code ?? this.code,
+    renews: renews ?? this.renews,
   );
 
   Map<String, Object?> toJson() => {
@@ -60,6 +86,7 @@ class KnownTv {
     'package': package,
     'usesAccount': usesAccount,
     'app': app.name,
+    if (isLg) ...{'key': key, 'code': code, 'renews': renews},
   };
 
   static KnownTv? fromJson(Object? json) {
@@ -73,7 +100,10 @@ class KnownTv {
         version: text('version'),
         package: text('package'),
         usesAccount: json['usesAccount'] == true,
-        app: json['app'] == TvApp.old.name ? TvApp.old : TvApp.current,
+        app: TvApp.values.asNameMap()[json['app']] ?? TvApp.current,
+        key: text('key'),
+        code: text('code'),
+        renews: json['renews'] == true,
       );
     }
     return null;

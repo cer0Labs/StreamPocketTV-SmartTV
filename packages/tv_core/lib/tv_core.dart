@@ -2,6 +2,7 @@
 /// versiones.
 library;
 
+export 'src/home_tv.dart' show HomeTv;
 export 'src/network.dart' show LocalNetwork, findOnNetwork;
 export 'src/tv_problem.dart' show TvException, TvProblem;
 export 'src/versions.dart' show compareVersions;

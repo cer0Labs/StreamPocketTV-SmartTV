@@ -1,10 +1,11 @@
+import 'package:lg_tv/fake_lg_tv.dart';
 import 'package:lg_tv/lg_tv.dart';
 import 'package:test/test.dart';
 
 import 'support.dart';
 
 void main() {
-  final package = LgPackage.read(ipk(padding: 700000));
+  final package = LgPackage.read(fakeIpk(padding: 700000));
 
   for (final isOld in [false, true]) {
     test('instala, abre y no deja restos en una tele ${isOld ? 'que solo sabe el cifrado de hace años' : 'de ahora'}', () async {
@@ -30,7 +31,7 @@ void main() {
     final tv = await readyTv();
     final installer = await installerFor(tv);
     await installer.install(package);
-    await installer.install(LgPackage.read(ipk(version: '1.3.0')));
+    await installer.install(LgPackage.read(fakeIpk(version: '1.3.0')));
     expect(await installer.installedVersion(package.appId), '1.3.0');
     expect(await installer.remove(package.appId), isTrue);
     expect(tv.apps, isEmpty);

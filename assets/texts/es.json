@@ -21,7 +21,7 @@
     "helpData": "Datos para quien te ayuda",
     "helpAbout": "Sobre esta aplicación",
     "close": "Cerrar",
-    "share": "Hola. Estoy poniendo {app} en mi tele Samsung y me he quedado en «{title}». ¿Me ayudas?",
+    "share": "Hola. Estoy poniendo {app} en mi tele y me he quedado en «{title}». ¿Me ayudas?",
     "leaveTitle": "¿Lo dejamos para otro día?",
     "leaveBody": "Recuerdo por dónde vas. Otro día seguimos desde ahí.",
     "leaveStay": "Seguir ahora",
@@ -36,7 +36,7 @@
     "googleBody": "Toca el enlace de abajo, el que habla de Google. Escribe tu correo de Google, y Samsung te manda un código a ese correo.",
     "understood": "Entendido",
     "tryAgain": "Probar otra vez",
-    "aboutBody": "Esta aplicación del móvil pone {app} en tu tele Samsung. Es gratis y de código abierto. No está hecha ni aprobada por Samsung.",
+    "aboutBody": "Esta aplicación del móvil pone {app} en tu tele Samsung o LG. Es gratis y de código abierto. No está hecha ni aprobada por Samsung ni por LG.",
     "ordinal1": "primera",
     "ordinal2": "segunda",
     "ordinal3": "tercera",
@@ -56,7 +56,9 @@
     "inches": "{inches} pulgadas",
     "anyApp": "la que no uses",
     "permissionIphone": "Red local",
-    "permissionAndroid": "Dispositivos cercanos"
+    "permissionAndroid": "Dispositivos cercanos",
+    "unknownLg": "Tele LG",
+    "lgCode": "Las 6 letras que salen en la tele"
   },
   "screens": {
     "account": {
@@ -103,11 +105,23 @@
       "buttons": ["Entendido"],
       "aloud": "Así se abre en la tele. Pulsa en el mando el botón con una casa, y ve a {tvApps}. Suele estar al final. Busca un dibujo como este. Debajo pone {app}."
     },
+    "anotherDay.lg": {
+      "title": "Así se abre en la tele",
+      "body": "Pulsa en el mando el botón con una casa y ve hasta el final de tus aplicaciones: busca este dibujo.",
+      "buttons": ["Entendido"],
+      "aloud": "Así se abre en la tele. Pulsa en el mando el botón con una casa, y ve hasta el final de tus aplicaciones. Busca un dibujo como este. Debajo pone {app}."
+    },
     "appGone": {
       "title": "La aplicación ya no está en la tele",
       "body": "A veces la tele la borra al ponerse al día. Enciéndela y la ponemos otra vez.",
       "buttons": ["Ponerla otra vez"],
       "aloud": "La aplicación ya no está en la tele. A veces la tele la borra al ponerse al día. Enciende la tele y toca: Ponerla otra vez."
+    },
+    "appGone.lg": {
+      "title": "La aplicación ya no está en la tele",
+      "body": "La tele la borra cuando pasa mucho tiempo sin usarla. Enciéndela y la ponemos otra vez.",
+      "buttons": ["Ponerla otra vez"],
+      "aloud": "La aplicación ya no está en la tele. La borra cuando pasa mucho tiempo sin usarla. Enciende la tele y toca: Ponerla otra vez."
     },
     "askNetwork": {
       "title": "Tu móvil te va a preguntar una cosa",
@@ -207,11 +221,23 @@
       "buttons": ["Terminar", "¿Cómo la abro?"],
       "aloud": "¡Listo! Ya tienes {app} en tu tele. Se acaba de abrir: sigue allí con el mando. Si no la ves, toca: ¿Cómo la abro? Lo has hecho muy bien."
     },
+    "done.lg": {
+      "title": "¡Listo! Ya está en tu tele",
+      "body": "Se acaba de abrir en la tele. Si no la ves, toca «¿Cómo la abro?». Y queda una cosa importante: toca «Seguir».",
+      "buttons": ["Seguir", "¿Cómo la abro?"],
+      "aloud": "¡Listo! Ya tienes {app} en tu tele. Se acaba de abrir. Si no la ves, toca: ¿Cómo la abro? Queda una cosa importante. Toca: Seguir."
+    },
     "found": {
       "title": "¿Es esta tu tele?",
       "body": "Si en casa solo tienes una tele Samsung, es esta.",
       "buttons": ["Sí, es esta", "No es esta"],
       "aloud": "He encontrado una tele. Se llama {name}. Si en casa solo tienes una tele Samsung, es esta. Toca: Sí, es esta."
+    },
+    "found.lg": {
+      "title": "¿Es esta tu tele?",
+      "body": "Si en casa solo tienes una tele LG, es esta.",
+      "buttons": ["Sí, es esta", "No es esta"],
+      "aloud": "He encontrado una tele. Se llama {name}. Si en casa solo tienes una tele LG, es esta. Toca: Sí, es esta."
     },
     "found.account": {
       "title": "¿Es esta tu tele?",
@@ -452,6 +478,12 @@
       "buttons": ["Cerrar", "Buscar otra tele"],
       "aloud": "{app} no funciona en esta tele. Hace falta una Samsung de 2017 o más nueva."
     },
+    "tooOld.lg": {
+      "title": "{app} no funciona en esta tele",
+      "body": "Hace falta una LG de 2018 o más nueva.",
+      "buttons": ["Cerrar", "Buscar otra tele"],
+      "aloud": "{app} no funciona en esta tele. Hace falta una LG de 2018 o más nueva."
+    },
     "trouble": {
       "title": "Algo no ha salido bien",
       "body": "No has hecho nada mal. Vamos a probar otra vez.",
@@ -516,6 +548,18 @@
       "buttons": ["Cerrar", "Instalar en otra tele"],
       "aloud": "{app} está al día. Tienes la última versión. Para abrirla en la tele, pulsa en el mando el botón con una casa, y ve a {tvApps}. Suele estar al final."
     },
+    "upToDate.lg": {
+      "title": "{app} está al día",
+      "body": "Tienes la última versión. Recuerda: una vez al mes, abre «Developer Mode» en la tele y pulsa «EXTEND».",
+      "buttons": ["Cerrar", "Instalar en otra tele"],
+      "aloud": "{app} está al día. Tienes la última versión. Recuerda: una vez al mes, abre «Developer Mode» en la tele y pulsa «EXTEND». Si no, la tele la borra."
+    },
+    "upToDate.lgAuto": {
+      "title": "{app} está al día",
+      "body": "Tienes la última versión. Ábrela en la tele al menos una vez al mes, y así no se borra.",
+      "buttons": ["Cerrar", "Instalar en otra tele"],
+      "aloud": "{app} está al día. Tienes la última versión. Ábrela en la tele al menos una vez al mes, y así no se borra."
+    },
     "vpn": {
       "title": "Apaga un momento la VPN del móvil",
       "body": "Es una aplicación que no me deja ver la tele. A veces viene con el antivirus. Apágala y sigo yo.",
@@ -530,9 +574,9 @@
     },
     "welcome": {
       "title": "Vamos a poner {app} en tu tele",
-      "body": "Enciende la tele y coge su mando, el de Samsung. Yo te guío paso a paso, sin prisa.",
+      "body": "Enciende la tele y coge su mando, el que vino con ella. Yo te guío paso a paso, sin prisa.",
       "buttons": ["Empezar"],
-      "aloud": "Hola. Vamos a poner {app} en tu tele Samsung. Enciende la tele y coge su mando: el de Samsung, no el de Movistar, Orange o Vodafone. Yo te guío paso a paso, sin prisa. Cuando quieras, toca el botón grande de abajo: Empezar."
+      "aloud": "Hola. Vamos a poner {app} en tu tele Samsung o LG. Enciende la tele y coge su mando: el que vino con ella, no el de Movistar, Orange o Vodafone. Yo te guío paso a paso, sin prisa. Cuando quieras, toca el botón grande de abajo: Empezar."
     },
     "whichHome": {
       "title": "¿A cuál se parece tu tele?",
@@ -556,6 +600,97 @@
       "body": "Es fácil equivocarse. Volvemos a esa ventana y lo escribimos otra vez.",
       "buttons": ["Escribirlo otra vez"],
       "aloud": "El número de la tele es distinto. Es fácil equivocarse. Volvemos a esa ventana y lo escribimos otra vez."
+    },
+    "lgAccount": {
+      "title": "Hazte una cuenta de LG",
+      "body": "LG la pide para dejarte instalar, y es gratis. En su página, toca «SIGN IN», arriba a la derecha, y crea tu cuenta.",
+      "buttons": ["Abrir la página de LG", "Ya tengo cuenta"],
+      "aloud": "LG pide una cuenta para dejarte instalar. Es gratis. Toca: Abrir la página de LG. Allí, arriba a la derecha, toca donde pone «sign in», y crea tu cuenta. Apunta el correo y la contraseña, porque luego los escribirás en la tele. Cuando la tengas, vuelve aquí y toca: Ya tengo cuenta.",
+      "more": "Es una cuenta de programador, aunque no lo seas: solo sirve para que la tele te deje poner aplicaciones. La página está en inglés."
+    },
+    "lgStore": {
+      "title": "Instala «Developer Mode» en la tele",
+      "body": "Pulsa en el mando el botón con una casa y abre la tienda de aplicaciones. Con la lupa, busca «Developer Mode».",
+      "buttons": ["Ya la tengo", "No la encuentro"],
+      "aloud": "Ahora, en la tele. Pulsa en el mando el botón con una casa, y abre la tienda de aplicaciones. Con la lupa, busca «Developer Mode». Se escribe como lo ves en el dibujo. Instálala, y toca aquí: Ya la tengo."
+    },
+    "lgStore.again": {
+      "title": "Vamos a buscarla con calma",
+      "body": "La tienda se llama «Apps» o «LG Content Store». Toca la lupa y escribe solo «developer». La tele tiene que tener internet.",
+      "buttons": ["Ya la tengo", "Avisar a alguien"],
+      "aloud": "Vamos a buscarla con calma. La tienda de la tele se llama Apps, o LG Content Store. Toca la lupa y escribe solo la primera palabra, developer. La tele tiene que tener internet."
+    },
+    "lgSignIn": {
+      "title": "Ábrela y entra con tu cuenta",
+      "body": "Abre «Developer Mode» y escribe el correo y la contraseña de tu cuenta de LG.",
+      "buttons": ["Ya he entrado", "No me deja entrar"],
+      "aloud": "Abre «Developer Mode» en la tele. Te pide el correo y la contraseña de tu cuenta de LG: escríbelos con el mando. Cuando hayas entrado, toca: Ya he entrado."
+    },
+    "lgNoEntry": {
+      "title": "Vamos a probar tu cuenta aquí",
+      "body": "Abre la página de LG en el móvil y entra con el mismo correo. Si te pide aceptar algo, acéptalo.",
+      "buttons": ["Abrir la página de LG", "Probar otra vez en la tele"],
+      "aloud": "Vamos a probar tu cuenta en el móvil. Toca: Abrir la página de LG, y entra con el mismo correo y la misma contraseña. Si te pide aceptar algo, acéptalo. Después, vuelve aquí y toca: Probar otra vez en la tele."
+    },
+    "lgModeOn": {
+      "title": "Enciende «Dev Mode Status»",
+      "body": "Es el primer botón de la tele. Al encenderlo, la tele se apaga y se enciende sola. Yo te aviso.",
+      "buttons": ["", "No pasa nada"],
+      "aloud": "En la tele, enciende el primer botón: pone «Dev Mode Status». Al encenderlo, la tele se apaga y se enciende sola. No se borra nada. Yo te aviso."
+    },
+    "lgModeOn.again": {
+      "title": "Prueba otra vez con «Dev Mode Status»",
+      "body": "Muévete con el aro del mando hasta ese botón y pulsa en el centro. Si la tele pregunta algo, di que sí.",
+      "buttons": ["Entrar otra vez con mi cuenta", "Avisar a alguien"],
+      "aloud": "Vamos a probar otra vez. Muévete con el aro del mando hasta el botón «Dev Mode Status», y pulsa en el centro. Si la tele pregunta algo, di que sí. Si no ves ese botón, toca: Entrar otra vez con mi cuenta."
+    },
+    "lgRestarting": {
+      "title": "La tele se está encendiendo",
+      "body": "Puede tardar un minuto. Yo te aviso.",
+      "buttons": ["", "Ya está encendida"],
+      "aloud": "Muy bien. La tele se está encendiendo. Puede tardar un minuto. Yo te aviso."
+    },
+    "lgKeyServer": {
+      "title": "Vuelve a abrir «Developer Mode»",
+      "body": "Esta vez, enciende «Key Server». En cuanto lo hagas, sigo yo.",
+      "buttons": ["", "No lo encuentro"],
+      "aloud": "Vuelve a abrir «Developer Mode» en la tele. Esta vez, enciende el botón de más abajo: pone «Key Server». En cuanto lo hagas, sigo yo."
+    },
+    "lgKeyServer.again": {
+      "title": "Busca «Key Server» en la tele",
+      "body": "Pulsa el botón con una casa y abre «Developer Mode»: está con tus aplicaciones. «Key Server» es el botón de más abajo.",
+      "buttons": ["", "Avisar a alguien"],
+      "aloud": "Pulsa en el mando el botón con una casa. Busca «Developer Mode» entre tus aplicaciones y ábrela. El botón «Key Server» es el de más abajo. Enciéndelo. En cuanto lo hagas, sigo yo."
+    },
+    "lgCode": {
+      "title": "Escribe las 6 letras de la tele",
+      "body": "Están abajo a la izquierda. Fíjate en cuáles son mayúsculas y cuáles no.",
+      "buttons": ["Listo", "No las veo"],
+      "aloud": "En la tele, abajo a la izquierda, han salido seis letras y números. Escríbelos aquí iguales. Fíjate en cuáles son mayúsculas y cuáles no. Cuando acabes, toca: Listo."
+    },
+    "lgCode.again": {
+      "title": "Mira abajo a la izquierda",
+      "body": "Van detrás de «Passphrase», en la misma pantalla de «Key Server». Son seis letras y números.",
+      "buttons": ["Listo", "Avisar a alguien"],
+      "aloud": "Mira en la tele, abajo a la izquierda, en la misma pantalla donde has encendido «Key Server». Pone «Passphrase», y detrás van seis letras y números. Escríbelos aquí, y toca: Listo."
+    },
+    "lgCode.wrong": {
+      "title": "No son iguales que en la tele",
+      "body": "Míralas otra vez, una a una. La O y el 0 se parecen, y también la I, la l y el 1.",
+      "buttons": ["Probar otra vez", "No las veo"],
+      "aloud": "No son iguales que en la tele. Es fácil confundirse. Míralas otra vez, una a una, y fíjate en las mayúsculas. La letra o y el cero se parecen, y también la i, la ele y el uno. Corrígelas y toca: Probar otra vez."
+    },
+    "lgKeep": {
+      "title": "Una vez al mes, pulsa «EXTEND»",
+      "body": "Abre «Developer Mode» en la tele y pulsa ese botón. Si no, la tele borra {app} y hay que ponerla otra vez.",
+      "buttons": ["Entendido"],
+      "aloud": "Esto es importante. Una vez al mes, abre «Developer Mode» en la tele y pulsa el botón «EXTEND». Si pasa más tiempo, la tele borra {app}, y hay que ponerla otra vez. Apúntalo en el calendario. Ya hemos terminado: lo has hecho muy bien."
+    },
+    "lgKeep.auto": {
+      "title": "Ábrela al menos una vez al mes",
+      "body": "Así la tele no la borra. Si algún día falta, vuelve aquí y la ponemos otra vez.",
+      "buttons": ["Entendido"],
+      "aloud": "Una última cosa. Abre {app} en la tele al menos una vez al mes. Así la tele no la borra. Si algún día falta, vuelve aquí y la ponemos otra vez. Ya hemos terminado: lo has hecho muy bien."
     }
   }
 }

@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:tv_core/tv_core.dart';
+
 /// Los puertos por los que una LG contesta a los móviles, con o sin modo desarrollador. Los modelos nuevos solo atienden al seguro.
 typedef LgPorts = ({int secure, int plain});
 
 /// Lo que una tele LG dice de sí misma en la red de casa, sin haberla preparado ni pedirle permiso.
-class LgInfo {
+class LgInfo implements HomeTv {
   const LgInfo({required this.host, required this.id, this.name = '', this.model = '', this.version = ''});
 
   static const ports = (secure: 3001, plain: 3000);
@@ -69,27 +71,36 @@ class LgInfo {
     }
   }
 
+  @override
   final String host;
 
   /// Su identificador en la red. No se enseña ni se registra.
+  @override
   final String id;
-
-  /// Como la ha llamado su dueño. Vacío si no lo dice.
+  @override
   final String name;
-
-  /// El modelo de la etiqueta. Vacío si no lo dice.
+  @override
   final String model;
+
+  /// Estas no dicen en qué idioma están.
+  @override
+  String get language => '';
 
   /// La versión del sistema por dentro, como `7.3.0`. Vacía si no la dice.
   final String version;
 
+  int? get _major => int.tryParse(version.split('.').first);
+
   /// El año del sistema, que es el nombre que le da LG: webOS 22 es la 7, webOS 23 la 8, y así. Nulo si no se sabe o si es anterior, que
   /// iban con otra cuenta.
-  int? get webOs => switch (int.tryParse(version.split('.').first)) {
+  int? get webOs => switch (_major) {
     final major? when major >= 7 => major + 15,
     _ => null,
   };
 
-  /// Si es demasiado antigua para la app, que necesita webOS 22. Si no dice su versión, se le da un voto de confianza.
-  bool get isTooOld => version.isNotEmpty && webOs == null;
+  /// Si le va el paquete de las teles de 2018 a 2021, que son webOS 4, 5 y 6. A la que no dice su versión, también: ese funciona en todas.
+  bool get isOld => (_major ?? 0) < 7;
+
+  /// Si es demasiado antigua para la app, que llega hasta webOS 4. Si no dice su versión, se le da un voto de confianza.
+  bool get isTooOld => (_major ?? 4) < 4;
 }

@@ -18,6 +18,7 @@ Pace fastPace({Duration permission = const Duration(milliseconds: 60), Duration 
   awake: awake,
   look: const Duration(milliseconds: 25),
   call: const Duration(milliseconds: 150),
+  knock: const Duration(milliseconds: 700),
   moreTvs: const Duration(milliseconds: 20),
   search: const Duration(milliseconds: 2500),
   beforeNotice: const Duration(milliseconds: 5),
@@ -39,12 +40,12 @@ const phoneHost = '127.0.0.1';
 
 /// Quien hace la app, que la firma en su PC para las teles de 2022.
 final _sdk = FakeSdk();
-final _homeKey = RsaKey.generate();
+final homeKey = RsaKey.generate();
 
 /// StreamPocketTV, sin nada dentro. Firmada, salvo que se diga lo contrario.
 Uint8List tvPackage(String version, {String id = TvAppSource.appId, bool isSigned = true, RsaKey? key, String tizen = '6.5'}) {
   final package = _package(version, id, tizen);
-  return isSigned ? signPackage(package, _sdk.profile(key ?? _homeKey)) : package;
+  return isSigned ? signPackage(package, _sdk.profile(key ?? homeKey)) : package;
 }
 
 Uint8List _package(String version, String id, String tizen) => zip([
@@ -58,18 +59,22 @@ Uint8List _package(String version, String id, String tizen) => zip([
   (name: 'index.html', content: Uint8List.fromList('<title>x</title>'.codeUnits)),
 ]);
 
-/// Los ficheros que lleva dentro el instalador: la app y, si se le da, la de las teles antiguas.
+/// Los ficheros que lleva dentro el instalador: la app y, si se le dan, la de las teles antiguas y las dos de LG.
 class FakeBundle extends CachingAssetBundle {
-  FakeBundle(this.package, [this.oldPackage]);
+  FakeBundle(this.package, [this.oldPackage, this.lgPackage, this.oldLgPackage]);
 
   final Uint8List? package;
   final Uint8List? oldPackage;
+  final Uint8List? lgPackage;
+  final Uint8List? oldLgPackage;
 
   @override
   Future<ByteData> load(String key) async {
     final wanted = switch (key) {
       'assets/tv/StreamPocketTV.wgt' => package,
       'assets/tv/StreamPocketTV-2017.wgt' => oldPackage,
+      'assets/tv/StreamPocketTV.ipk' => lgPackage,
+      'assets/tv/StreamPocketTV-2018.ipk' => oldLgPackage,
       _ => null,
     };
     return ByteData.sublistView(wanted ?? (throw FlutterError('No está $key')));

@@ -8,6 +8,7 @@ import '../guide.dart';
 import '../screens.dart';
 import '../theme.dart';
 import 'glow.dart';
+import 'lg_screens.dart';
 import 'remote.dart';
 import 'tv.dart';
 import 'tv_screens.dart';
@@ -21,6 +22,7 @@ class Scene extends StatelessWidget {
 
   /// Lo alto que puede ser el dibujo de [screen], comparado con su ancho.
   static double shapeOf(Screen screen) => switch (screen) {
+    Screen.lgCode => 0.6,
     Screen.typing || Screen.opening || Screen.writing || Screen.preparing || Screen.waiting || Screen.installing => 0.82,
     Screen.done || Screen.upToDate => 0.74,
     _ when _signs.containsKey(screen) => 0.62,
@@ -42,6 +44,8 @@ class Scene extends StatelessWidget {
     Screen.account: Icons.account_circle_rounded,
     Screen.noAccount: Icons.account_circle_rounded,
     Screen.accountRefused: Icons.account_circle_rounded,
+    Screen.lgAccount: Icons.account_circle_rounded,
+    Screen.lgNoEntry: Icons.account_circle_rounded,
     Screen.noEmail: Icons.mail_rounded,
     Screen.tooManyTries: Icons.schedule_rounded,
     Screen.samsungDown: Icons.schedule_rounded,
@@ -169,7 +173,16 @@ class Scene extends StatelessWidget {
       glow: glow,
     ),
     Screen.done || Screen.upToDate => const _Celebration(),
-    Screen.anotherDay => _Alone(_find(glow)),
+    Screen.anotherDay => _Alone(guide.isLg ? LgHomeScreen(name: 'StreamPocketTV', glow: glow) : _find(glow)),
+    Screen.lgStore => _Alone(LgStoreScreen(glow: glow)),
+    Screen.lgSignIn => _Alone(LgSignInScreen(glow: glow)),
+    Screen.lgModeOn => _Alone(LgDeveloperScreen(lit: LgPart.mode, isModeOn: false, glow: glow)),
+    Screen.lgRestarting => _Alone(LgStartingScreen(opacity: 0.35 + 0.65 * (1 - (glow * 2 - 1).abs()))),
+    Screen.lgKeyServer => _Alone(LgDeveloperScreen(lit: LgPart.keyServer, glow: glow)),
+    Screen.lgCode => _Alone(LgDeveloperScreen(lit: LgPart.code, isKeyOn: true, glow: glow)),
+    Screen.lgKeep => _Alone(
+      guide.isLgRenewed ? LgHomeScreen(name: 'StreamPocketTV', glow: glow) : LgDeveloperScreen(lit: LgPart.extend, glow: glow),
+    ),
     // Las demás llevan un dibujo sencillo, o no llevan ninguno.
     _ => const SizedBox.shrink(),
   };

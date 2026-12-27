@@ -21,7 +21,7 @@
     "helpData": "Dati per chi ti aiuta",
     "helpAbout": "Su questa applicazione",
     "close": "Chiudi",
-    "share": "Ciao. Sto mettendo {app} sulla mia TV Samsung e non riesco ad andare oltre «{title}». Mi aiuti?",
+    "share": "Ciao. Sto mettendo {app} sulla mia TV e non riesco ad andare oltre «{title}». Mi aiuti?",
     "leaveTitle": "Continuiamo un altro giorno?",
     "leaveBody": "Mi ricordo a che punto sei. Un altro giorno ripartiamo da lì.",
     "leaveStay": "Continua adesso",
@@ -36,7 +36,7 @@
     "googleBody": "Tocca il collegamento in basso, quello che parla di Google. Scrivi il tuo indirizzo Google, e Samsung ci manda un codice.",
     "understood": "Ho capito",
     "tryAgain": "Riprova",
-    "aboutBody": "Questa applicazione del telefono mette {app} sulla tua TV Samsung. È gratis e a codice aperto. Non è fatta né approvata da Samsung.",
+    "aboutBody": "Questa applicazione del telefono mette {app} sulla tua TV Samsung o LG. È gratis e a codice aperto. Non è fatta né approvata da Samsung o da LG.",
     "ordinal1": "prima",
     "ordinal2": "seconda",
     "ordinal3": "terza",
@@ -56,7 +56,9 @@
     "inches": "{inches} pollici",
     "anyApp": "quella che non usi",
     "permissionIphone": "Rete locale",
-    "permissionAndroid": "Dispositivi nelle vicinanze"
+    "permissionAndroid": "Dispositivi nelle vicinanze",
+    "unknownLg": "TV LG",
+    "lgCode": "Le 6 lettere che appaiono sulla TV"
   },
   "screens": {
     "account": {
@@ -103,11 +105,23 @@
       "buttons": ["Ho capito"],
       "aloud": "Così si apre sulla TV. Sul telecomando premi il pulsante con una casa, e vai a {tvApps}. Di solito è alla fine. Cerca un disegno come questo. Sotto c’è scritto {app}."
     },
+    "anotherDay.lg": {
+      "title": "Così si apre sulla TV",
+      "body": "Sul telecomando premi il pulsante con una casa e vai fino in fondo alle tue app: cerca questo disegno.",
+      "buttons": ["Ho capito"],
+      "aloud": "Così si apre sulla TV. Sul telecomando premi il pulsante con una casa, e vai fino in fondo alle tue app. Cerca un disegno come questo. Sotto c’è scritto {app}."
+    },
     "appGone": {
       "title": "L’applicazione non è più sulla TV",
       "body": "A volte la TV la cancella quando si aggiorna. Accendila e la rimettiamo.",
       "buttons": ["Rimettila"],
       "aloud": "L’applicazione non è più sulla TV. A volte la TV la cancella quando si aggiorna. Accendi la TV e tocca: Rimettila."
+    },
+    "appGone.lg": {
+      "title": "L’applicazione non è più sulla TV",
+      "body": "La TV la cancella quando passa molto tempo senza usarla. Accendila e la rimettiamo.",
+      "buttons": ["Rimettila"],
+      "aloud": "L’applicazione non è più sulla TV. La TV la cancella quando passa molto tempo senza usarla. Accendi la TV e tocca: Rimettila."
     },
     "askNetwork": {
       "title": "Il telefono ti chiederà una cosa",
@@ -207,11 +221,23 @@
       "buttons": ["Finisci", "Come la apro?"],
       "aloud": "Fatto! Adesso hai {app} sulla tua TV. Si è appena aperta: continua lì con il telecomando. Se non la vedi, tocca: Come la apro? Hai fatto benissimo."
     },
+    "done.lg": {
+      "title": "Fatto! È già sulla tua TV",
+      "body": "Si è appena aperta. Se non la vedi, tocca «Come la apro?». Resta una cosa importante: tocca «Continua».",
+      "buttons": ["Continua", "Come la apro?"],
+      "aloud": "Fatto! Adesso hai {app} sulla tua TV. Si è appena aperta. Se non la vedi, tocca: Come la apro? Resta una cosa importante. Tocca: Continua."
+    },
     "found": {
       "title": "È questa la tua TV?",
       "body": "Se in casa hai una sola TV Samsung, è questa.",
       "buttons": ["Sì, è questa", "Non è questa"],
       "aloud": "Ho trovato una TV. Si chiama {name}. Se in casa hai una sola TV Samsung, è questa. Tocca: Sì, è questa."
+    },
+    "found.lg": {
+      "title": "È questa la tua TV?",
+      "body": "Se in casa hai una sola TV LG, è questa.",
+      "buttons": ["Sì, è questa", "Non è questa"],
+      "aloud": "Ho trovato una TV. Si chiama {name}. Se in casa hai una sola TV LG, è questa. Tocca: Sì, è questa."
     },
     "found.account": {
       "title": "È questa la tua TV?",
@@ -452,6 +478,12 @@
       "buttons": ["Chiudi", "Cerca un’altra TV"],
       "aloud": "{app} non funziona su questa TV. Serve una Samsung del 2017 o più nuova."
     },
+    "tooOld.lg": {
+      "title": "{app} non funziona su questa TV",
+      "body": "Serve una LG del 2018 o più nuova.",
+      "buttons": ["Chiudi", "Cerca un’altra TV"],
+      "aloud": "{app} non funziona su questa TV. Serve una LG del 2018 o più nuova."
+    },
     "trouble": {
       "title": "Qualcosa non è andato bene",
       "body": "Non hai sbagliato niente. Proviamo un’altra volta.",
@@ -516,6 +548,18 @@
       "buttons": ["Chiudi", "Installa su un’altra TV"],
       "aloud": "{app} è aggiornata. Hai l’ultima versione. Per aprirla sulla TV, premi sul telecomando il pulsante con una casa, e vai a {tvApps}. Di solito è alla fine."
     },
+    "upToDate.lg": {
+      "title": "{app} è aggiornata",
+      "body": "Hai l’ultima versione. Ricorda: una volta al mese, apri «Developer Mode» sulla TV e premi «EXTEND».",
+      "buttons": ["Chiudi", "Installa su un’altra TV"],
+      "aloud": "{app} è aggiornata. Hai l’ultima versione. Ricorda: una volta al mese, apri Developer Mode sulla TV e premi Extend. Altrimenti la TV la cancella."
+    },
+    "upToDate.lgAuto": {
+      "title": "{app} è aggiornata",
+      "body": "Hai l’ultima versione. Aprila sulla TV almeno una volta al mese, così non si cancella.",
+      "buttons": ["Chiudi", "Installa su un’altra TV"],
+      "aloud": "{app} è aggiornata. Hai l’ultima versione. Aprila sulla TV almeno una volta al mese, così non si cancella."
+    },
     "vpn": {
       "title": "Spegni un momento la VPN del telefono",
       "body": "È un’applicazione che non mi lascia vedere la TV. A volte arriva con l’antivirus. Spegnila e continuo io.",
@@ -530,9 +574,9 @@
     },
     "welcome": {
       "title": "Mettiamo {app} sulla tua TV",
-      "body": "Accendi la TV e prendi il suo telecomando, quello di Samsung. Ti guido io passo dopo passo, senza fretta.",
+      "body": "Accendi la TV e prendi il suo telecomando, quello che era nella scatola. Ti guido io passo dopo passo, senza fretta.",
       "buttons": ["Comincia"],
-      "aloud": "Ciao. Mettiamo {app} sulla tua TV Samsung. Accendi la TV e prendi il suo telecomando: quello di Samsung, non quello di Sky o di altri. Ti guido io passo dopo passo, senza fretta. Quando vuoi, tocca il pulsante grande in basso: Comincia."
+      "aloud": "Ciao. Mettiamo {app} sulla tua TV Samsung o LG. Accendi la TV e prendi il suo telecomando: quello che era nella scatola, non quello di Sky o di altri. Ti guido io passo dopo passo, senza fretta. Quando vuoi, tocca il pulsante grande in basso: Comincia."
     },
     "whichHome": {
       "title": "A quale somiglia la tua TV?",
@@ -556,6 +600,97 @@
       "body": "È facile sbagliarsi. Torniamo a quella finestra e lo scriviamo di nuovo.",
       "buttons": ["Scriviamolo di nuovo"],
       "aloud": "Il numero della TV è diverso. È facile sbagliarsi. Torniamo a quella finestra e lo scriviamo di nuovo."
+    },
+    "lgAccount": {
+      "title": "Crea un account LG",
+      "body": "LG lo chiede per lasciarti installare, ed è gratis. Nella sua pagina tocca «SIGN IN», in alto a destra, e crea il tuo account.",
+      "buttons": ["Apri la pagina di LG", "Ho già un account"],
+      "aloud": "LG chiede un account per lasciarti installare. È gratis. Tocca: Apri la pagina di LG. Lì, in alto a destra, tocca sign in, e crea il tuo account. Scriviti l’e-mail e la password, perché poi le scriverai sulla TV. Quando ce l’hai, torna qui e tocca: Ho già un account.",
+      "more": "È un account da sviluppatore, anche se non lo sei: serve solo perché la TV ti lasci mettere applicazioni. La pagina è in inglese."
+    },
+    "lgStore": {
+      "title": "Installa «Developer Mode» sulla TV",
+      "body": "Sul telecomando premi il pulsante con una casa e apri il negozio delle app. Con la lente cerca «Developer Mode».",
+      "buttons": ["Ce l’ho", "Non la trovo"],
+      "aloud": "Adesso, sulla TV. Sul telecomando premi il pulsante con una casa, e apri il negozio delle app. Con la lente cerca Developer Mode. Installala, e poi tocca qui: Ce l’ho."
+    },
+    "lgStore.again": {
+      "title": "Cerchiamola con calma",
+      "body": "Il negozio si chiama «Apps» o «LG Content Store». Scegli la lente e scrivi solo «developer». La TV deve avere Internet.",
+      "buttons": ["Ce l’ho", "Avvisa qualcuno"],
+      "aloud": "Cerchiamola con calma. Il negozio della TV si chiama Apps, o LG Content Store. Scegli la lente e scrivi solo la prima parola, developer. La TV deve avere Internet."
+    },
+    "lgSignIn": {
+      "title": "Aprila ed entra con il tuo account",
+      "body": "Apri «Developer Mode» e scrivi l’e-mail e la password del tuo account LG.",
+      "buttons": ["Sono dentro", "Non mi fa entrare"],
+      "aloud": "Apri Developer Mode sulla TV. Ti chiede l’e-mail e la password del tuo account LG: scrivile con il telecomando. Quando sei dentro, tocca: Sono dentro."
+    },
+    "lgNoEntry": {
+      "title": "Proviamo qui il tuo account",
+      "body": "Apri la pagina di LG sul telefono ed entra con la stessa e-mail. Se ti chiede di accettare qualcosa, accetta.",
+      "buttons": ["Apri la pagina di LG", "Riprova sulla TV"],
+      "aloud": "Proviamo il tuo account sul telefono. Tocca: Apri la pagina di LG, ed entra con la stessa e-mail e la stessa password. Se ti chiede di accettare qualcosa, accetta. Poi torna qui e tocca: Riprova sulla TV."
+    },
+    "lgModeOn": {
+      "title": "Accendi «Dev Mode Status»",
+      "body": "È il primo pulsante sulla TV. Quando lo accendi, la TV si spegne e si riaccende da sola. Ti avviso io.",
+      "buttons": ["", "Non succede niente"],
+      "aloud": "Sulla TV, accendi il primo pulsante: si chiama Dev Mode Status. La TV si spegne e si riaccende da sola. Non si cancella niente. Ti avviso io."
+    },
+    "lgModeOn.again": {
+      "title": "Riprova con «Dev Mode Status»",
+      "body": "Con l’anello del telecomando vai su quel pulsante e premi al centro. Se la TV chiede qualcosa, rispondi di sì.",
+      "buttons": ["Entra di nuovo", "Avvisa qualcuno"],
+      "aloud": "Riproviamo. Con l’anello del telecomando vai sul pulsante Dev Mode Status, e premi al centro. Se la TV chiede qualcosa, rispondi di sì. Se non vedi quel pulsante, tocca: Entra di nuovo."
+    },
+    "lgRestarting": {
+      "title": "La TV si sta accendendo",
+      "body": "Può volerci un minuto. Ti avviso io.",
+      "buttons": ["", "È già accesa"],
+      "aloud": "Molto bene. La TV si sta accendendo. Può volerci un minuto. Ti avviso io."
+    },
+    "lgKeyServer": {
+      "title": "Apri di nuovo «Developer Mode»",
+      "body": "Questa volta accendi «Key Server». Appena lo fai, continuo io.",
+      "buttons": ["", "Non lo trovo"],
+      "aloud": "Apri di nuovo Developer Mode sulla TV. Questa volta accendi il pulsante più in basso: si chiama Key Server. Appena lo fai, continuo io."
+    },
+    "lgKeyServer.again": {
+      "title": "Cerca «Key Server» sulla TV",
+      "body": "Premi il pulsante con una casa e apri «Developer Mode»: è tra le tue app. «Key Server» è il pulsante più in basso.",
+      "buttons": ["", "Avvisa qualcuno"],
+      "aloud": "Sul telecomando premi il pulsante con una casa. Cerca Developer Mode tra le tue app e aprila. Il pulsante Key Server è quello più in basso. Accendilo. Appena lo fai, continuo io."
+    },
+    "lgCode": {
+      "title": "Scrivi le 6 lettere della TV",
+      "body": "Sono in basso a sinistra. Guarda bene quali sono maiuscole e quali no.",
+      "buttons": ["Fatto", "Non le vedo"],
+      "aloud": "Sulla TV, in basso a sinistra, ci sono sei lettere e numeri. Scrivili qui uguali. Guarda bene quali sono maiuscole e quali no. Quando hai finito, tocca: Fatto."
+    },
+    "lgCode.again": {
+      "title": "Guarda in basso a sinistra",
+      "body": "Sono dopo «Passphrase», nella stessa schermata di «Key Server». Sono sei lettere e numeri.",
+      "buttons": ["Fatto", "Avvisa qualcuno"],
+      "aloud": "Guarda la TV, in basso a sinistra, nella stessa schermata dove hai acceso Key Server. C’è scritto Passphrase, e dopo ci sono sei lettere e numeri. Scrivili qui, e tocca: Fatto."
+    },
+    "lgCode.wrong": {
+      "title": "Non sono uguali a quelle della TV",
+      "body": "Guardale di nuovo, una per una. La O e lo 0 si somigliano, e anche la I, la l e l’1.",
+      "buttons": ["Riprova", "Non le vedo"],
+      "aloud": "Non sono uguali a quelle della TV. È facile confondersi. Guardale di nuovo, una per una, e fai attenzione alle maiuscole. La lettera o e lo zero si somigliano, e anche la i, la elle e l’uno. Correggile e tocca: Riprova."
+    },
+    "lgKeep": {
+      "title": "Una volta al mese, premi «EXTEND»",
+      "body": "Apri «Developer Mode» sulla TV e premi quel pulsante. Altrimenti la TV cancella {app} e bisogna rimetterla.",
+      "buttons": ["Ho capito"],
+      "aloud": "Questo è importante. Una volta al mese, apri Developer Mode sulla TV e premi il pulsante Extend. Se passa più tempo, la TV cancella {app}, e bisogna rimetterla. Scrivilo sul calendario. Abbiamo finito: hai fatto benissimo."
+    },
+    "lgKeep.auto": {
+      "title": "Aprila almeno una volta al mese",
+      "body": "Così la TV non la cancella. Se un giorno non c’è più, torna qui e la rimettiamo.",
+      "buttons": ["Ho capito"],
+      "aloud": "Un’ultima cosa. Apri {app} sulla TV almeno una volta al mese. Così la TV non la cancella. Se un giorno non c’è più, torna qui e la rimettiamo. Abbiamo finito: hai fatto benissimo."
     }
   }
 }

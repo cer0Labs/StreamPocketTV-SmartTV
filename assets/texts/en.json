@@ -21,7 +21,7 @@
     "helpData": "Details for whoever helps you",
     "helpAbout": "About this app",
     "close": "Close",
-    "share": "Hi. I am putting {app} on my Samsung TV and I am stuck at “{title}”. Can you help me?",
+    "share": "Hi. I am putting {app} on my TV and I am stuck at “{title}”. Can you help me?",
     "leaveTitle": "Shall we leave it for another day?",
     "leaveBody": "I remember where you are. We carry on from there another day.",
     "leaveStay": "Carry on now",
@@ -36,7 +36,7 @@
     "googleBody": "Tap the link below, the one about Google. Type your Google email, and Samsung sends a code to it.",
     "understood": "Got it",
     "tryAgain": "Try again",
-    "aboutBody": "This phone app puts {app} on your Samsung TV. It is free and open source. It is not made or approved by Samsung.",
+    "aboutBody": "This phone app puts {app} on your Samsung or LG TV. It is free and open source. It is not made or approved by Samsung or LG.",
     "ordinal1": "first",
     "ordinal2": "second",
     "ordinal3": "third",
@@ -56,7 +56,9 @@
     "inches": "{inches} inches",
     "anyApp": "one you don’t use",
     "permissionIphone": "Local Network",
-    "permissionAndroid": "Nearby devices"
+    "permissionAndroid": "Nearby devices",
+    "unknownLg": "LG TV",
+    "lgCode": "The 6 letters shown on the TV"
   },
   "screens": {
     "account": {
@@ -103,11 +105,23 @@
       "buttons": ["Got it"],
       "aloud": "This is how to open it on the TV. On the remote, press the button with a house, and go to {tvApps}. It is usually at the end. Look for a picture like this one. Below it says {app}."
     },
+    "anotherDay.lg": {
+      "title": "How to open it on the TV",
+      "body": "On the remote, press the button with a house and go to the end of your apps: look for this picture.",
+      "buttons": ["Got it"],
+      "aloud": "This is how to open it on the TV. On the remote, press the button with a house, and go to the end of your apps. Look for a picture like this one. Below it says {app}."
+    },
     "appGone": {
       "title": "The app is no longer on the TV",
       "body": "Sometimes the TV removes it when it updates itself. Turn it on and we’ll put it back.",
       "buttons": ["Put it back"],
       "aloud": "The app is no longer on the TV. Sometimes the TV removes it when it updates itself. Turn on the TV and tap: Put it back."
+    },
+    "appGone.lg": {
+      "title": "The app is no longer on the TV",
+      "body": "The TV removes it when it goes a long time without being used. Turn it on and we’ll put it back.",
+      "buttons": ["Put it back"],
+      "aloud": "The app is no longer on the TV. The TV removes it when it goes a long time without being used. Turn on the TV and tap: Put it back."
     },
     "askNetwork": {
       "title": "Your phone will ask you something",
@@ -207,11 +221,23 @@
       "buttons": ["Finish", "How do I open it?"],
       "aloud": "All done! You now have {app} on your TV. It has just opened: carry on there with the remote. If you don’t see it, tap: How do I open it? You did very well."
     },
+    "done.lg": {
+      "title": "All done! It’s on your TV",
+      "body": "It has just opened on the TV. If you don’t see it, tap “How do I open it?”. There is one more important thing: tap “Continue”.",
+      "buttons": ["Continue", "How do I open it?"],
+      "aloud": "All done! You now have {app} on your TV. It has just opened. If you don’t see it, tap: How do I open it? There is one more important thing. Tap: Continue."
+    },
     "found": {
       "title": "Is this your TV?",
       "body": "If you only have one Samsung TV at home, this is it.",
       "buttons": ["Yes, this is it", "Not this one"],
       "aloud": "I found a TV. It is called {name}. If you only have one Samsung TV at home, this is it. Tap: Yes, this is it."
+    },
+    "found.lg": {
+      "title": "Is this your TV?",
+      "body": "If you only have one LG TV at home, this is it.",
+      "buttons": ["Yes, this is it", "Not this one"],
+      "aloud": "I found a TV. It is called {name}. If you only have one LG TV at home, this is it. Tap: Yes, this is it."
     },
     "found.account": {
       "title": "Is this your TV?",
@@ -452,6 +478,12 @@
       "buttons": ["Close", "Look for another TV"],
       "aloud": "{app} doesn’t work on this TV. It needs a Samsung from 2017 or newer."
     },
+    "tooOld.lg": {
+      "title": "{app} doesn’t work on this TV",
+      "body": "It needs an LG from 2018 or newer.",
+      "buttons": ["Close", "Look for another TV"],
+      "aloud": "{app} doesn’t work on this TV. It needs an LG from 2018 or newer."
+    },
     "trouble": {
       "title": "Something did not go well",
       "body": "You did nothing wrong. Let’s try again.",
@@ -516,6 +548,18 @@
       "buttons": ["Close", "Install on another TV"],
       "aloud": "{app} is up to date. You have the latest version. To open it on the TV, press the button with a house on the remote, and go to {tvApps}. It is usually at the end."
     },
+    "upToDate.lg": {
+      "title": "{app} is up to date",
+      "body": "You have the latest version. Remember: once a month, open “Developer Mode” on the TV and press “EXTEND”.",
+      "buttons": ["Close", "Install on another TV"],
+      "aloud": "{app} is up to date. You have the latest version. Remember: once a month, open Developer Mode on the TV and press Extend. If you don’t, the TV removes it."
+    },
+    "upToDate.lgAuto": {
+      "title": "{app} is up to date",
+      "body": "You have the latest version. Open it on the TV at least once a month, so it isn’t removed.",
+      "buttons": ["Close", "Install on another TV"],
+      "aloud": "{app} is up to date. You have the latest version. Open it on the TV at least once a month, so it isn’t removed."
+    },
     "vpn": {
       "title": "Turn off the phone’s VPN for a moment",
       "body": "It is an app that keeps me from seeing the TV. Sometimes it comes with the antivirus. Turn it off and I’ll carry on.",
@@ -530,9 +574,9 @@
     },
     "welcome": {
       "title": "Let’s put {app} on your TV",
-      "body": "Turn on the TV and take its remote, the Samsung one. I’ll guide you step by step, no hurry.",
+      "body": "Turn on the TV and take its remote, the one it came with. I’ll guide you step by step, no hurry.",
       "buttons": ["Start"],
-      "aloud": "Hello. Let’s put {app} on your Samsung TV. Turn on the TV and take its remote: the Samsung one, not the one from your TV or internet company. I’ll guide you step by step, no hurry. When you like, tap the big button at the bottom: Start."
+      "aloud": "Hello. Let’s put {app} on your Samsung or LG TV. Turn on the TV and take its remote: the one it came with, not the one from your TV or internet company. I’ll guide you step by step, no hurry. When you like, tap the big button at the bottom: Start."
     },
     "whichHome": {
       "title": "Which one looks like your TV?",
@@ -556,6 +600,97 @@
       "body": "It’s an easy mistake. We’ll go back to that window and type it again.",
       "buttons": ["Type it again"],
       "aloud": "The number on the TV is different. It’s an easy mistake. We’ll go back to that window and type it again."
+    },
+    "lgAccount": {
+      "title": "Make an LG account",
+      "body": "LG asks for one before you can install, and it is free. On their page, tap “SIGN IN” at the top right and create your account.",
+      "buttons": ["Open the LG page", "I have an account"],
+      "aloud": "LG asks for an account before you can install. It is free. Tap: Open the LG page. There, at the top right, tap sign in, and create your account. Write down the email and the password, because you will type them on the TV later. When you have it, come back here and tap: I have an account.",
+      "more": "It is a developer account, even if you are not one: it only tells the TV to let you add apps."
+    },
+    "lgStore": {
+      "title": "Install “Developer Mode” on the TV",
+      "body": "On the remote, press the button with a house and open the app store. Use the magnifying glass to find “Developer Mode”.",
+      "buttons": ["I have it", "I can’t find it"],
+      "aloud": "Now, on the TV. On the remote, press the button with a house, and open the app store. Use the magnifying glass to look for Developer Mode. Install it, and then tap here: I have it."
+    },
+    "lgStore.again": {
+      "title": "Let’s look for it calmly",
+      "body": "The store is called “Apps” or “LG Content Store”. Choose the magnifying glass and type only “developer”. The TV needs internet.",
+      "buttons": ["I have it", "Ask someone"],
+      "aloud": "Let’s look for it calmly. The store on the TV is called Apps, or LG Content Store. Choose the magnifying glass and type only the first word, developer. The TV needs internet."
+    },
+    "lgSignIn": {
+      "title": "Open it and sign in",
+      "body": "Open “Developer Mode” and type the email and password of your LG account.",
+      "buttons": ["I’m signed in", "It won’t let me in"],
+      "aloud": "Open Developer Mode on the TV. It asks for the email and password of your LG account: type them with the remote. When you are in, tap: I’m signed in."
+    },
+    "lgNoEntry": {
+      "title": "Let’s try your account here",
+      "body": "Open the LG page on the phone and sign in with the same email. If it asks you to accept something, accept it.",
+      "buttons": ["Open the LG page", "Try again on the TV"],
+      "aloud": "Let’s try your account on the phone. Tap: Open the LG page, and sign in with the same email and password. If it asks you to accept something, accept it. Then come back here and tap: Try again on the TV."
+    },
+    "lgModeOn": {
+      "title": "Turn on “Dev Mode Status”",
+      "body": "It is the first button on the TV. When you turn it on, the TV goes off and on by itself. I’ll let you know.",
+      "buttons": ["", "Nothing happens"],
+      "aloud": "On the TV, turn on the first button: it says Dev Mode Status. When you do, the TV goes off and on by itself. Nothing is deleted. I’ll let you know."
+    },
+    "lgModeOn.again": {
+      "title": "Try “Dev Mode Status” again",
+      "body": "Use the ring on the remote to reach that button and press the centre. If the TV asks something, say yes.",
+      "buttons": ["Sign in again", "Ask someone"],
+      "aloud": "Let’s try again. Use the ring on the remote to reach the button Dev Mode Status, and press the centre. If the TV asks something, say yes. If you don’t see that button, tap: Sign in again."
+    },
+    "lgRestarting": {
+      "title": "The TV is turning on",
+      "body": "It may take a minute. I’ll let you know.",
+      "buttons": ["", "It’s on already"],
+      "aloud": "Very good. The TV is turning on. It may take a minute. I’ll let you know."
+    },
+    "lgKeyServer": {
+      "title": "Open “Developer Mode” again",
+      "body": "This time, turn on “Key Server”. As soon as you do, I’ll carry on.",
+      "buttons": ["", "I can’t find it"],
+      "aloud": "Open Developer Mode on the TV again. This time, turn on the lowest button: it says Key Server. As soon as you do, I’ll carry on."
+    },
+    "lgKeyServer.again": {
+      "title": "Look for “Key Server” on the TV",
+      "body": "Press the button with a house and open “Developer Mode”: it is with your apps. “Key Server” is the lowest button.",
+      "buttons": ["", "Ask someone"],
+      "aloud": "On the remote, press the button with a house. Look for Developer Mode among your apps and open it. The button Key Server is the lowest one. Turn it on. As soon as you do, I’ll carry on."
+    },
+    "lgCode": {
+      "title": "Type the 6 letters from the TV",
+      "body": "They are at the bottom left. Notice which ones are capitals and which are not.",
+      "buttons": ["Done", "I can’t see them"],
+      "aloud": "On the TV, at the bottom left, there are now six letters and numbers. Type them here exactly the same. Notice which ones are capitals and which are not. When you finish, tap: Done."
+    },
+    "lgCode.again": {
+      "title": "Look at the bottom left",
+      "body": "They come after “Passphrase”, on the same screen as “Key Server”. They are six letters and numbers.",
+      "buttons": ["Done", "Ask someone"],
+      "aloud": "Look at the TV, at the bottom left, on the same screen where you turned on Key Server. It says Passphrase, and after it there are six letters and numbers. Type them here, and tap: Done."
+    },
+    "lgCode.wrong": {
+      "title": "They don’t match the TV",
+      "body": "Look at them again, one by one. O and 0 look alike, and so do I, l and 1.",
+      "buttons": ["Try again", "I can’t see them"],
+      "aloud": "They don’t match the TV. It is easy to mix them up. Look at them again, one by one, and notice the capitals. The letter o and the zero look alike, and so do the letters i and l and the number one. Correct them and tap: Try again."
+    },
+    "lgKeep": {
+      "title": "Once a month, press “EXTEND”",
+      "body": "Open “Developer Mode” on the TV and press that button. If you don’t, the TV removes {app} and you have to install it again.",
+      "buttons": ["Got it"],
+      "aloud": "This is important. Once a month, open Developer Mode on the TV and press the button Extend. If you wait longer, the TV removes {app}, and you have to install it again. Write it on your calendar. We have finished: you did very well."
+    },
+    "lgKeep.auto": {
+      "title": "Open it at least once a month",
+      "body": "That way the TV doesn’t remove it. If it is ever missing, come back here and we’ll put it back.",
+      "buttons": ["Got it"],
+      "aloud": "One last thing. Open {app} on the TV at least once a month. That way the TV doesn’t remove it. If it is ever missing, come back here and we’ll put it back. We have finished: you did very well."
     }
   }
 }

@@ -49,7 +49,7 @@ dónde se paran más de 20 segundos.
 
 ## LG
 
-El motor está hecho con lo que dicen los documentos y la herramienta de LG ([teles-lg.md](teles-lg.md)). **No ha tocado ninguna tele.** Por orden de lo que
+Está hecho con lo que dicen los documentos y la herramienta de LG ([teles-lg.md](teles-lg.md)). **No ha tocado ninguna tele.** Por orden de lo que
 más cambiaría:
 
 16. ¿Instala, abre y actualiza? ¿Con qué palabras lo dice (`state`), y cuáles usa cuando no tiene sitio?
@@ -58,4 +58,11 @@ más cambiaría:
 19. El saludo: ¿dice su nombre? ¿Y su modelo, sin pedir permiso? ¿Es la versión 7 en webOS 22?
 20. Apagada con el mando, ¿sigue contestando en el 3001?
 21. ¿Deja que el móvil haga de mando? ¿Puede abrir Developer Mode, encender los dos interruptores y escribir la cuenta?
-22. Al abrir la app por primera vez, ¿se le puede dar lo que necesita para renovar ella sola el modo desarrollador?
+22. ¿Se parecen los dibujos a la app Developer Mode de verdad? ¿Están los tres botones en ese orden, y el código abajo a la izquierda?
+23. ¿Se encuentra Developer Mode en la tienda de la tele, en España? ¿Se puede entrar con una cuenta recién hecha, o hay que aceptar algo antes en la web?
+24. ¿Salen las apps instaladas así al final de la fila de inicio?
+25. ¿Se lee el identificador del plazo? ¿Deja LG alargarlo desde el móvil, y cuánto dice que queda? En los datos de ayuda sale como `lg term`.
+26. ¿Le llega ese identificador a la app al abrirla? ¿Y lo alarga ella? En «Remain Session», en la tele, se ve si vuelve a 1000 horas al abrirla otro día.
+27. ¿Cambia el identificador al alargarlo?
+28. En una de 2018 a 2021: ¿dice su versión en el saludo, y le toca su paquete (`webOS (4.4.0)` en los datos de ayuda)? ¿Va fluida la app? ¿Reproduce 4K, HDR
+    y DTS? ¿Entra en un servidor de Plex con conexión segura, o hay que actualizar antes la tele?

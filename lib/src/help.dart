@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lg_tv/lg_tv.dart';
+import 'package:samsung_tv/samsung_tv.dart';
 
 import 'copy.dart';
 import 'guide.dart';
@@ -7,7 +9,7 @@ import 'theme.dart';
 import 'widgets/buttons.dart';
 
 /// La versión del instalador. Un test comprueba que es la de `pubspec.yaml`.
-const installerVersion = '1.1.1';
+const installerVersion = '1.2.1';
 
 /// Qué hace la app con los datos de quien la usa.
 final _privacy = Uri.https('github.com', '/cer0Labs/StreamPocketTV-SmartTV/blob/main/PRIVACY.md');
@@ -176,14 +178,18 @@ class _HelpState extends State<_Help> {
   }
 }
 
-/// Lo que necesita saber quien ayude. No lleva claves, ni la cuenta de Samsung, ni el identificador de la tele.
+/// Lo que necesita saber quien ayude. No lleva claves, ni códigos, ni cuentas, ni el identificador de la tele.
 String helpData(Guide guide) {
   final tv = guide.tv;
   return [
     'StreamPocketTV installer $installerVersion',
     'screen: ${guide.screen.name}',
     if (guide.version.isNotEmpty) 'app: ${guide.version}',
-    if (tv != null) ...[
+    if (tv is LgInfo) ...[
+      'tv: LG ${tv.model}, webOS ${[?tv.webOs, '(${tv.version})'].join(' ')}',
+      'tv address: ${tv.host}',
+    ],
+    if (tv is TvInfo) ...[
       'tv: ${tv.model} (${tv.year ?? '?'})${guide.tizen.isEmpty ? '' : ', Tizen ${guide.tizen}'}',
       'tv address: ${tv.host}, ${tv.isAwake ? 'on' : 'standby'}',
       'developer mode: ${tv.isDeveloperOn ? 'on' : 'off'}, ${tv.developerHost.isEmpty ? '-' : tv.developerHost}',

@@ -3,7 +3,8 @@
 Una app de móvil que pone StreamPocketTV en la tele, paso a paso y sin saber de tecnología. Es gratis y de código abierto.
 
 - **Samsung, de 2017 en adelante:** funciona.
-- **LG, de 2022 en adelante:** en marcha. El motor está hecho, pero sin probar en una tele, y la app aún no lo usa.
+- **LG, de 2018 en adelante:** hecho, pero sin probar en una tele de verdad. LG borra las apps puestas así si pasan 1000 horas sin alargar el plazo: la app lo alarga sola cada vez
+  que se abre.
 - **VIDAA (Hisense):** más adelante.
 
 *A phone app that installs StreamPocketTV on a Samsung TV (2017 or newer), one step at a time, for people with no technical knowledge. LG is on its way.
@@ -50,28 +51,35 @@ Hace falta Flutter 3.38.7.
 
 ```
 flutter pub get
-dart run tool/bring_app.dart        # mete dentro la app de la tele
+dart run tool/bring_app.dart        # mete dentro la app de las teles Samsung
+dart run tool/bring_lg.dart         # y la de las LG
 flutter build apk --release --target-platform android-arm,android-arm64
 ```
 
-La app de la tele (`StreamPocketTV.wgt` y, para las de 2017 a 2021, `StreamPocketTV-2017.wgt`) es de código cerrado y no está aquí. Sin ella, el instalador compila y se pueden pasar todas las pruebas,
-pero no tiene nada que instalar.
+La app de la tele (`StreamPocketTV.wgt` y, para las de 2017 a 2021, `StreamPocketTV-2017.wgt`) es de código cerrado y no está aquí. La de las LG,
+`StreamPocketTV.ipk` y, para las de 2018 a 2021, `StreamPocketTV-2018.ipk`, tampoco. Sin ellas, el instalador compila y se pueden pasar todas las
+pruebas, pero no tiene nada que instalar.
 
 Hay dos claves que no se suben nunca:
 
 - La de Android, que dice `android/key.properties`. Sin ella, el APK va firmado con la de depuración: vale para probar, no para repartirlo.
-- La de autor de la app de la tele. `tool/bring_app.dart` la usa para firmarla para las teles de 2017 a 2022. Cómo se hace, en
+- La de autor de la app de la tele. `tool/bring_app.dart` la usa para firmarla para las teles de 2017 a 2022, y `tool/bring_lg.dart`, para que el instalador
+  sepa que una versión de LG descargada es nuestra. Cómo se hace, en
   [docs/teles-samsung.md](docs/teles-samsung.md#firmar).
 
 ### Publicar una versión
 
-En **cada** publicación de GitHub, aunque solo cambie el instalador, van tres ficheros:
+En **cada** publicación de GitHub, aunque solo cambie el instalador, van siete ficheros:
 
 1. El APK.
 2. `assets/tv/StreamPocketTV.wgt`, **ya firmado** por `tool/bring_app.dart`, con el nombre `StreamPocketTV-<versión>.wgt`: es lo que se descargan los
    móviles que ya tienen el instalador. Solo lo aceptan si lo firmó la misma clave que el que llevan dentro.
 3. `assets/tv/StreamPocketTV-2017.wgt`, con el nombre `StreamPocketTV-2017-<versión>.wgt`: lo mismo, para las teles de 2017 a 2021. Los dos, siempre
    de la misma versión.
+4. `assets/tv/StreamPocketTV.ipk`, con el nombre `StreamPocketTV-<versión>.ipk`: la de las LG.
+5. `assets/tv/StreamPocketTV-2018.ipk`, con el nombre `StreamPocketTV-2018-<versión>.ipk`: lo mismo, para las de 2018 a 2021. Los dos, siempre de la
+   misma versión.
+6. y 7. Las firmas de esos dos, que hace `tool/bring_lg.dart`: se llaman igual, con `.sig` detrás. Sin ellas, los móviles no se los descargan.
 
 Tiene que ser una publicación normal: las marcadas como «pre-release» no las ven.
 
@@ -98,8 +106,8 @@ darle antes sus direcciones, y repetirlo cada vez que se reinicie: `sudo ifconfi
 | --- | --- |
 | `packages/tv_core` | Lo que vale para cualquier marca: recorrer la red de casa y por qué no contesta una tele |
 | `packages/samsung_tv` | El motor de Samsung, en Dart puro: buscar teles, el mando, los certificados, firmar e instalar. Y su tele de mentira |
-| `packages/lg_tv` | El de LG: buscar teles, ver qué les falta, su clave e instalar. Y su tele de mentira. La app aún no lo usa |
-| `lib/src/guide.dart` | La guía: qué pantalla toca en cada momento. No sabe cómo se pintan |
+| `packages/lg_tv` | El de LG: buscar teles, ver qué les falta, su clave e instalar. Y su tele de mentira |
+| `lib/src/guide.dart` | La guía: qué pantalla toca en cada momento. No sabe cómo se pintan. Los pasos de LG, en `guide_lg.dart` |
 | `lib/src/drawings` | Los dibujos de la tele y del mando |
 | `assets/texts` | Los textos, un fichero por idioma, y `tv.json`, con lo que pone en la tele en cada uno |
 | `tool/screens_test.dart` | Dibuja todas las pantallas en una hoja, para revisarlas |
@@ -123,7 +131,8 @@ TV and of the remote, very large text and a read-aloud button, and every "no" le
 The engine (`packages/samsung_tv`) is plain Dart and has no Flutter in it. It finds TVs, drives the remote channel, gets Samsung's
 certificates, signs `.wgt` packages and speaks the `sdbd` protocol. It also contains a fake Samsung TV that checks signatures by the same rules as
 Tizen's open source code, so the whole guide runs in tests without a TV. **It has been tried on one real TV, from 2017.** The iPhone version
-compiles, but has not run on any iPhone.
+compiles, but has not run on any iPhone. For LG TVs (2018 or newer) there is a second engine, `packages/lg_tv`: the person turns on LG's Developer Mode,
+and the phone does the rest. **It has not been tried on a real LG yet.**
 
 MIT licensed, except the StreamPocketTV name and logo. The TV app itself is closed source and is not in this repository. What the app sends and
 stores is described in [PRIVACY.md](PRIVACY.md#privacy).

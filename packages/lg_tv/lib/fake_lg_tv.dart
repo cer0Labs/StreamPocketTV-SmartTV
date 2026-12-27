@@ -17,6 +17,61 @@ import 'src/key.dart';
 import 'src/lg_info.dart';
 import 'src/package.dart';
 
+export 'src/fake_package.dart' show fakeIpk;
+
+/// El LG de mentira que lleva la cuenta de los plazos.
+class FakeLgAccount {
+  FakeLgAccount._(this._server);
+
+  static Future<FakeLgAccount> start() async {
+    final lg = FakeLgAccount._(await HttpServer.bind(InternetAddress.loopbackIPv4, 0));
+    lg._server.listen(lg._reply);
+    return lg;
+  }
+
+  final HttpServer _server;
+  Uri get address => Uri.parse('http://127.0.0.1:${_server.port}');
+
+  /// El único identificador que conoce.
+  final token = fakeTermToken;
+
+  /// Lo que le queda.
+  Duration left = const Duration(hours: 1000);
+
+  /// Cuántas veces lo ha alargado.
+  int renewals = 0;
+
+  /// Lo que tarda en contestar.
+  Duration delay = Duration.zero;
+
+  /// Lo que contesta a todo, si no es lo suyo.
+  String? answer;
+
+  Future<void> stop() => _server.close(force: true);
+
+  Future<void> _reply(HttpRequest request) async {
+    await Future<void>.delayed(delay);
+    final isKnown = request.uri.queryParameters['sessionToken'] == token;
+    if (isKnown && request.uri.path == '/secure/ResetDevModeSession.dev') {
+      left = const Duration(hours: 1000);
+      renewals++;
+    }
+    String two(int number) => '${number % 60}'.padLeft(2, '0');
+    request.response.write(
+      answer ??
+          jsonEncode(
+            isKnown
+                ? {'result': 'success', 'errorCode': '200', 'errorMsg': '${left.inHours}:${two(left.inMinutes)}:${two(left.inSeconds)}'}
+                : {'result': 'fail', 'errorCode': '404', 'errorMsg': 'Not Found'},
+          ),
+    );
+    request.response.close().ignore();
+  }
+}
+
+/// El identificador de un plazo: 64 letras y números, como los de verdad.
+const fakeTermToken = 'a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4a1B2c3D4';
+
 /// La tele LG de mentira. Se crea con [start] y se maneja como lo haría una persona: [turnDeveloperOn], [turnKeyServerOn]…
 class FakeLgTv {
   FakeLgTv._(
@@ -89,7 +144,8 @@ class FakeLgTv {
   /// Si su acceso SSH solo sabe lo de hace años.
   final bool isOld;
 
-  String get host => _secure.address.address;
+  InternetAddress get address => _secure.address;
+  String get host => address.address;
   LgPorts get ports => (secure: _secure.port, plain: _plain.port);
   int get keyPort => _keyPort;
   int get shellPort => _shellPort;
@@ -97,6 +153,12 @@ class FakeLgTv {
   /// Las apps instaladas y su versión.
   final apps = <String, String>{};
   final launched = <String>[];
+
+  /// Lo que se le pasó a la última app abierta.
+  Map<String, Object?> launchParams = const {};
+
+  /// El identificador del plazo.
+  String termToken = fakeTermToken;
 
   /// Lo que se le ha copiado y no se ha borrado.
   final files = <String, Uint8List>{};
@@ -122,7 +184,20 @@ class FakeLgTv {
   /// Si se queda callada a mitad de instalar.
   bool hangs = false;
 
-  /// Enciende el modo desarrollador. La de verdad se reinicia.
+  /// Si tiene la red. Mientras se enciende, no.
+  bool isOnline = true;
+
+  /// La persona enciende el modo desarrollador, y la tele se reinicia, que tarda [time].
+  Future<void> flipDeveloperMode({Duration time = Duration.zero}) async {
+    isOnline = false;
+    await _closeShell();
+    await turnKeyServerOff();
+    await Future<void>.delayed(time);
+    isOnline = true;
+    await turnDeveloperOn();
+  }
+
+  /// Enciende el modo desarrollador, ya reiniciada.
   Future<void> turnDeveloperOn() async {
     _shellServer ??= await ServerSocket.bind(_secure.address, _shellPort)
       ..listen((socket) {
@@ -149,6 +224,9 @@ class FakeLgTv {
 
   /// Deja de reconocer la clave que dio.
   void forgetKey() => _forgetsKey = true;
+
+  /// La vuelve a reconocer.
+  void rememberKey() => _forgetsKey = false;
   bool _forgetsKey = false;
 
   /// Se acaba el plazo del modo desarrollador: se apaga y se lleva las apps instaladas con él.
@@ -166,6 +244,12 @@ class FakeLgTv {
     await _plain.close(force: true);
   }
 
+  /// Deja de escuchar, como cuando se apaga.
+  Future<void> closeDoors() async {
+    await turnKeyServerOff();
+    await _closeShell();
+  }
+
   Future<void> _closeShell() async {
     for (final connection in _connections) {
       connection.close();
@@ -176,6 +260,10 @@ class FakeLgTv {
   }
 
   Future<void> _greet(HttpRequest request) async {
+    if (!isOnline) {
+      final socket = await request.response.detachSocket(writeHeaders: false);
+      return socket.destroy();
+    }
     if (!WebSocketTransformer.isUpgradeRequest(request)) {
       request.response.statusCode = HttpStatus.badRequest;
       return request.response.close().ignore();
@@ -212,6 +300,10 @@ class FakeLgTv {
     orders.add(order.command);
     onOrder?.call(order.command);
     final command = order.command;
+    if (command == 'cat /var/luna/preferences/devmode_enabled') {
+      order.write(termToken);
+      return termToken.isEmpty ? 1 : 0;
+    }
     if (command == '/usr/bin/test -d /media/developer/temp || /bin/mkdir -p /media/developer/temp') return 0;
     // Esta solo la da la herramienta de LG.
     if (command.startsWith('/bin/ls -l ')) return 0;
@@ -270,7 +362,10 @@ class FakeLgTv {
         });
       case 'com.webos.applicationManager/launch':
         final id = '${question['id']}';
-        if (apps.containsKey(id)) launched.add(id);
+        if (apps.containsKey(id)) {
+          launched.add(id);
+          launchParams = question['params'] as Map<String, Object?>? ?? const {};
+        }
         answer({'returnValue': apps.containsKey(id)});
       case 'com.webos.appInstallService/dev/install':
         answer({'returnValue': true, 'subscribed': true});
