@@ -13,7 +13,7 @@ val signing = Properties().apply {
 }
 
 android {
-    namespace = "com.lab0126.streampockettv.samsung"
+    namespace = "com.lab0126.streampockettv.smarttv"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -28,7 +28,7 @@ android {
 
     defaultConfig {
         // No se puede cambiar una vez publicada.
-        applicationId = "com.lab0126.streampockettv.samsung"
+        applicationId = "com.lab0126.streampockettv.smarttv"
         minSdk = flutter.minSdkVersion
         // Con 37 hay que pedir permiso para ver la red de casa: antes de subirlo, leer el aviso de AndroidManifest.xml.
         targetSdk = 36

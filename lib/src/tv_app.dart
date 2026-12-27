@@ -31,7 +31,7 @@ enum TvApp {
 /// si la firmó la misma clave que la que trae: aunque alguien se hiciera con la cuenta de GitHub, no podría poner otra cosa en las teles.
 class TvAppSource {
   TvAppSource({required this.folder, Uri? releases, AssetBundle? bundle})
-    : _releases = releases ?? Uri.parse('https://api.github.com/repos/cer0Labs/StreamPocketTV-samsung/releases/latest'),
+    : _releases = releases ?? Uri.parse('https://api.github.com/repos/cer0Labs/StreamPocketTV-SmartTV/releases/latest'),
       _bundle = bundle ?? rootBundle;
 
   /// El identificador de StreamPocketTV en la tele. No se instala ninguna otra cosa.
@@ -118,7 +118,7 @@ class TvAppSource {
       return await () async {
         final request = await client.getUrl(address);
         // GitHub rechaza las peticiones que no dicen quiénes son.
-        request.headers.set(HttpHeaders.userAgentHeader, 'StreamPocketTV-samsung');
+        request.headers.set(HttpHeaders.userAgentHeader, 'StreamPocketTV-SmartTV');
         final response = await request.close();
         if (response.statusCode != HttpStatus.ok) throw HttpException('${response.statusCode}');
         final bytes = BytesBuilder(copy: false);

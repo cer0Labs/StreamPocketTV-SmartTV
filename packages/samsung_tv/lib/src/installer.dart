@@ -2,10 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:tv_core/tv_core.dart';
+
 import 'install_report.dart';
 import 'package.dart';
 import 'sdb.dart';
-import 'tv_problem.dart';
 
 /// Cuánto puede estar la tele sin decir nada mientras instala.
 const _installPatience = Duration(minutes: 3);

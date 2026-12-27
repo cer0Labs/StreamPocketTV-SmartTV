@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'tv_problem.dart';
+import 'package:tv_core/tv_core.dart';
 
 /// El puerto por el que una tele Samsung cuenta cómo está, con o sin modo desarrollador.
 const infoPort = 8001;

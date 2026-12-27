@@ -1,4 +1,4 @@
-package com.lab0126.streampockettv.samsung
+package com.lab0126.streampockettv.smarttv
 
 import android.content.ActivityNotFoundException
 import android.content.Intent

@@ -345,6 +345,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.6.18"
+  tv_core:
+    dependency: "direct main"
+    description:
+      path: "../tv_core"
+      relative: true
+    source: path
+    version: "1.0.0"
   typed_data:
     dependency: transitive
     description:

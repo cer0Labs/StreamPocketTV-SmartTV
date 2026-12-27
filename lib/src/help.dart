@@ -10,7 +10,7 @@ import 'widgets/buttons.dart';
 const installerVersion = '1.1.1';
 
 /// Qué hace la app con los datos de quien la usa.
-final _privacy = Uri.https('github.com', '/cer0Labs/StreamPocketTV-samsung/blob/main/PRIVACY.md');
+final _privacy = Uri.https('github.com', '/cer0Labs/StreamPocketTV-SmartTV/blob/main/PRIVACY.md');
 
 /// La ayuda: siempre las mismas cuatro cosas, en el mismo sitio y con palabras normales. Lo técnico va aparte, para quien ayude.
 Future<void> showHelp(

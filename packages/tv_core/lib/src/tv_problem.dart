@@ -6,7 +6,8 @@ enum TvProblem {
   /// La tele está, pero no escucha: le falta el modo desarrollador o reiniciarse.
   notListening,
 
-  /// Corta nada más conectar: solo atiende a la dirección que se escribió en ella, y es otra.
+  /// No nos deja entrar. Una Samsung corta nada más conectar, porque solo atiende a la dirección que se escribió en ella; a una LG ya no le
+  /// vale la clave que tenemos.
   rejected,
 
   /// Se ha cortado a medias.

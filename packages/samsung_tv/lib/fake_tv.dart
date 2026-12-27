@@ -11,6 +11,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:pointycastle/export.dart';
+import 'package:tv_core/tv_core.dart';
 
 import 'src/authorities.dart';
 import 'src/der.dart';

@@ -8,6 +8,8 @@ environment:
 
 dependencies:
   pointycastle: ^4.0.0
+  tv_core:
+    path: ../tv_core
 
 dev_dependencies:
   lints: ^6.0.0

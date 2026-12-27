@@ -24,7 +24,7 @@ hace no recibe ningún dato de quien la usa.
 Al desinstalar la aplicación se borra todo. Si pides ayuda con «Datos para quien te ayuda», se comparte lo que se ve en pantalla, y solo con quien tú
 elijas.
 
-**Dudas:** abre un aviso en <https://github.com/cer0Labs/StreamPocketTV-samsung/issues>. Es público: no pongas ahí datos personales.
+**Dudas:** abre un aviso en <https://github.com/cer0Labs/StreamPocketTV-SmartTV/issues>. Es público: no pongas ahí datos personales.
 
 ---
 
@@ -52,4 +52,4 @@ data from the people who use it.
 Uninstalling the app deletes everything. If you ask for help with "Details for whoever helps you", what is shared is what you see on screen, and only
 with whom you choose.
 
-**Questions:** open an issue at <https://github.com/cer0Labs/StreamPocketTV-samsung/issues>. It is public: do not post personal data there.
+**Questions:** open an issue at <https://github.com/cer0Labs/StreamPocketTV-SmartTV/issues>. It is public: do not post personal data there.

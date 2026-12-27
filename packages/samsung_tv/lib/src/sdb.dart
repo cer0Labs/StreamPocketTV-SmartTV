@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'tv_problem.dart';
+import 'package:tv_core/tv_core.dart';
 
 /// El puerto por el que una tele con el modo desarrollador acepta apps.
 const installPort = 26101;
