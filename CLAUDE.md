@@ -1,10 +1,14 @@
-Instalador de StreamPocketTV para teles Samsung: una app de móvil (Flutter; Android primero, iPhone después) que cualquiera pueda usar solo,
-aunque sea mayor y no sepa de tecnología. Eso manda sobre todo lo demás.
+Instalador de StreamPocketTV en la tele: una app de móvil (Flutter; Android primero, iPhone después) que cualquiera pueda usar solo, aunque sea mayor y
+no sepa de tecnología. Eso manda sobre todo lo demás.
+
+Vale para varias marcas. Samsung funciona; LG tiene el motor hecho y le faltan las pantallas; VIDAA vendrá después. Sustituye a
+`../StreamPocketTV-samsung`, de donde viene el historial: allí no se toca nada.
 
 Los otros proyectos, al lado de este:
 - `../StreamPocketTV-tizen` hace la app de la tele. Su `npm run wgt` y su `npm run antiguas:wgt` (teles de 2017 a 2021) dejan los dos
   paquetes que se meten aquí con `dart run tool/bring_app.dart`. Van siempre a la vez y con la misma versión.
-- Esa app es de código cerrado y este repositorio es público: el `.wgt` no entra nunca en git. Sí se adjunta, ya firmado, a cada publicación de
+- `../StreamPocketTV-webOS` hace la de LG. Su `npm run package` deja el `.ipk` en `build`.
+- Esa app es de código cerrado y este repositorio es público: ni el `.wgt` ni el `.ipk` entran nunca en git. Sí se adjunta, ya firmado, a cada publicación de
   GitHub: cómo, en README.md, «Publicar una versión».
 
 Cómo tiene que ser la app:
@@ -19,10 +23,12 @@ Cómo tiene que ser la app:
 - Lo que hace el móvil solo en la tele, la persona lo ve y puede decir que no ha salido bien. «Aceptar» no se pulsa hasta que lo confirma.
 
 Cómo se trabaja:
-- `packages/samsung_tv` es el motor, sin Flutter. `lib/src/guide.dart` decide la pantalla. Lo demás solo pinta.
-- Todo se prueba contra la tele de mentira (`packages/samsung_tv/lib/fake_tv.dart`), que imita lo que se sabe de las de verdad. Si una tele real hace
+- Cada marca tiene su motor, sin Flutter: `packages/samsung_tv` y `packages/lg_tv`. Lo que comparten está en `packages/tv_core`, y un motor no usa otro.
+- La persona no elige marca: la app la reconoce.
+- `lib/src/guide.dart` decide la pantalla. Lo demás solo pinta.
+- Todo se prueba contra la tele de mentira de cada marca (`fake_tv.dart` y `fake_lg_tv.dart`), que imita lo que se sabe de las de verdad. Si una tele real hace
   otra cosa, primero se cambia la de mentira, luego se ve fallar un test y después se arregla la app.
-- Lo que no se pueda comprobar sin una tele se apunta en `docs/por-verificar.md`. Lo aprendido, en `docs/teles-samsung.md`.
+- Lo que no se pueda comprobar sin una tele se apunta en `docs/por-verificar.md`. Lo aprendido, en `docs/teles-samsung.md` y `docs/teles-lg.md`.
 - Después de tocar una pantalla, dibujarlas todas y mirarlas: `flutter test tool/screens_test.dart --dart-define=OUT=carpeta`, también con
   `SIZE=360x640` y con `SCALE=2.0`.
 - Sin dependencias nuevas si se resuelve con poco código.
@@ -41,6 +47,8 @@ Trampas ya encontradas:
 - Con la pantalla apagada, Android corta las conexiones a los pocos segundos: por eso no se deja apagar.
 - Comprobar la firma del paquete cuesta segundos en un móvil lento: fuera del hilo principal, o la pantalla se queda parada.
 - `flutter test` tarda: los tests de la guía van en varios ficheros para que se pasen a la vez.
+- A una LG solo se le dan las órdenes que le da la herramienta oficial: su usuario puede muy poco. La tele de mentira se comprueba con esa herramienta.
+- El `.ipk` de LG no va firmado: antes de descargar actualizaciones hace falta otra manera de saber que son nuestras.
 
 Licencias: solo se puede tomar código MIT, BSD o Apache. Apps2Samsung es MIT hasta la 3.2.1 incluida; las siguientes son GPL y no se abren ni
 se copian. Del SDK de Tizen no se reparte nada: con él se firma en el PC, y ya está.

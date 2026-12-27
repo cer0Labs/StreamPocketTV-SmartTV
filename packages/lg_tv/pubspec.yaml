@@ -1,0 +1,17 @@
+name: lg_tv
+description: Busca teles LG en la red de casa, dice qué les falta para admitir una app propia y la instala. Dart puro, sin Flutter.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  dartssh2: ^4.5.1
+  pointycastle: ^4.0.0
+  tv_core:
+    path: ../tv_core
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

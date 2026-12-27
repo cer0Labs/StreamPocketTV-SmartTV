@@ -1,9 +1,12 @@
-# StreamPocketTV para teles Samsung
+# StreamPocketTV para tu tele
 
-Una app de móvil que pone StreamPocketTV en una tele Samsung de 2017 o más nueva, paso a paso y sin saber de tecnología. Es gratis y de
-código abierto.
+Una app de móvil que pone StreamPocketTV en la tele, paso a paso y sin saber de tecnología. Es gratis y de código abierto.
 
-*A phone app that installs StreamPocketTV on a Samsung TV (2017 or newer), one step at a time, for people with no technical knowledge.
+- **Samsung, de 2017 en adelante:** funciona.
+- **LG, de 2022 en adelante:** en marcha. El motor está hecho, pero sin probar en una tele, y la app aún no lo usa.
+- **VIDAA (Hisense):** más adelante.
+
+*A phone app that installs StreamPocketTV on a Samsung TV (2017 or newer), one step at a time, for people with no technical knowledge. LG is on its way.
 [English summary below](#in-english).*
 
 ![Cuatro pasos de la app](docs/pantallas.png)
@@ -31,8 +34,9 @@ La versión de Android está completa. La de iPhone usa el mismo código y compi
 
 ## Descargarla
 
-El APK para Android está en la [última publicación](https://github.com/cer0Labs/StreamPocketTV-samsung/releases/latest). Es el único fichero que hay
-que descargar: los que acaban en `.wgt` los coge la app sola.
+Aquí aún no hay ninguna publicación. Mientras tanto, la que solo vale para Samsung está en
+[StreamPocketTV-samsung](https://github.com/cer0Labs/StreamPocketTV-samsung/releases/latest). De los ficheros que hay, solo hace falta el APK: los que acaban en
+`.wgt` los coge la app sola.
 
 ## Privacidad
 
@@ -80,17 +84,21 @@ dart run bin/fake_tv.dart --tizen 6.5 --phone 10.0.2.15
 
 Con `--tizen 3.0` es una tele de 2017, con su menú.
 
-Enciende una tele de mentira que un emulador de Android encuentra solo. Se maneja desde <http://localhost:8099>. Con `--tizen 7.0` o más, la app
+Enciende una Samsung de mentira que un emulador de Android encuentra solo. Se maneja desde <http://localhost:8099>. Con `--tizen 7.0` o más, la app
 pide una cuenta de Samsung de verdad.
 
-Los tests recorren la guía entera contra ella, también cuando algo falla: `flutter test`, y `dart test` en `packages/samsung_tv`. En un Mac hay que
+Hay también [una LG de mentira](docs/teles-lg.md#la-tele-de-mentira).
+
+Los tests recorren la guía entera contra ella, también cuando algo falla: `flutter test`, y `dart test` en cada carpeta de `packages`. En un Mac hay que
 darle antes sus direcciones, y repetirlo cada vez que se reinicie: `sudo ifconfig lo0 alias 127.0.0.2 up`, y lo mismo con 127.0.0.5 y 127.0.0.9.
 
 ### Cómo está hecha
 
 | Dónde | Qué |
 | --- | --- |
-| `packages/samsung_tv` | El motor, en Dart puro: buscar teles, el mando, los certificados, firmar e instalar. Y la tele de mentira |
+| `packages/tv_core` | Lo que vale para cualquier marca: recorrer la red de casa y por qué no contesta una tele |
+| `packages/samsung_tv` | El motor de Samsung, en Dart puro: buscar teles, el mando, los certificados, firmar e instalar. Y su tele de mentira |
+| `packages/lg_tv` | El de LG: buscar teles, ver qué les falta, su clave e instalar. Y su tele de mentira. La app aún no lo usa |
 | `lib/src/guide.dart` | La guía: qué pantalla toca en cada momento. No sabe cómo se pintan |
 | `lib/src/drawings` | Los dibujos de la tele y del mando |
 | `assets/texts` | Los textos, un fichero por idioma, y `tv.json`, con lo que pone en la tele en cada uno |

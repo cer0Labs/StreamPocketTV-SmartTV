@@ -41,6 +41,8 @@ demás teles firma el móvil, con el certificado que Samsung le da a su dueño.
 | --- | --- | --- |
 | [Flutter](https://flutter.dev) y `webview_flutter` | BSD de 3 cláusulas | The Flutter Authors |
 | [pointycastle](https://pub.dev/packages/pointycastle) | MIT | The Legion of the Bouncy Castle |
+| [dartssh2](https://pub.dev/packages/dartssh2) y `pinenacl`, solo en el motor de LG | MIT | Sus autores |
+| `asn1lib` y `convert`, solo en el motor de LG | BSD de 3 cláusulas | Sus autores |
 | [AndroidX](https://developer.android.com/jetpack/androidx) | Apache 2.0 | The Android Open Source Project |
 | [Kotlin](https://kotlinlang.org) y `kotlinx.coroutines` | Apache 2.0 | JetBrains |
 | [ReLinker](https://github.com/KeepSafe/ReLinker) | Apache 2.0 | KeepSafe Software |
@@ -50,5 +52,5 @@ Sus textos completos están en la app, en Ayuda → Sobre esta aplicación.
 
 ## Marcas
 
-Samsung es una marca de Samsung Electronics Co., Ltd. Tizen es una marca registrada de The Linux Foundation. Este proyecto no tiene
-relación con ninguna de las dos. Los dibujos del mando y de las pantallas de la tele son propios, y solo sirven para explicar los pasos.
+Samsung es una marca de Samsung Electronics Co., Ltd. Tizen es una marca registrada de The Linux Foundation. LG y webOS son marcas de LG Electronics Inc.
+Este proyecto no tiene relación con ninguna de ellas. Los dibujos del mando y de las pantallas de la tele son propios, y solo sirven para explicar los pasos.

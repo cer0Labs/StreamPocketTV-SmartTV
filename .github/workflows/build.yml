@@ -30,12 +30,10 @@ jobs:
           git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get --enforce-lockfile
-      # El motor tiene sus propias dependencias: sin ellas, el análisis falla.
-      - run: dart pub get --enforce-lockfile
-        working-directory: packages/samsung_tv
+      # Los motores tienen sus propias dependencias: sin ellas, el análisis falla.
+      - run: for motor in packages/*/; do (cd "$motor" && dart pub get --enforce-lockfile); done
       - run: flutter analyze
-      - run: dart test
-        working-directory: packages/samsung_tv
+      - run: for motor in packages/*/; do (cd "$motor" && dart test); done
       - run: flutter test
 
   android:

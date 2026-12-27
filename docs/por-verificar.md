@@ -46,3 +46,16 @@ que no se sabe con detalle todavía:
 
 Tres o cuatro personas de más de 70 años, con su móvil y una tele que no sea la suya. Decirles solo «pon esto en la tele» y no ayudar. Apuntar
 dónde se paran más de 20 segundos.
+
+## LG
+
+El motor está hecho con lo que dicen los documentos y la herramienta de LG ([teles-lg.md](teles-lg.md)). **No ha tocado ninguna tele.** Por orden de lo que
+más cambiaría:
+
+16. ¿Instala, abre y actualiza? ¿Con qué palabras lo dice (`state`), y cuáles usa cuando no tiene sitio?
+17. ¿Qué cifrado y qué firma pide al entrar? ¿Vale SHA-256 o solo SHA-1?
+18. Con la clave guardada, ¿se puede instalar otro día sin encender Key Server? ¿Cambia la clave al apagarlo y encenderlo?
+19. El saludo: ¿dice su nombre? ¿Y su modelo, sin pedir permiso? ¿Es la versión 7 en webOS 22?
+20. Apagada con el mando, ¿sigue contestando en el 3001?
+21. ¿Deja que el móvil haga de mando? ¿Puede abrir Developer Mode, encender los dos interruptores y escribir la cuenta?
+22. Al abrir la app por primera vez, ¿se le puede dar lo que necesita para renovar ella sola el modo desarrollador?
