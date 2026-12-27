@@ -56,8 +56,6 @@ Trampas ya encontradas:
 - El `.ipk` de LG no va firmado por dentro. Su firma va en otro fichero (`.ipk.sig`) y es de la misma clave que la de Samsung: sin ella no se descarga.
 - La app de LG caduca a las 1000 horas. Se alarga sola al abrirse, con el identificador que le pasa el instalador (`lg/devMode.ts`, en su proyecto). Si no se
   ha podido comprobar que eso funciona, se le explica a la persona el botón «EXTEND».
-- El certificado que piden las teles modernas con VIDAA es de VIDAA, no de los proyectos que lo reparten. No entra en este repositorio, y en un
-  instalador, solo si lo decide el dueño del proyecto (`docs/teles-vidaa.md`).
 - El emulador de Android pierde lo que le llega por una conexión que lleve callada tres segundos. No es un fallo de la app: se ve igual con `nc`.
 - En Windows, un puerto cerrado tarda dos segundos en contestar, y tapa tests con los tiempos mal puestos que en Linux, donde los pasa GitHub, fallan.
 

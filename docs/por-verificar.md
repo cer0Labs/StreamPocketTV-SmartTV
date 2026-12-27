@@ -71,7 +71,6 @@ más cambiaría:
 
 Está hecho leyendo cómo lo hacen otros ([teles-vidaa.md](teles-vidaa.md)). **No ha tocado ninguna tele.** Por orden de lo que más cambiaría:
 
-29. ¿Deja entrar sin el certificado de VIDAA? ¿A cuáles? En los datos de ayuda, `vidaa: rejected` y, detrás, qué ha contestado a cada manera.
 30. ¿Sale el número en la pantalla? ¿Se parece al dibujo? ¿Cuánto dura?
 31. ¿Pone el icono? ¿Con su dibujo? ¿Sale al final de las aplicaciones? ¿Y sigue ahí tras apagarla y al actualizarse?
 32. Abierta desde el icono, ¿llegan las flechas del mando, o mueve un puntero? ¿A qué tamaño se ve?

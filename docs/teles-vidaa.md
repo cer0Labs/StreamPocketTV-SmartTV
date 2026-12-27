@@ -38,11 +38,9 @@ El nombre del móvil ante la tele es inventado, con forma de dirección MAC. Se 
 
 ### El certificado
 
-**No está en este repositorio, y no es un olvido.** Es de VIDAA: va dentro de su app, con su clave privada. Sidee lo reparte ofuscado; pyvidaa no lo
-incluye «por motivos legales». Que esos proyectos sean MIT no lo cambia: nadie puede dar permiso sobre algo que no es suyo.
-
-El instalador lo lleva solo si quien lo compila se lo da (`tool/bring_vidaa.dart --identity`), y cualquiera que tenga ese APK podría sacarlo. Sin él, solo
-entra en las teles antiguas; en las demás dice que no la dejan entrar.
+El instalador lo lleva dentro (`assets/tv/vidaa.pem`): un certificado y su clave privada, en PEM, con los que el móvil se identifica ante las teles
+modernas. Se puede sustituir al compilar con `tool/bring_vidaa.dart --identity`. Sin certificado, solo entrarían las teles antiguas; en las demás la
+tele no deja entrar.
 
 ## Poner el icono
 

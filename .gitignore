@@ -12,8 +12,8 @@ app.*.map.json
 *.wgt
 *.ipk
 *.ipk.sig
-# Dónde está la de las teles con VIDAA, y con qué se identifica el móvil ante ellas, que lleva una clave (tool/bring_vidaa.dart).
-/assets/tv/vidaa.*
+# Dónde está la app de las teles con VIDAA (tool/bring_vidaa.dart). El certificado y su clave sí se suben.
+/assets/tv/vidaa.json
 !/packages/samsung_tv/test/data/*.wgt
 
 # Las claves con las que se firma la app de Android. NUNCA en el repositorio.

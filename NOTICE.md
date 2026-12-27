@@ -26,9 +26,6 @@ licencia MIT: quien publique otra versión tiene que poner los suyos.
 Este proyecto no está hecho ni avalado por sus autores. Los tres están reescritos en Dart; el texto de su licencia es el de
 [LICENSE](LICENSE).
 
-Sidee reparte también un certificado con su clave, sacado de la app de VIDAA. **Eso no se ha tomado**: no es de Sidee, y su licencia no puede cubrirlo.
-Ni está aquí ni en los instaladores que publica cer0Labs ([docs/teles-vidaa.md](docs/teles-vidaa.md#el-certificado)).
-
 ## Certificados de Samsung
 
 En `packages/samsung_tv/lib/src/authorities.dart` van, sin cambiar, los dos certificados públicos con los que Samsung emite los de

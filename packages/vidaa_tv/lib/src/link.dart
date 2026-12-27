@@ -9,7 +9,7 @@ import 'packets.dart';
 
 /// Con qué demuestra una app que la tele puede hablar con ella: un certificado y su clave, juntos en PEM.
 ///
-/// Las teles modernas solo hacen caso al de la app oficial, que es de VIDAA. No está en este repositorio: lo pone quien compila, si puede.
+/// Las teles modernas solo hacen caso al de la app oficial.
 class VidaaIdentity {
   const VidaaIdentity(this.pem);
 

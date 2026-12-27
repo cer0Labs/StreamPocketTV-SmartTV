@@ -7,9 +7,8 @@
 ///
 /// Se pone al día sola. Solo hay que subir `--version` si cambia la dirección o el icono: así los móviles que ya la pusieron lo vuelven a poner.
 ///
-/// Con `--identity`, un certificado y su clave, en PEM, con los que el móvil se identifica ante la tele. Las modernas solo hacen caso al de la app
-/// de VIDAA, que es suyo: por eso ni está aquí ni se explica cómo conseguirlo (docs/teles-vidaa.md). Sin él, el instalador solo entra en las
-/// antiguas. Cualquiera que tenga el APK podría sacarlo.
+/// El instalador lleva dentro (`assets/tv/vidaa.pem`) un certificado y su clave, en PEM, con los que el móvil se identifica ante la tele. Con
+/// `--identity` se puede usar otro. Sin certificado, el instalador solo entra en las teles antiguas.
 library;
 
 import 'dart:convert';
