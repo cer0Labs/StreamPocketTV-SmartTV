@@ -1,10 +1,12 @@
 import 'dart:math';
 
 import 'package:lg_tv/lg_tv.dart';
+import 'package:vidaa_tv/vidaa_tv.dart';
 
 import 'copy.dart';
 import 'guide.dart';
 import 'screens.dart';
+import 'tv_app.dart';
 
 /// Lo que dice la pantalla en la que está [guide], con sus huecos rellenos: el nombre de la tele, el número que toca…
 ScreenCopy copyFor(Guide guide, Copy copy) {
@@ -14,10 +16,12 @@ ScreenCopy copyFor(Guide guide, Copy copy) {
     guide.screen,
     variant: switch (guide.screen) {
       Screen.found when guide.tvs.first is LgInfo => 'lg',
-      Screen.upToDate when guide.isLg && guide.isLgRenewed => 'lgAuto',
+      Screen.found when guide.tvs.first is VidaaInfo => 'vidaa',
+      Screen.upToDate when guide.brand == TvBrand.lg && guide.isLgRenewed => 'lgAuto',
       Screen.lgKeep => guide.isLgRenewed ? 'auto' : '',
-      Screen.tooOld || Screen.done || Screen.anotherDay || Screen.upToDate || Screen.appGone when guide.isLg => 'lg',
-      Screen.lgStore || Screen.lgModeOn || Screen.lgKeyServer || Screen.lgCode => guide.lgVariant,
+      Screen.tooOld || Screen.done || Screen.anotherDay || Screen.upToDate || Screen.appGone when guide.brand == TvBrand.lg => 'lg',
+      Screen.tooOld || Screen.anotherDay || Screen.upToDate when guide.brand == TvBrand.vidaa => 'vidaa',
+      Screen.lgStore || Screen.lgModeOn || Screen.lgKeyServer || Screen.lgCode || Screen.vidaaPin => guide.variant,
       Screen.found => guide.willAskAccount(guide.tvs.first) ? 'account' : '',
       Screen.newVersion => guide.knownName.isEmpty ? '' : 'several',
       Screen.allowAgain => guide.tvs.length > 1 ? 'several' : '',
@@ -51,9 +55,13 @@ ScreenCopy copyFor(Guide guide, Copy copy) {
 /// El nombre que le ha puesto su dueño a la tele de la que se habla.
 String tvName(Guide guide, Copy copy) => nameOf(guide.tvs.firstOrNull ?? guide.tv, copy);
 
-/// El nombre que le ha puesto su dueño a [tv], o «Tele Samsung» o «Tele LG» si no tiene.
+/// El nombre que le ha puesto su dueño a [tv], o «Tele Samsung», «Tele LG» o «Tele Hisense» si no tiene.
 String nameOf(HomeTv? tv, Copy copy) => switch (tv?.name ?? '') {
-  '' => copy.fixed(tv is LgInfo ? 'unknownLg' : 'unknownTv'),
+  '' => copy.fixed(switch (tv) {
+    LgInfo() => 'unknownLg',
+    VidaaInfo() => 'unknownVidaa',
+    _ => 'unknownTv',
+  }),
   final name => name,
 };
 

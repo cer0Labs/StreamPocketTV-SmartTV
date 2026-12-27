@@ -7,11 +7,13 @@ import '../copy.dart';
 import '../guide.dart';
 import '../screens.dart';
 import '../theme.dart';
+import '../tv_app.dart';
 import 'glow.dart';
 import 'lg_screens.dart';
 import 'remote.dart';
 import 'tv.dart';
 import 'tv_screens.dart';
+import 'vidaa_screens.dart';
 
 /// El dibujo de la pantalla en la que está la guía: lo que se verá en la tele y, al lado, el mando con la tecla que hay que pulsar.
 class Scene extends StatelessWidget {
@@ -22,7 +24,7 @@ class Scene extends StatelessWidget {
 
   /// Lo alto que puede ser el dibujo de [screen], comparado con su ancho.
   static double shapeOf(Screen screen) => switch (screen) {
-    Screen.lgCode => 0.6,
+    Screen.lgCode || Screen.vidaaPin => 0.6,
     Screen.typing || Screen.opening || Screen.writing || Screen.preparing || Screen.waiting || Screen.installing => 0.82,
     Screen.done || Screen.upToDate => 0.74,
     _ when _signs.containsKey(screen) => 0.62,
@@ -173,13 +175,17 @@ class Scene extends StatelessWidget {
       glow: glow,
     ),
     Screen.done || Screen.upToDate => const _Celebration(),
-    Screen.anotherDay => _Alone(guide.isLg ? LgHomeScreen(name: 'StreamPocketTV', glow: glow) : _find(glow)),
+    Screen.anotherDay => _Alone(switch (guide.brand) {
+      TvBrand.samsung => _find(glow),
+      TvBrand.lg || TvBrand.vidaa => LgHomeScreen(name: 'StreamPocketTV', glow: glow),
+    }),
     Screen.lgStore => _Alone(LgStoreScreen(glow: glow)),
     Screen.lgSignIn => _Alone(LgSignInScreen(glow: glow)),
     Screen.lgModeOn => _Alone(LgDeveloperScreen(lit: LgPart.mode, isModeOn: false, glow: glow)),
     Screen.lgRestarting => _Alone(LgStartingScreen(opacity: 0.35 + 0.65 * (1 - (glow * 2 - 1).abs()))),
     Screen.lgKeyServer => _Alone(LgDeveloperScreen(lit: LgPart.keyServer, glow: glow)),
     Screen.lgCode => _Alone(LgDeveloperScreen(lit: LgPart.code, isKeyOn: true, glow: glow)),
+    Screen.vidaaPin => _Alone(VidaaPinScreen(glow: glow)),
     Screen.lgKeep => _Alone(
       guide.isLgRenewed ? LgHomeScreen(name: 'StreamPocketTV', glow: glow) : LgDeveloperScreen(lit: LgPart.extend, glow: glow),
     ),

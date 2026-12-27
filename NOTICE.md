@@ -19,8 +19,15 @@ licencia MIT: quien publique otra versión tiene que poner los suyos.
 - **tizen-sdb 1.1.9**, del mismo autor (<https://github.com/PatrickSt1991/tizen-sdb>). Licencia MIT. De ahí salen el protocolo
   para hablar con la tele y la forma de firmar un paquete.
 
-Este proyecto no está hecho ni avalado por sus autores. Los dos están reescritos en Dart; el texto de su licencia es el de
+- **Sidee 0.1.4.2** (<https://github.com/Empi9245/Sidee>). Licencia MIT, Copyright (c) 2026 Sidee contributors. De ahí sale cómo entrar en una tele
+  con VIDAA y ponerle un icono. Se ha contrastado con [pyvidaa](https://github.com/warrenrees/pyvidaa), Copyright (c) 2024 Warren Rees, y
+  [alvidaa](https://github.com/carteakey/alvidaa), Copyright (c) 2026 Kartikey Chauhan, también MIT.
+
+Este proyecto no está hecho ni avalado por sus autores. Los tres están reescritos en Dart; el texto de su licencia es el de
 [LICENSE](LICENSE).
+
+Sidee reparte también un certificado con su clave, sacado de la app de VIDAA. **Eso no se ha tomado**: no es de Sidee, y su licencia no puede cubrirlo.
+Ni está aquí ni en los instaladores que publica cer0Labs ([docs/teles-vidaa.md](docs/teles-vidaa.md#el-certificado)).
 
 ## Certificados de Samsung
 
@@ -53,4 +60,4 @@ Sus textos completos están en la app, en Ayuda → Sobre esta aplicación.
 ## Marcas
 
 Samsung es una marca de Samsung Electronics Co., Ltd. Tizen es una marca registrada de The Linux Foundation. LG y webOS son marcas de LG Electronics Inc.
-Este proyecto no tiene relación con ninguna de ellas. Los dibujos del mando y de las pantallas de la tele son propios, y solo sirven para explicar los pasos.
+Hisense y VIDAA son marcas de sus dueños. Este proyecto no tiene relación con ninguna de ellas. Los dibujos del mando y de las pantallas de la tele son propios, y solo sirven para explicar los pasos.

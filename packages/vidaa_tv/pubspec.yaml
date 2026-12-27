@@ -1,0 +1,16 @@
+name: vidaa_tv
+description: Busca teles con VIDAA (Hisense y otras) en la red de casa, se empareja con ellas y les pone el icono de una app web. Dart puro, sin Flutter.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  pointycastle: ^4.0.0
+  tv_core:
+    path: ../tv_core
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

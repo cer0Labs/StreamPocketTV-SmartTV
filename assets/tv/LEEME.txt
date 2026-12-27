@@ -2,3 +2,6 @@ Aquí va StreamPocketTV.wgt, la app de la tele. No está en el repositorio porqu
 La copia «dart run tool/bring_app.dart».
 
 Y StreamPocketTV.ipk y StreamPocketTV-2018.ipk, la de las teles LG. Las copia «dart run tool/bring_lg.dart».
+
+Y vidaa.json, que dice dónde está la de las teles con VIDAA, y vidaa.pem, con lo que el móvil se identifica ante ellas. Los pone
+«dart run tool/bring_vidaa.dart».

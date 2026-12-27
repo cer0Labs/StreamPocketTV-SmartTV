@@ -79,6 +79,7 @@ extension _LgSteps on Guide {
     await _closeTv();
     final lg = _lg = _LgVisit(tv);
     _tv = null;
+    _vidaa = null;
     if (tv.isTooOld) return _go(Screen.tooOld);
     final known = store.tv(tv.id) ?? KnownTv(id: tv.id, host: tv.host, name: tv.name);
     await store.rememberTv(known.copyWith(host: tv.host, name: tv.name, app: lg.app));

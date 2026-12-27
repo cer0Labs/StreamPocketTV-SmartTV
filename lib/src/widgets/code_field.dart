@@ -13,6 +13,7 @@ class CodeField extends StatefulWidget {
     required this.initial,
     required this.onChanged,
     required this.onDone,
+    this.isNumber = false,
   });
 
   /// Para qué es, para quien usa un lector de pantalla.
@@ -23,6 +24,9 @@ class CodeField extends StatefulWidget {
 
   /// Ha tocado «hecho» en el teclado.
   final VoidCallback onDone;
+
+  /// Si son todo cifras: entonces sale el teclado de los números.
+  final bool isNumber;
 
   @override
   State<CodeField> createState() => _CodeFieldState();
@@ -50,9 +54,12 @@ class _CodeFieldState extends State<CodeField> {
         autocorrect: false,
         enableSuggestions: false,
         // Con el teclado de contraseñas a la vista, los móviles no ponen la primera en mayúscula ni ofrecen palabras.
-        keyboardType: TextInputType.visiblePassword,
+        keyboardType: widget.isNumber ? TextInputType.number : TextInputType.visiblePassword,
         textInputAction: TextInputAction.done,
-        inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[A-Za-z0-9]')), LengthLimitingTextInputFormatter(widget.length)],
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(RegExp(widget.isNumber ? '[0-9]' : '[A-Za-z0-9]')),
+          LengthLimitingTextInputFormatter(widget.length),
+        ],
         style: const TextStyle(fontSize: 40, height: 1.2, letterSpacing: 10, fontWeight: FontWeight.w700, color: Palette.ink),
         decoration: InputDecoration(
           filled: true,

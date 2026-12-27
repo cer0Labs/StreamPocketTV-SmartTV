@@ -1,7 +1,8 @@
 Instalador de StreamPocketTV en la tele: una app de móvil (Flutter; Android primero, iPhone después) que cualquiera pueda usar solo, aunque sea mayor y
 no sepa de tecnología. Eso manda sobre todo lo demás.
 
-Vale para varias marcas. Samsung funciona; LG está hecha y sin probar en una tele de verdad; VIDAA vendrá después. Sustituye a
+Vale para varias marcas. Samsung funciona; LG está hecha y sin probar en una tele de verdad; VIDAA (Hisense), igual, y además
+le falta la app que poner. Sustituye a
 `../StreamPocketTV-samsung`, de donde viene el historial: allí no se toca nada.
 
 Los otros proyectos, al lado de este:
@@ -9,6 +10,8 @@ Los otros proyectos, al lado de este:
   paquetes que se meten aquí con `dart run tool/bring_app.dart`. Van siempre a la vez y con la misma versión.
 - `../StreamPocketTV-webOS` hace la de LG. Su `npm run package` y su `npm run antiguas:package` (teles de 2018 a 2021) dejan en `build` los dos paquetes
   que se meten aquí con `dart run tool/bring_lg.dart`. También van siempre a la vez y con la misma versión.
+- `../StreamPocketTV-vidaa` hace la de VIDAA, que es una página web: aquí solo se dice dónde está, con `dart run tool/bring_vidaa.dart`. Sin ese
+  dato, el instalador ni busca esas teles.
 - Esa app es de código cerrado y este repositorio es público: ni el `.wgt` ni el `.ipk` entran nunca en git. Sí se adjunta, ya firmado, a cada publicación de
   GitHub: cómo, en README.md, «Publicar una versión».
 
@@ -24,12 +27,12 @@ Cómo tiene que ser la app:
 - Lo que hace el móvil solo en la tele, la persona lo ve y puede decir que no ha salido bien. «Aceptar» no se pulsa hasta que lo confirma.
 
 Cómo se trabaja:
-- Cada marca tiene su motor, sin Flutter: `packages/samsung_tv` y `packages/lg_tv`. Lo que comparten está en `packages/tv_core`, y un motor no usa otro.
+- Cada marca tiene su motor, sin Flutter: `packages/samsung_tv`, `packages/lg_tv` y `packages/vidaa_tv`. Lo que comparten está en `packages/tv_core`, y un motor no usa otro.
 - La persona no elige marca: la app la reconoce.
-- `lib/src/guide.dart` decide la pantalla; los pasos que son solo de LG, `lib/src/guide_lg.dart`. Lo demás solo pinta.
-- Todo se prueba contra la tele de mentira de cada marca (`fake_tv.dart` y `fake_lg_tv.dart`), que imita lo que se sabe de las de verdad. Si una tele real hace
+- `lib/src/guide.dart` decide la pantalla; los pasos que son solo de una marca, `lib/src/guide_lg.dart` y `lib/src/guide_vidaa.dart`. Lo demás solo pinta.
+- Todo se prueba contra la tele de mentira de cada marca (`fake_tv.dart`, `fake_lg_tv.dart` y `fake_vidaa_tv.dart`), que imita lo que se sabe de las de verdad. Si una tele real hace
   otra cosa, primero se cambia la de mentira, luego se ve fallar un test y después se arregla la app.
-- Lo que no se pueda comprobar sin una tele se apunta en `docs/por-verificar.md`. Lo aprendido, en `docs/teles-samsung.md` y `docs/teles-lg.md`.
+- Lo que no se pueda comprobar sin una tele se apunta en `docs/por-verificar.md`. Lo aprendido, en `docs/teles-samsung.md`, `docs/teles-lg.md` y `docs/teles-vidaa.md`.
 - Después de tocar una pantalla, dibujarlas todas y mirarlas: `flutter test tool/screens_test.dart --dart-define=OUT=carpeta`, también con
   `SIZE=360x640` y con `SCALE=2.0`.
 - Sin dependencias nuevas si se resuelve con poco código.
@@ -53,6 +56,10 @@ Trampas ya encontradas:
 - El `.ipk` de LG no va firmado por dentro. Su firma va en otro fichero (`.ipk.sig`) y es de la misma clave que la de Samsung: sin ella no se descarga.
 - La app de LG caduca a las 1000 horas. Se alarga sola al abrirse, con el identificador que le pasa el instalador (`lg/devMode.ts`, en su proyecto). Si no se
   ha podido comprobar que eso funciona, se le explica a la persona el botón «EXTEND».
+- El certificado que piden las teles modernas con VIDAA es de VIDAA, no de los proyectos que lo reparten. No entra en este repositorio, y en un
+  instalador, solo si lo decide el dueño del proyecto (`docs/teles-vidaa.md`).
+- El emulador de Android pierde lo que le llega por una conexión que lleve callada tres segundos. No es un fallo de la app: se ve igual con `nc`.
+- En Windows, un puerto cerrado tarda dos segundos en contestar, y tapa tests con los tiempos mal puestos que en Linux, donde los pasa GitHub, fallan.
 
 Licencias: solo se puede tomar código MIT, BSD o Apache. Apps2Samsung es MIT hasta la 3.2.1 incluida; las siguientes son GPL y no se abren ni
 se copian. Del SDK de Tizen no se reparte nada: con él se firma en el PC, y ya está.

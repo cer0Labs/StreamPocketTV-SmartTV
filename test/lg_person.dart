@@ -51,7 +51,8 @@ class LgHouse {
         releases: Uri.parse('http://127.0.0.1:1/'),
         bundle: FakeBundle(null, null, _ipk(bundled), _ipk(bundledOld)),
       ),
-      pace: fastPace(),
+      // Con margen sobre lo que tarda esta tele en reiniciarse. En Linux, donde un puerto cerrado contesta al instante, se cumple justo a tiempo.
+      pace: fastPace(closed: const Duration(seconds: 6)),
       ports: ports,
       lgPorts: (info: tv.ports, key: tv.keyPort, shell: tv.shellPort),
       lgServer: lg.address,
@@ -96,7 +97,7 @@ class LgPerson {
 
   void _notice() {
     final screen = guide.screen;
-    final now = guide.lgVariant.isEmpty ? screen.name : '${screen.name}.${guide.lgVariant}';
+    final now = guide.variant.isEmpty ? screen.name : '${screen.name}.${guide.variant}';
     if (seen.lastOrNull == now) return;
     seen.add(now);
     if (_ends.contains(screen)) {

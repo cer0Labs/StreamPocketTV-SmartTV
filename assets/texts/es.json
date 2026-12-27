@@ -58,7 +58,9 @@
     "permissionIphone": "Red local",
     "permissionAndroid": "Dispositivos cercanos",
     "unknownLg": "Tele LG",
-    "lgCode": "Las 6 letras que salen en la tele"
+    "lgCode": "Las 6 letras que salen en la tele",
+    "unknownVidaa": "Tele Hisense",
+    "vidaaPin": "Las 4 cifras que salen en la tele"
   },
   "screens": {
     "account": {
@@ -691,6 +693,48 @@
       "body": "Así la tele no la borra. Si algún día falta, vuelve aquí y la ponemos otra vez.",
       "buttons": ["Entendido"],
       "aloud": "Una última cosa. Abre {app} en la tele al menos una vez al mes. Así la tele no la borra. Si algún día falta, vuelve aquí y la ponemos otra vez. Ya hemos terminado: lo has hecho muy bien."
+    },
+    "found.vidaa": {
+      "title": "¿Es esta tu tele?",
+      "body": "Fíjate en el nombre. Si en casa solo tienes una tele, es esta.",
+      "buttons": ["Sí, es esta", "No es esta"],
+      "aloud": "He encontrado una tele. Se llama {name}. Si en casa solo tienes una tele, es esta. Toca: Sí, es esta."
+    },
+    "tooOld.vidaa": {
+      "title": "Esta tele no me deja entrar",
+      "body": "Algunas teles no admiten aplicaciones puestas desde el móvil. No has hecho nada mal.",
+      "buttons": ["Cerrar", "Buscar otra tele"],
+      "aloud": "Esta tele no me deja entrar. Algunas teles no admiten aplicaciones puestas desde el móvil. No has hecho nada mal."
+    },
+    "anotherDay.vidaa": {
+      "title": "Así se abre en la tele",
+      "body": "Pulsa en el mando el botón con una casa y ve hasta el final de tus aplicaciones: busca este dibujo.",
+      "buttons": ["Entendido"],
+      "aloud": "Así se abre en la tele. Pulsa en el mando el botón con una casa, y ve hasta el final de tus aplicaciones. Busca un dibujo como este. Debajo pone {app}."
+    },
+    "upToDate.vidaa": {
+      "title": "{app} está al día",
+      "body": "No tienes que hacer nada más: se pone al día sola. En la tele, está al final de tus aplicaciones.",
+      "buttons": ["Cerrar", "Instalar en otra tele"],
+      "aloud": "{app} está al día. No tienes que hacer nada más: se pone al día sola. En la tele, está al final de tus aplicaciones."
+    },
+    "vidaaPin": {
+      "title": "Escribe el número de la tele",
+      "body": "En la tele han salido cuatro cifras. Escríbelas aquí.",
+      "buttons": ["Listo", "No las veo"],
+      "aloud": "En la tele ha salido un número de cuatro cifras. Escríbelo aquí igual, y toca: Listo."
+    },
+    "vidaaPin.again": {
+      "title": "Mira otra vez la tele",
+      "body": "El número acaba de salir de nuevo, en una ventana, y se quita en un minuto. Escríbelo aquí.",
+      "buttons": ["Listo", "Avisar a alguien"],
+      "aloud": "Mira otra vez la tele. El número acaba de salir de nuevo, en una ventana. Se quita solo en un minuto. Escríbelo aquí, y toca: Listo."
+    },
+    "vidaaPin.wrong": {
+      "title": "Ese número ya no vale",
+      "body": "La tele enseña ahora otro. Escríbelo aquí: se quita en un minuto.",
+      "buttons": ["Listo", "No las veo"],
+      "aloud": "Ese número ya no vale. Puede que haya tardado o que baile una cifra. La tele enseña ahora otro. Escríbelo aquí, y toca: Listo."
     }
   }
 }

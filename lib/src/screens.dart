@@ -101,6 +101,9 @@ enum Screen {
   /// Al acabar: hay que alargarle el plazo de vez en cuando, o la tele borra la app.
   lgKeep(Turn.phone, 4),
 
+  // Lo que es solo de las teles con VIDAA: el número que enseñan.
+  vidaaPin(Turn.phone, 2),
+
   // Lo que puede fallar al instalar.
   lostTv(Turn.tv, 4),
   phoneOffline(Turn.phone, 4),

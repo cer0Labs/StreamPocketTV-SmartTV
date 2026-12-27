@@ -14,7 +14,11 @@ import 'package:streampockettv_installer/src/store.dart';
 import 'package:streampockettv_installer/src/tv_app.dart';
 
 /// Los tiempos de los tests. [permission] es lo que se espera a que valga un certificado de Samsung.
-Pace fastPace({Duration permission = const Duration(milliseconds: 60), Duration awake = const Duration(minutes: 1)}) => Pace(
+Pace fastPace({
+  Duration permission = const Duration(milliseconds: 60),
+  Duration awake = const Duration(minutes: 1),
+  Duration closed = const Duration(milliseconds: 1500),
+}) => Pace(
   awake: awake,
   look: const Duration(milliseconds: 25),
   call: const Duration(milliseconds: 150),
@@ -27,7 +31,7 @@ Pace fastPace({Duration permission = const Duration(milliseconds: 60), Duration 
   key: const Duration(milliseconds: 1),
   check: const Duration(milliseconds: 400),
   black: const Duration(milliseconds: 3000),
-  closed: const Duration(milliseconds: 1500),
+  closed: closed,
   busy: const Duration(milliseconds: 600),
   unplugged: const Duration(milliseconds: 50),
   permission: permission,
@@ -59,14 +63,16 @@ Uint8List _package(String version, String id, String tizen) => zip([
   (name: 'index.html', content: Uint8List.fromList('<title>x</title>'.codeUnits)),
 ]);
 
-/// Los ficheros que lleva dentro el instalador: la app y, si se le dan, la de las teles antiguas y las dos de LG.
+/// Los ficheros que lleva dentro el instalador: la app y, si se le dan, la de las teles antiguas, las dos de LG y dónde está la de VIDAA.
 class FakeBundle extends CachingAssetBundle {
-  FakeBundle(this.package, [this.oldPackage, this.lgPackage, this.oldLgPackage]);
+  FakeBundle(this.package, [this.oldPackage, this.lgPackage, this.oldLgPackage, this.vidaa, this.vidaaIdentity]);
 
   final Uint8List? package;
   final Uint8List? oldPackage;
   final Uint8List? lgPackage;
   final Uint8List? oldLgPackage;
+  final Uint8List? vidaa;
+  final Uint8List? vidaaIdentity;
 
   @override
   Future<ByteData> load(String key) async {
@@ -75,6 +81,8 @@ class FakeBundle extends CachingAssetBundle {
       'assets/tv/StreamPocketTV-2017.wgt' => oldPackage,
       'assets/tv/StreamPocketTV.ipk' => lgPackage,
       'assets/tv/StreamPocketTV-2018.ipk' => oldLgPackage,
+      'assets/tv/vidaa.json' => vidaa,
+      'assets/tv/vidaa.pem' => vidaaIdentity,
       _ => null,
     };
     return ByteData.sublistView(wanted ?? (throw FlutterError('No está $key')));

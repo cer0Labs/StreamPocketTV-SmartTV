@@ -55,7 +55,7 @@ void main() {
       await person.follow(end: {Screen.upToDate});
       expect(person.seen, ['looking', 'upToDate']);
       // Aunque aún no se haya elegido ninguna, se habla de una LG: hay que recordarle que caduca.
-      expect(person.guide.isLg, isTrue);
+      expect(person.guide.brand, TvBrand.lg);
     });
 
     test('una versión nueva se pone con un toque, sin volver a pedir el código ni «Key Server»', () async {
@@ -149,7 +149,7 @@ void main() {
       final person = LgPerson(house, await house.openGuide(), instead: {Screen.lgCode: (person) => person.type(tries.removeAt(0))});
       // La pantalla no cambia entre un fallo y otro: el tercer intento lo hace aparte.
       person.guide.addListener(() {
-        if (person.guide.lgVariant == 'wrong' && tries.length == 1) Timer.run(() => person.type(tries.removeAt(0)));
+        if (person.guide.variant == 'wrong' && tries.length == 1) Timer.run(() => person.type(tries.removeAt(0)));
       });
       await person.follow();
       expect(person.seen, containsAllInOrder(['lgCode', 'lgCode.wrong', 'preparing', 'done']));
@@ -168,7 +168,7 @@ void main() {
   group('cada «no» lleva a otro sitio', () {
     test('en la tienda, con el interruptor y con el código se explica de otra manera', () async {
       final house = await LgHouse.build();
-      void firstNo(LgPerson person) => person.guide.lgVariant.isEmpty ? person.guide.answer(1) : person.act();
+      void firstNo(LgPerson person) => person.guide.variant.isEmpty ? person.guide.answer(1) : person.act();
       final person = LgPerson(
         house,
         await house.openGuide(),
@@ -213,7 +213,7 @@ void main() {
     final house = await LgHouse.build(version: '3.9.0');
     final person = LgPerson(house, await house.openGuide());
     await person.follow(end: {Screen.tooOld});
-    expect(person.guide.isLg, isTrue);
+    expect(person.guide.brand, TvBrand.lg);
   });
 
   test('con una Samsung y una LG en casa, salen las dos y se elige la que se tiene delante', () async {
@@ -239,9 +239,9 @@ void main() {
   test('lo guardado de una LG se vuelve a leer igual, y lo de una Samsung no lleva nada de ella', () {
     const lg = KnownTv(id: 'x', host: 'h', name: 'n', app: TvApp.lg, key: 'clave', code: 'A1b2C3', renews: true);
     final again = KnownTv.fromJson(lg.toJson())!;
-    expect((again.isLg, again.key, again.code, again.renews), (true, 'clave', 'A1b2C3', true));
+    expect((again.brand, again.key, again.code, again.renews), (TvBrand.lg, 'clave', 'A1b2C3', true));
     final old = KnownTv.fromJson(lg.copyWith(app: TvApp.lgOld).toJson())!;
-    expect((old.app, old.isLg, old.key), (TvApp.lgOld, true, 'clave'));
+    expect((old.app, old.brand, old.key), (TvApp.lgOld, TvBrand.lg, 'clave'));
     expect(const KnownTv(id: 'x', host: 'h', name: 'n').toJson().keys, isNot(contains('key')));
     // Lo que guardó una versión anterior del instalador.
     expect(KnownTv.fromJson({'id': 'x', 'host': 'h', 'app': 'old'})!.app, TvApp.old);

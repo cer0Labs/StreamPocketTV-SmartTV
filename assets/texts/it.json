@@ -58,7 +58,9 @@
     "permissionIphone": "Rete locale",
     "permissionAndroid": "Dispositivi nelle vicinanze",
     "unknownLg": "TV LG",
-    "lgCode": "Le 6 lettere che appaiono sulla TV"
+    "lgCode": "Le 6 lettere che appaiono sulla TV",
+    "unknownVidaa": "TV Hisense",
+    "vidaaPin": "Le 4 cifre che appaiono sulla TV"
   },
   "screens": {
     "account": {
@@ -691,6 +693,48 @@
       "body": "Così la TV non la cancella. Se un giorno non c’è più, torna qui e la rimettiamo.",
       "buttons": ["Ho capito"],
       "aloud": "Un’ultima cosa. Apri {app} sulla TV almeno una volta al mese. Così la TV non la cancella. Se un giorno non c’è più, torna qui e la rimettiamo. Abbiamo finito: hai fatto benissimo."
+    },
+    "found.vidaa": {
+      "title": "È questa la tua TV?",
+      "body": "Guarda il nome. Se in casa hai una sola TV, è questa.",
+      "buttons": ["Sì, è questa", "Non è questa"],
+      "aloud": "Ho trovato una TV. Si chiama {name}. Se in casa hai una sola TV, è questa. Tocca: Sì, è questa."
+    },
+    "tooOld.vidaa": {
+      "title": "Questa TV non mi lascia entrare",
+      "body": "Alcune TV non accettano applicazioni messe dal telefono. Non hai sbagliato niente.",
+      "buttons": ["Chiudi", "Cerca un’altra TV"],
+      "aloud": "Questa TV non mi lascia entrare. Alcune TV non accettano applicazioni messe dal telefono. Non hai sbagliato niente."
+    },
+    "anotherDay.vidaa": {
+      "title": "Così si apre sulla TV",
+      "body": "Sul telecomando premi il pulsante con una casa e vai fino in fondo alle tue app: cerca questo disegno.",
+      "buttons": ["Ho capito"],
+      "aloud": "Così si apre sulla TV. Sul telecomando premi il pulsante con una casa, e vai fino in fondo alle tue app. Cerca un disegno come questo. Sotto c’è scritto {app}."
+    },
+    "upToDate.vidaa": {
+      "title": "{app} è aggiornata",
+      "body": "Non devi fare altro: si aggiorna da sola. Sulla TV è in fondo alle tue applicazioni.",
+      "buttons": ["Chiudi", "Installa su un’altra TV"],
+      "aloud": "{app} è aggiornata. Non devi fare altro: si aggiorna da sola. Sulla TV è in fondo alle tue applicazioni."
+    },
+    "vidaaPin": {
+      "title": "Scrivi il numero della TV",
+      "body": "Sulla TV sono apparse quattro cifre. Scrivile qui.",
+      "buttons": ["Fatto", "Non le vedo"],
+      "aloud": "Sulla TV è apparso un numero di quattro cifre. Scrivilo qui uguale, e tocca: Fatto."
+    },
+    "vidaaPin.again": {
+      "title": "Guarda di nuovo la TV",
+      "body": "Il numero è appena riapparso, in una finestra, e sparisce dopo un minuto. Scrivilo qui.",
+      "buttons": ["Fatto", "Avvisa qualcuno"],
+      "aloud": "Guarda di nuovo la TV. Il numero è appena riapparso, in una finestra. Sparisce da solo dopo un minuto. Scrivilo qui, e tocca: Fatto."
+    },
+    "vidaaPin.wrong": {
+      "title": "Quel numero non vale più",
+      "body": "Ora la TV ne mostra un altro. Scrivilo qui: sparisce dopo un minuto.",
+      "buttons": ["Fatto", "Non le vedo"],
+      "aloud": "Quel numero non vale più. Forse è passato troppo tempo, o una cifra era diversa. Ora la TV ne mostra un altro. Scrivilo qui, e tocca: Fatto."
     }
   }
 }

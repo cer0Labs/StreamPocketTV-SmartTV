@@ -5,7 +5,7 @@ Una app de móvil que pone StreamPocketTV en la tele, paso a paso y sin saber de
 - **Samsung, de 2017 en adelante:** funciona.
 - **LG, de 2018 en adelante:** hecho, pero sin probar en una tele de verdad. LG borra las apps puestas así si pasan 1000 horas sin alargar el plazo: la app lo alarga sola cada vez
   que se abre.
-- **VIDAA (Hisense):** más adelante.
+- **VIDAA (Hisense y otras):** el instalador ya sabe hacerlo, pero falta la app que poner en ellas. Hasta entonces, ni las busca.
 
 *A phone app that installs StreamPocketTV on a Samsung TV (2017 or newer), one step at a time, for people with no technical knowledge. LG is on its way.
 [English summary below](#in-english).*
@@ -52,7 +52,8 @@ Hace falta Flutter 3.38.7.
 ```
 flutter pub get
 dart run tool/bring_app.dart        # mete dentro la app de las teles Samsung
-dart run tool/bring_lg.dart         # y la de las LG
+dart run tool/bring_lg.dart         # la de las LG
+dart run tool/bring_vidaa.dart http://…   # y dónde está la de las que llevan VIDAA, si ya está publicada
 flutter build apk --release --target-platform android-arm,android-arm64
 ```
 
@@ -95,7 +96,7 @@ Con `--tizen 3.0` es una tele de 2017, con su menú.
 Enciende una Samsung de mentira que un emulador de Android encuentra solo. Se maneja desde <http://localhost:8099>. Con `--tizen 7.0` o más, la app
 pide una cuenta de Samsung de verdad.
 
-Hay también [una LG de mentira](docs/teles-lg.md#la-tele-de-mentira).
+Hay también [una LG de mentira](docs/teles-lg.md#la-tele-de-mentira) y [una con VIDAA](docs/teles-vidaa.md#la-tele-de-mentira).
 
 Los tests recorren la guía entera contra ella, también cuando algo falla: `flutter test`, y `dart test` en cada carpeta de `packages`. En un Mac hay que
 darle antes sus direcciones, y repetirlo cada vez que se reinicie: `sudo ifconfig lo0 alias 127.0.0.2 up`, y lo mismo con 127.0.0.5 y 127.0.0.9.
@@ -107,7 +108,8 @@ darle antes sus direcciones, y repetirlo cada vez que se reinicie: `sudo ifconfi
 | `packages/tv_core` | Lo que vale para cualquier marca: recorrer la red de casa y por qué no contesta una tele |
 | `packages/samsung_tv` | El motor de Samsung, en Dart puro: buscar teles, el mando, los certificados, firmar e instalar. Y su tele de mentira |
 | `packages/lg_tv` | El de LG: buscar teles, ver qué les falta, su clave e instalar. Y su tele de mentira |
-| `lib/src/guide.dart` | La guía: qué pantalla toca en cada momento. No sabe cómo se pintan. Los pasos de LG, en `guide_lg.dart` |
+| `packages/vidaa_tv` | El de VIDAA: buscar teles, emparejarse y poner el icono. Y su tele de mentira |
+| `lib/src/guide.dart` | La guía: qué pantalla toca en cada momento. No sabe cómo se pintan. Los pasos de LG, en `guide_lg.dart`; los de VIDAA, en `guide_vidaa.dart` |
 | `lib/src/drawings` | Los dibujos de la tele y del mando |
 | `assets/texts` | Los textos, un fichero por idioma, y `tv.json`, con lo que pone en la tele en cada uno |
 | `tool/screens_test.dart` | Dibuja todas las pantallas en una hoja, para revisarlas |
@@ -115,7 +117,7 @@ darle antes sus direcciones, y repetirlo cada vez que se reinicie: `sudo ifconfi
 ## Licencia
 
 [MIT](LICENSE). Parte del código de [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) 3.2.1 y de
-[tizen-sdb](https://github.com/PatrickSt1991/tizen-sdb) 1.1.9, de Patrick Stel, también MIT. Lo que no es nuestro está en
+[tizen-sdb](https://github.com/PatrickSt1991/tizen-sdb) 1.1.9, de Patrick Stel, y de [Sidee](https://github.com/Empi9245/Sidee) 0.1.4.2, también MIT. Lo que no es nuestro está en
 [NOTICE.md](NOTICE.md). La app de la tele, el nombre StreamPocketTV y su logotipo no van incluidos en esta licencia.
 
 Samsung es una marca de Samsung Electronics Co., Ltd. Tizen es una marca registrada de The Linux Foundation. Este proyecto no tiene relación con

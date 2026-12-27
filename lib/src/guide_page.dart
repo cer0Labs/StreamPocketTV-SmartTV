@@ -12,6 +12,7 @@ import 'samsung_page.dart';
 import 'screen_copy.dart';
 import 'screens.dart';
 import 'theme.dart';
+import 'tv_app.dart';
 import 'voice.dart';
 import 'widgets/buttons.dart';
 import 'widgets/cards.dart';
@@ -36,7 +37,7 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
   Guide get _guide => widget.guide;
   Copy get _copy => widget.copy.forTv(_guide.tv?.language ?? '');
 
-  /// Lo que se está viendo, para notar los cambios: la pantalla, en las de las casillas, cuál toca, y en las de LG, en qué versión se dice.
+  /// Lo que se está viendo, para notar los cambios: la pantalla, en las de las casillas, cuál toca, y en las de un código, en qué versión se dice.
   (Screen, int, String)? _seen;
 
   /// Si acaba de tocar un botón: entonces el cambio no le pilla por sorpresa.
@@ -70,7 +71,7 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
 
   void _changed() {
     final screen = _guide.screen;
-    final seen = (screen, screen == Screen.boxWithPhone || screen == Screen.boxByHand ? _guide.box : 0, _guide.lgVariant);
+    final seen = (screen, screen == Screen.boxWithPhone || screen == Screen.boxByHand ? _guide.box : 0, _guide.variant);
     if (seen == _seen) return;
     _seen = seen;
     _fresh?.cancel();
@@ -103,10 +104,10 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
         1,
       ):
         unawaited(askForHelp(_guide, _copy));
-      case (Screen.lgStore || Screen.lgModeOn || Screen.lgKeyServer || Screen.lgCode, 1) when _guide.lgVariant == 'again':
+      case (Screen.lgStore || Screen.lgModeOn || Screen.lgKeyServer || Screen.lgCode || Screen.vidaaPin, 1) when _guide.variant == 'again':
         unawaited(askForHelp(_guide, _copy));
       // Antes de irse hay que saber que en estas la app caduca.
-      case (Screen.done, 0) || (Screen.anotherDay, _) when _guide.isLg:
+      case (Screen.done, 0) || (Screen.anotherDay, _) when _guide.brand == TvBrand.lg:
         _guide.answer(button);
       case (Screen.done || Screen.upToDate || Screen.tooOld, 0) ||
           (Screen.anotherDay || Screen.lgKeep, _) ||
@@ -252,6 +253,14 @@ class _GuidePageState extends State<GuidePage> with WidgetsBindingObserver {
       length: lgCodeLength,
       initial: _guide.lgCode,
       onChanged: (code) => _guide.lgCode = code,
+      onDone: () => _answer(0),
+    ),
+    Screen.vidaaPin => CodeField(
+      label: _copy.fixed('vidaaPin'),
+      length: vidaaPinLength,
+      isNumber: true,
+      initial: _guide.vidaaPin,
+      onChanged: (pin) => _guide.vidaaPin = pin,
       onDone: () => _answer(0),
     ),
     _ when _guide.until != null => Countdown(until: _guide.until!, text: (time) => _copy.fixed('countdown', {'time': time})),

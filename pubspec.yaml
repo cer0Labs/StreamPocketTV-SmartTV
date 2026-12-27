@@ -2,7 +2,7 @@ name: streampockettv_installer
 description: Instala StreamPocketTV en la tele desde el móvil, paso a paso.
 publish_to: none
 
-version: 1.2.1+5
+version: 1.3.0+6
 
 environment:
   sdk: ^3.10.7
@@ -18,6 +18,8 @@ dependencies:
     path: packages/samsung_tv
   tv_core:
     path: packages/tv_core
+  vidaa_tv:
+    path: packages/vidaa_tv
   webview_flutter: ^4.14.1
   webview_flutter_android: ^4.12.0
 

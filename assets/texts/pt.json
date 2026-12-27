@@ -58,7 +58,9 @@
     "permissionIphone": "Rede local",
     "permissionAndroid": "Dispositivos próximos",
     "unknownLg": "TV LG",
-    "lgCode": "As 6 letras que aparecem na TV"
+    "lgCode": "As 6 letras que aparecem na TV",
+    "unknownVidaa": "TV Hisense",
+    "vidaaPin": "Os 4 números que aparecem na TV"
   },
   "screens": {
     "account": {
@@ -691,6 +693,48 @@
       "body": "Assim a TV não a apaga. Se um dia faltar, volta aqui e pomo-la outra vez.",
       "buttons": ["Entendido"],
       "aloud": "Uma última coisa. Abre {app} na TV pelo menos uma vez por mês. Assim a TV não a apaga. Se um dia faltar, volta aqui e pomo-la outra vez. Já acabámos: fizeste tudo muito bem."
+    },
+    "found.vidaa": {
+      "title": "É esta a tua TV?",
+      "body": "Repara no nome. Se em casa só tens uma TV, é esta.",
+      "buttons": ["Sim, é esta", "Não é esta"],
+      "aloud": "Encontrei uma TV. Chama-se {name}. Se em casa só tens uma TV, é esta. Toca em: Sim, é esta."
+    },
+    "tooOld.vidaa": {
+      "title": "Esta TV não me deixa entrar",
+      "body": "Algumas TVs não aceitam aplicações postas a partir do telemóvel. Não fizeste nada de mal.",
+      "buttons": ["Fechar", "Procurar outra TV"],
+      "aloud": "Esta TV não me deixa entrar. Algumas TVs não aceitam aplicações postas a partir do telemóvel. Não fizeste nada de mal."
+    },
+    "anotherDay.vidaa": {
+      "title": "Assim se abre na TV",
+      "body": "No comando, carrega no botão com uma casa e vai até ao fim das tuas aplicações: procura este desenho.",
+      "buttons": ["Entendido"],
+      "aloud": "Assim se abre na TV. No comando, carrega no botão com uma casa, e vai até ao fim das tuas aplicações. Procura um desenho como este. Por baixo diz {app}."
+    },
+    "upToDate.vidaa": {
+      "title": "{app} está atualizada",
+      "body": "Não tens de fazer mais nada: atualiza-se sozinha. Na TV, está no fim das tuas aplicações.",
+      "buttons": ["Fechar", "Instalar noutra TV"],
+      "aloud": "{app} está atualizada. Não tens de fazer mais nada: atualiza-se sozinha. Na TV, está no fim das tuas aplicações."
+    },
+    "vidaaPin": {
+      "title": "Escreve o código da TV",
+      "body": "Apareceram quatro números na TV. Escreve-os aqui.",
+      "buttons": ["Pronto", "Não as vejo"],
+      "aloud": "Apareceu na TV um código de quatro números. Escreve-o aqui igual, e toca em: Pronto."
+    },
+    "vidaaPin.again": {
+      "title": "Olha outra vez para a TV",
+      "body": "O código acabou de aparecer de novo, numa janela, e desaparece num minuto. Escreve-o aqui.",
+      "buttons": ["Pronto", "Avisar alguém"],
+      "aloud": "Olha outra vez para a TV. O código acabou de aparecer de novo, numa janela. Desaparece sozinho num minuto. Escreve-o aqui, e toca em: Pronto."
+    },
+    "vidaaPin.wrong": {
+      "title": "Esse código já não serve",
+      "body": "A TV mostra agora outro. Escreve-o aqui: desaparece num minuto.",
+      "buttons": ["Pronto", "Não as vejo"],
+      "aloud": "Esse código já não serve. Talvez tenha demorado, ou um número era diferente. A TV mostra agora outro. Escreve-o aqui, e toca em: Pronto."
     }
   }
 }

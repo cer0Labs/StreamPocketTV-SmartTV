@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:lg_tv/lg_tv.dart';
 import 'package:samsung_tv/samsung_tv.dart';
 import 'package:tv_core/tv_core.dart' show findOnNetwork;
+import 'package:vidaa_tv/vidaa_tv.dart';
 
 import 'phone.dart';
 import 'screens.dart';
@@ -13,9 +14,13 @@ import 'store.dart';
 import 'tv_app.dart';
 
 part 'guide_lg.dart';
+part 'guide_vidaa.dart';
 
 /// Cuántas letras tiene el código de una LG.
 const lgCodeLength = 6;
+
+/// Cuántas cifras tiene el número que enseña una tele con VIDAA.
+const vidaaPinLength = 4;
 
 /// Los tiempos de la guía. En los tests son casi cero.
 class Pace {
@@ -46,8 +51,8 @@ class Pace {
   /// Cuánto se espera, en una LG, a que conteste en cada puerto. Uno cerrado puede no contestar nunca.
   final Duration knock;
 
-  /// Lo más que se espera, encontrada una tele, por si hay más: preguntar a toda la casa, por las dos marcas, tarda unos dieciséis segundos. Y lo que se busca
-  /// antes de decir que no aparece.
+  /// Lo más que se espera, encontrada una tele, por si hay más: preguntar a toda la casa tarda unos ocho segundos por marca. Y lo que se busca antes
+  /// de decir que no aparece, buscando dos.
   final Duration moreTvs;
   final Duration search;
 
@@ -123,6 +128,7 @@ class Guide extends ChangeNotifier {
     this.ports = (info: infoPort, install: installPort),
     this.lgPorts = (info: LgInfo.ports, key: keyPort, shell: shellPort),
     this.lgServer,
+    this.vidaaPorts = VidaaInfo.ports,
   }) : _samsung = samsung ?? SamsungCertificates(),
        _makeRemote = remote ?? ((host, pass) => TvRemote(host, pass: pass));
 
@@ -132,6 +138,7 @@ class Guide extends ChangeNotifier {
   final Pace pace;
   final TvPorts ports;
   final LgTvPorts lgPorts;
+  final VidaaPorts vidaaPorts;
 
   /// La página de LG que alarga los plazos. Solo cambia en los tests.
   final Uri? lgServer;
@@ -143,6 +150,9 @@ class Guide extends ChangeNotifier {
   /// Cambia cada vez que se cambia de pantalla: lo que estuviera en marcha en la anterior ve que ya no pinta nada.
   int _visit = 0;
   int _searchVisit = 0;
+
+  /// La vuelta que se está dando a la red de casa, para dejarla en cuanto se elige una tele.
+  StreamIterator<HomeTv>? _round;
   bool _isDisposed = false;
 
   /// Las pantallas por las que se ha pasado, para poder volver.
@@ -190,7 +200,7 @@ class Guide extends ChangeNotifier {
   Screen get screen => _screen;
 
   /// La tele elegida.
-  HomeTv? get tv => _lg?.tv ?? _tv;
+  HomeTv? get tv => _lg?.tv ?? _vidaa?.tv ?? _tv;
 
   /// Si es una Samsung, lo que dice de sí misma. Es de los pasos de Samsung.
   TvInfo? _tv;
@@ -198,22 +208,36 @@ class Guide extends ChangeNotifier {
   /// Si es una LG, lo que se lleva hecho con ella.
   _LgVisit? _lg;
 
-  /// Si la tele de la que se habla es una LG.
-  bool get isLg => tv is LgInfo || (tv == null && (_known?.isLg ?? false));
+  /// Si lleva VIDAA, lo que se lleva hecho con ella.
+  _VidaaVisit? _vidaa;
+
+  /// De qué marca es la tele de la que se habla.
+  TvBrand get brand => switch (tv) {
+    LgInfo() => TvBrand.lg,
+    VidaaInfo() => TvBrand.vidaa,
+    null => _known?.brand ?? TvBrand.samsung,
+    _ => TvBrand.samsung,
+  };
 
   /// Si la app de la LG de la que se habla alarga sola el plazo del modo desarrollador.
   bool get isLgRenewed => (_lg == null ? _known : store.tv(_lg!.tv.id))?.renews ?? false;
 
-  /// En qué versión se dice la pantalla de LG en la que se está: la segunda vez se explica de otra manera, y si el código no era, se dice.
-  String get lgVariant => switch (_lg) {
-    _LgVisit(isCodeWrong: true) when _screen == Screen.lgCode => 'wrong',
-    _LgVisit(:final refused) when refused.contains(_screen) => 'again',
+  /// En qué versión se dice la pantalla de LG o de VIDAA en la que se está: la segunda vez se explica de otra manera, y si el código no era, se dice.
+  String get variant => switch (_screen) {
+    Screen.vidaaPin when _vidaa?.isPinWrong ?? false => 'wrong',
+    Screen.vidaaPin when _vidaa?.isPinUnseen ?? false => 'again',
+    Screen.lgCode when _lg?.isCodeWrong ?? false => 'wrong',
+    _ when _lg?.refused.contains(_screen) ?? false => 'again',
     _ => '',
   };
 
   /// El código que se está escribiendo.
   String get lgCode => _lg?.code ?? '';
   set lgCode(String code) => _lg?.code = code.replaceAll(RegExp(r'\s'), '');
+
+  /// El número que se está escribiendo.
+  String get vidaaPin => _vidaa?.pin ?? '';
+  set vidaaPin(String pin) => _vidaa?.pin = pin;
 
   /// Las que se han encontrado.
   List<HomeTv> get tvs => List.unmodifiable(_tvs);
@@ -312,7 +336,11 @@ class Guide extends ChangeNotifier {
   Future<LgPackage?> _latestLgFor(TvApp app) => _latestLg[app] ??= source.lg(app);
 
   /// La versión más nueva que se puede poner de [app]. Nula si no hay ninguna.
-  Future<String?> _latestVersion(TvApp app) async => app.isLg ? (await _latestLgFor(app))?.version : (await _latestFor(app))?.version;
+  Future<String?> _latestVersion(TvApp app) async => switch (app.brand) {
+    TvBrand.samsung => (await _latestFor(app))?.version,
+    TvBrand.lg => (await _latestLgFor(app))?.version,
+    TvBrand.vidaa => (await source.vidaa())?.version,
+  };
 
   /// El paquete que le va a la tele elegida.
   TvApp get _app => TvApp.forTv(year: _tv?.year, tizen: _tizen);
@@ -320,14 +348,19 @@ class Guide extends ChangeNotifier {
   /// La primera de [tvs] que dice que ya no tiene la app: las actualizaciones grandes la borran. Si no contesta, se supone que sí está.
   Future<KnownTv?> _firstWithout(List<KnownTv> tvs) async {
     for (final known in tvs) {
-      if (known.isLg) {
-        if (await _isGoneFromLg(known)) return known;
-        continue;
-      }
-      final tv = await TvInfo.read(known.host, port: ports.info, timeout: const Duration(seconds: 2));
-      if (tv?.id == known.id && await TvInfo.versionOf(known.host, _appIdOf(known), port: ports.info) == '') return known;
+      final isGone = switch (known.brand) {
+        TvBrand.samsung => await _isGoneFromSamsung(known),
+        TvBrand.lg => await _isGoneFromLg(known),
+        TvBrand.vidaa => await _isGoneFromVidaa(known),
+      };
+      if (isGone) return known;
     }
     return null;
+  }
+
+  Future<bool> _isGoneFromSamsung(KnownTv known) async {
+    final tv = await TvInfo.read(known.host, port: ports.info, timeout: const Duration(seconds: 2));
+    return tv?.id == known.id && await TvInfo.versionOf(known.host, _appIdOf(known), port: ports.info) == '';
   }
 
   /// La tele de la que se habla al volver otro día.
@@ -497,11 +530,16 @@ class Guide extends ChangeNotifier {
         _go(Screen.account);
 
       case (Screen.lostTv || Screen.tvOffline || Screen.tvClock || Screen.howToDelete, _) || (Screen.noSpace, 1):
-        _start(_lg == null ? _install() : _decideLg());
+        _start(switch (brand) {
+          TvBrand.samsung => _install(),
+          TvBrand.lg => _decideLg(),
+          TvBrand.vidaa => _decideVidaa(),
+        });
       case (Screen.trouble, 0):
         // No se sabe qué ha pasado: se mira cómo está la tele y se sigue por lo que le falte.
         _lostTries = 0;
         _lg?.lostTries = 0;
+        _vidaa?.lostTries = 0;
         tv == null ? _go(Screen.searching) : _start(_decide());
       case (Screen.noSpace, _):
         _deletesOwn = false;
@@ -511,7 +549,7 @@ class Guide extends ChangeNotifier {
       case (Screen.done, 1):
         _go(Screen.anotherDay);
       default:
-        _answerLg(button);
+        _vidaa == null ? _answerLg(button) : _answerVidaa(button);
     }
   }
 
@@ -558,8 +596,11 @@ class Guide extends ChangeNotifier {
       if (isSearching()) _go(_tvs.length == 1 ? Screen.found : Screen.several);
     }
 
+    // Sin la app de VIDAA no hay nada que ponerles a esas teles: ni se buscan.
+    final findsVidaa = await source.vidaa() != null;
+    if (!isSearching()) return;
     _start(
-      _pause(pace.search).then((_) async {
+      _pause(pace.search * (findsVidaa ? 1.5 : 1)).then((_) async {
         final connection = await phone.connection();
         if (!isSearching() || _tvs.isNotEmpty || _screen != Screen.searching) return;
         // No aparece ninguna: se dice, y se sigue buscando.
@@ -575,16 +616,20 @@ class Guide extends ChangeNotifier {
       final networks = (await phone.connection()).networks;
       if (!isSearching()) return;
       if (networks.isEmpty) return _go(Screen.noWifi, isBack: true);
-      // Las dos marcas a la vez: la persona no tiene que saber cuál es la suya.
-      final found = findOnNetwork<HomeTv>(
-        networks,
-        ports: {
-          ports.info: (host) => TvInfo.read(host, port: ports.info),
-          lgPorts.info.secure: (host) => LgInfo.read(host, ports: lgPorts.info),
-        },
+      // Todas las marcas a la vez: la persona no tiene que saber cuál es la suya.
+      final found = _round = StreamIterator(
+        findOnNetwork<HomeTv>(
+          networks,
+          ports: {
+            ports.info: (host) => TvInfo.read(host, port: ports.info),
+            lgPorts.info.secure: (host) => LgInfo.read(host, ports: lgPorts.info),
+            if (findsVidaa) vidaaPorts.control: (host) => VidaaInfo.read(host, ports: vidaaPorts),
+          },
+        ),
       );
-      await for (final tv in found) {
+      while (await found.moveNext()) {
         if (!isSearching()) return;
+        final tv = found.current;
         if (_discarded.contains(tv.id) || _tvs.any((known) => known.id == tv.id)) continue;
         _tvs.add(tv);
         if (_tvs.length > 1) continue;
@@ -623,6 +668,7 @@ class Guide extends ChangeNotifier {
 
   Future<void> _choose(HomeTv tv) async => switch (tv) {
     LgInfo() => await _chooseLg(tv),
+    VidaaInfo() => await _chooseVidaa(tv),
     TvInfo() => await _chooseSamsung(tv),
     _ => throw UnsupportedError('${tv.runtimeType}'),
   };
@@ -630,7 +676,9 @@ class Guide extends ChangeNotifier {
   Future<void> _chooseSamsung(TvInfo tv) async {
     _tv = tv;
     _lg?.installer?.close();
+    _vidaa?.close();
     _lg = null;
+    _vidaa = null;
     if (tv.year case final year? when year < 2017) return _go(Screen.tooOld);
     // Hacer la clave tarda unos segundos: se va haciendo mientras la persona prepara la tele.
     if ((tv.year ?? 2023) >= 2023) _openWallet().ignore();
@@ -656,7 +704,11 @@ class Guide extends ChangeNotifier {
     _go(Screen.looking);
     final isHere = _stay();
     await phone.useWifi(true);
-    HomeTv? tv = known.isLg ? await LgInfo.read(known.host, ports: lgPorts.info) : await TvInfo.read(known.host, port: ports.info);
+    HomeTv? tv = switch (known.brand) {
+      TvBrand.samsung => await TvInfo.read(known.host, port: ports.info),
+      TvBrand.lg => await LgInfo.read(known.host, ports: lgPorts.info),
+      TvBrand.vidaa => await VidaaInfo.read(known.host, ports: vidaaPorts),
+    };
     if (tv?.id != known.id) tv = await _locate(known.id);
     if (!isHere()) return;
     if (tv == null) return _go((await phone.connection()).networks.isEmpty ? Screen.noWifi : Screen.turnOnTv);
@@ -676,7 +728,11 @@ class Guide extends ChangeNotifier {
   /// Dónde está ahora la tele [id], si está.
   Future<HomeTv?> _locate(String id) async {
     final networks = (await phone.connection()).networks;
-    final Stream<HomeTv> tvs = store.tv(id)?.isLg ?? false ? findLgTvs(networks, ports: lgPorts.info) : findTvs(networks, port: ports.info);
+    final Stream<HomeTv> tvs = switch (store.tv(id)?.brand) {
+      TvBrand.lg => findLgTvs(networks, ports: lgPorts.info),
+      TvBrand.vidaa => findVidaaTvs(networks, ports: vidaaPorts),
+      TvBrand.samsung || null => findTvs(networks, port: ports.info),
+    };
     await for (final tv in tvs) {
       if (tv.id == id) return tv;
     }
@@ -688,6 +744,7 @@ class Guide extends ChangeNotifier {
   /// Mira cómo está la tele y va a lo que le falte.
   Future<void> _decide() async {
     if (_lg != null) return _decideLg();
+    if (_vidaa != null) return _decideVidaa();
     if (_screen != Screen.looking) _go(Screen.looking);
     final isHere = _stay();
     await phone.useWifi(true);
@@ -1310,6 +1367,10 @@ class Guide extends ChangeNotifier {
     if (next.phase != from.phase && next.phase > 1) _past.clear();
     _screen = next;
     _until = null;
+    if (!_searchScreens.contains(next)) {
+      _round?.cancel().ignore();
+      _round = null;
+    }
     _note(next.name);
     notifyListeners();
     _keepAwake(next.phase > 0 && next != Screen.done && next != Screen.anotherDay && next != Screen.lgKeep);
@@ -1366,7 +1427,11 @@ class Guide extends ChangeNotifier {
     Screen.lostWifi => _watchRestart(),
     Screen.busy => _waitFree(),
     Screen.waiting => _waitPermission(),
-    Screen.lostTv => _lg == null ? _watchLost() : _watchLgBack(),
+    Screen.lostTv => switch (brand) {
+      TvBrand.samsung => _watchLost(),
+      TvBrand.lg => _watchLgBack(),
+      TvBrand.vidaa => _watchVidaaBack(),
+    },
     Screen.lgStore || Screen.lgSignIn || Screen.lgNoEntry || Screen.lgModeOn => _watchLgMode(),
     Screen.lgRestarting => _watchLgRestart(),
     Screen.lgKeyServer => _watchLgKey(),
@@ -1416,6 +1481,7 @@ class Guide extends ChangeNotifier {
   Future<void> _closeTv() async {
     _lg?.installer?.close();
     _lg?.installer = null;
+    _vidaa?.close();
     await _closeInstaller();
     final remote = _remote;
     _remote = null;
@@ -1432,6 +1498,7 @@ class Guide extends ChangeNotifier {
   @override
   void dispose() {
     _isDisposed = true;
+    _round?.cancel().ignore();
     _awake?.cancel();
     unawaited(_closeTv());
     super.dispose();

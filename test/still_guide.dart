@@ -6,6 +6,7 @@ import 'package:streampockettv_installer/src/guide.dart';
 import 'package:streampockettv_installer/src/screens.dart';
 import 'package:streampockettv_installer/src/store.dart';
 import 'package:streampockettv_installer/src/tv_app.dart';
+import 'package:vidaa_tv/vidaa_tv.dart';
 
 import 'person.dart';
 
@@ -33,8 +34,11 @@ const _other = TvInfo(
 
 const _lgTv = LgInfo(host: '192.168.1.42', id: 'lg:0', name: '', model: '43UQ75006LF', version: '7.3.0');
 
-/// Las pantallas que valen para las dos marcas, pero dicen otra cosa en una LG.
+const _vidaaTv = VidaaInfo(host: '192.168.1.43', id: 'vidaa:0');
+
+/// Las pantallas que valen para todas las marcas, pero dicen otra cosa en una LG o en una con VIDAA.
 const _alsoLg = {Screen.found, Screen.tooOld, Screen.done, Screen.anotherDay, Screen.upToDate, Screen.appGone};
+const _alsoVidaa = {Screen.found, Screen.tooOld, Screen.anotherDay, Screen.upToDate};
 
 /// Una guía parada en una pantalla, para ver cómo queda.
 class StillGuide extends Guide {
@@ -46,8 +50,8 @@ class StillGuide extends Guide {
     int box = 0,
     HomeKind home = HomeKind.words,
     bool isOther = false,
-    bool isLg = false,
-    String lgVariant = '',
+    TvBrand brand = TvBrand.samsung,
+    String variant = '',
     bool isLgRenewed = false,
   }) async {
     final folder = Directory.systemTemp.createTempSync('quieta');
@@ -62,8 +66,12 @@ class StillGuide extends Guide {
       .._stillBox = box
       .._stillHome = home
       .._isOther = isOther
-      .._isStillLg = isLg || screen.name.startsWith('lg')
-      .._stillVariant = lgVariant
+      .._stillBrand = screen.name.startsWith('lg')
+          ? TvBrand.lg
+          : screen == Screen.vidaaPin
+          ? TvBrand.vidaa
+          : brand
+      .._stillVariant = variant
       .._isStillRenewed = isLgRenewed;
   }
 
@@ -76,13 +84,14 @@ class StillGuide extends Guide {
         for (final isOther in [false, true]) ('${screen.name}${isOther ? '.2' : ''}', await at(screen, isOther: isOther))
       else if (screen == Screen.boxWithPhone || screen == Screen.boxByHand)
         for (final box in [0, 3]) ('${screen.name}.$box', await at(screen, box: box))
-      else if (screen == Screen.lgStore || screen == Screen.lgModeOn || screen == Screen.lgKeyServer || screen == Screen.lgCode)
-        for (final variant in ['', 'again', if (screen == Screen.lgCode) 'wrong'])
-          ('${screen.name}${variant.isEmpty ? '' : '.$variant'}', await at(screen, lgVariant: variant))
+      else if (const {Screen.lgStore, Screen.lgModeOn, Screen.lgKeyServer, Screen.lgCode, Screen.vidaaPin}.contains(screen))
+        for (final variant in ['', 'again', if (screen == Screen.lgCode || screen == Screen.vidaaPin) 'wrong'])
+          ('${screen.name}${variant.isEmpty ? '' : '.$variant'}', await at(screen, variant: variant))
       else
         (screen.name, await at(screen)),
-    for (final screen in _alsoLg) ('${screen.name}.lg', await at(screen, isLg: true)),
-    for (final screen in [Screen.lgKeep, Screen.upToDate]) ('${screen.name}.auto', await at(screen, isLg: true, isLgRenewed: true)),
+    for (final screen in _alsoLg) ('${screen.name}.lg', await at(screen, brand: TvBrand.lg)),
+    for (final screen in _alsoVidaa) ('${screen.name}.vidaa', await at(screen, brand: TvBrand.vidaa)),
+    for (final screen in [Screen.lgKeep, Screen.upToDate]) ('${screen.name}.auto', await at(screen, brand: TvBrand.lg, isLgRenewed: true)),
   ];
 
   /// Pasa a [screen], como cuando cambia sola.
@@ -97,7 +106,7 @@ class StillGuide extends Guide {
 
   /// Si es la segunda versión, en las que tienen dos: con una tele más nueva, con varias teles, o con la ventana rellenada a mano.
   bool _isOther = false;
-  bool _isStillLg = false;
+  TvBrand _stillBrand = TvBrand.samsung;
   String _stillVariant = '';
   bool _isStillRenewed = false;
   final answers = <int>[];
@@ -105,18 +114,22 @@ class StillGuide extends Guide {
   @override
   Screen get screen => _still;
   @override
-  HomeTv? get tv => _isStillLg ? _lgTv : _tv;
+  HomeTv? get tv => switch (_stillBrand) {
+    TvBrand.samsung => _tv,
+    TvBrand.lg => _lgTv,
+    TvBrand.vidaa => _vidaaTv,
+  };
   @override
-  bool get isLg => _isStillLg;
+  TvBrand get brand => _stillBrand;
   @override
-  String get lgVariant => _stillVariant;
+  String get variant => _stillVariant;
   @override
   bool get isLgRenewed => _isStillRenewed;
   @override
   String get lgCode => _stillVariant == 'wrong' ? 'a7kdP2' : '';
   @override
   List<HomeTv> get tvs => switch (_still) {
-    _ when _isStillLg => const [_lgTv],
+    _ when _stillBrand != TvBrand.samsung => [tv!],
     Screen.several => const [_tv, _other],
     Screen.allowAgain when _isOther => const [_tv, _other],
     _ => [_isOther ? _other : _tv],

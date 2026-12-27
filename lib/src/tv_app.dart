@@ -8,28 +8,35 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:lg_tv/lg_tv.dart';
 import 'package:samsung_tv/samsung_tv.dart';
+import 'package:vidaa_tv/vidaa_tv.dart';
 
-/// Los paquetes de la app de la tele, dos de cada marca. Los dos son la misma app: el de las antiguas va traducido para su navegador. Van siempre a
+/// De qué marca es una tele. VIDAA va en las Hisense, y también en teles de otras marcas.
+enum TvBrand { samsung, lg, vidaa }
+
+/// Las clases de app de la tele. De Samsung y de LG hay dos paquetes. Los dos son la misma app: el de las antiguas va traducido para su navegador. Van siempre a
 /// la vez y con la misma versión.
 enum TvApp {
   /// Para las teles de 2022 en adelante, que son de Tizen 6.5 o más.
-  current(''),
+  current(TvBrand.samsung),
 
   /// Para las de 2017 a 2021.
-  old('-2017'),
+  old(TvBrand.samsung, '-2017'),
 
   /// Para las LG de 2022 en adelante, que son webOS 22 o más. Los de LG son de otra clase: se piden con [TvAppSource.lg].
-  lg(''),
+  lg(TvBrand.lg),
 
   /// Para las LG de 2018 a 2021.
-  lgOld('-2018');
+  lgOld(TvBrand.lg, '-2018'),
 
-  const TvApp(this.suffix);
+  /// Para las que llevan VIDAA. No es un paquete, sino una página: se pide con [TvAppSource.vidaa].
+  vidaa(TvBrand.vidaa);
+
+  const TvApp(this.brand, [this.suffix = '']);
+
+  final TvBrand brand;
 
   /// Lo que lleva detrás su nombre de fichero.
   final String suffix;
-
-  bool get isLg => this == lg || this == lgOld;
 
   /// El que le va a una Samsung de [year] o, si ya se sabe, de esa versión de Tizen, que es lo que cuenta.
   static TvApp forTv({required int? year, String tizen = ''}) =>
@@ -125,6 +132,26 @@ class TvAppSource {
       // Sin internet, sin nada publicado o sin sitio en el móvil: se instala la que haya.
     }
     return best;
+  }
+
+  /// La de las teles con VIDAA: qué dirección abre su icono. Nula si el instalador no la trae. Esas teles ni se buscan entonces.
+  Future<VidaaApp?> vidaa() async {
+    try {
+      return VidaaApp.parse(jsonDecode(await _bundle.loadString('assets/tv/vidaa.json', cache: false)));
+    } on FlutterError {
+      return null;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  /// Con qué se identifica el móvil ante una tele con VIDAA. Nulo si el instalador no lo trae: entonces solo le hacen caso las antiguas.
+  Future<VidaaIdentity?> vidaaIdentity() async {
+    try {
+      return VidaaIdentity(Uint8List.sublistView(await _bundle.load('assets/tv/vidaa.pem')));
+    } on FlutterError {
+      return null;
+    }
   }
 
   /// Lo que ocupa una firma, con margen.

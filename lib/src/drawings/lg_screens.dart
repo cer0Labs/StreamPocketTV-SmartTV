@@ -203,7 +203,7 @@ class LgSignInScreen extends StatelessWidget {
   );
 }
 
-/// La pantalla de inicio, con la fila de apps abajo y la nuestra marcada.
+/// La pantalla de inicio, con la fila de apps abajo y la nuestra marcada. La de VIDAA se le parece lo bastante.
 class LgHomeScreen extends StatelessWidget {
   const LgHomeScreen({super.key, required this.name, this.glow = 0});
 

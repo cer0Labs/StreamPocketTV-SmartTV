@@ -66,3 +66,16 @@ más cambiaría:
 27. ¿Cambia el identificador al alargarlo?
 28. En una de 2018 a 2021: ¿dice su versión en el saludo, y le toca su paquete (`webOS (4.4.0)` en los datos de ayuda)? ¿Va fluida la app? ¿Reproduce 4K, HDR
     y DTS? ¿Entra en un servidor de Plex con conexión segura, o hay que actualizar antes la tele?
+
+## VIDAA
+
+Está hecho leyendo cómo lo hacen otros ([teles-vidaa.md](teles-vidaa.md)). **No ha tocado ninguna tele.** Por orden de lo que más cambiaría:
+
+29. ¿Deja entrar sin el certificado de VIDAA? ¿A cuáles? En los datos de ayuda, `vidaa: rejected` y, detrás, qué ha contestado a cada manera.
+30. ¿Sale el número en la pantalla? ¿Se parece al dibujo? ¿Cuánto dura?
+31. ¿Pone el icono? ¿Con su dibujo? ¿Sale al final de las aplicaciones? ¿Y sigue ahí tras apagarla y al actualizarse?
+32. Abierta desde el icono, ¿llegan las flechas del mando, o mueve un puntero? ¿A qué tamaño se ve?
+33. ¿Vuelve a entrar otro día sin otro número? ¿Y pasados treinta días?
+34. ¿Cambia su identificador en la red? ¿Las hay que no cuentan nada de sí mismas?
+
+Antes de publicar un instalador que las admita: que la bienvenida y «Sobre esta aplicación» digan también Hisense, en los ocho idiomas.

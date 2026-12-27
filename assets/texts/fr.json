@@ -58,7 +58,9 @@
     "permissionIphone": "Réseau local",
     "permissionAndroid": "Appareils à proximité",
     "unknownLg": "Télé LG",
-    "lgCode": "Les 6 lettres affichées sur la télé"
+    "lgCode": "Les 6 lettres affichées sur la télé",
+    "unknownVidaa": "Télé Hisense",
+    "vidaaPin": "Les 4 chiffres affichés sur la télé"
   },
   "screens": {
     "account": {
@@ -691,6 +693,48 @@
       "body": "Ainsi, la télé ne l’efface pas. Si un jour elle n’y est plus, revenez ici et on la remet.",
       "buttons": ["Compris"],
       "aloud": "Une dernière chose. Ouvrez {app} sur la télé au moins une fois par mois. Ainsi, la télé ne l’efface pas. Si un jour elle n’y est plus, revenez ici et on la remet. C’est terminé : vous avez très bien fait."
+    },
+    "found.vidaa": {
+      "title": "Est-ce votre télé ?",
+      "body": "Regardez le nom. Si vous n’avez qu’une télé à la maison, c’est elle.",
+      "buttons": ["Oui, c’est elle", "Ce n’est pas elle"],
+      "aloud": "J’ai trouvé une télé. Elle s’appelle {name}. Si vous n’avez qu’une télé à la maison, c’est elle. Touchez : Oui, c’est elle."
+    },
+    "tooOld.vidaa": {
+      "title": "Cette télé ne me laisse pas entrer",
+      "body": "Certaines télés n’acceptent pas les applications mises depuis un téléphone. Vous n’avez rien fait de mal.",
+      "buttons": ["Fermer", "Chercher une autre télé"],
+      "aloud": "Cette télé ne me laisse pas entrer. Certaines télés n’acceptent pas les applications mises depuis un téléphone. Vous n’avez rien fait de mal."
+    },
+    "anotherDay.vidaa": {
+      "title": "Pour l’ouvrir sur la télé",
+      "body": "Sur la télécommande, appuyez sur le bouton avec une maison et allez à la fin de vos applications : cherchez ce dessin.",
+      "buttons": ["Compris"],
+      "aloud": "Voici comment l’ouvrir sur la télé. Sur la télécommande, appuyez sur le bouton avec une maison, et allez à la fin de vos applications. Cherchez un dessin comme celui-ci. En dessous, il y a écrit {app}."
+    },
+    "upToDate.vidaa": {
+      "title": "{app} est à jour",
+      "body": "Vous n’avez rien d’autre à faire : elle se met à jour toute seule. Sur la télé, elle est à la fin de vos applications.",
+      "buttons": ["Fermer", "Installer sur une autre télé"],
+      "aloud": "{app} est à jour. Vous n’avez rien d’autre à faire : elle se met à jour toute seule. Sur la télé, elle est à la fin de vos applications."
+    },
+    "vidaaPin": {
+      "title": "Écrivez le numéro de la télé",
+      "body": "Quatre chiffres sont apparus sur la télé. Écrivez-les ici.",
+      "buttons": ["C’est fait", "Je ne les vois pas"],
+      "aloud": "Un numéro à quatre chiffres est apparu sur la télé. Écrivez-le ici, puis touchez : C’est fait."
+    },
+    "vidaaPin.again": {
+      "title": "Regardez encore la télé",
+      "body": "Le numéro vient de réapparaître, dans une fenêtre. Il disparaît au bout d’une minute. Écrivez-le ici.",
+      "buttons": ["C’est fait", "Prévenir quelqu’un"],
+      "aloud": "Regardez encore la télé. Le numéro vient de réapparaître, dans une fenêtre. Il disparaît tout seul au bout d’une minute. Écrivez-le ici, puis touchez : C’est fait."
+    },
+    "vidaaPin.wrong": {
+      "title": "Ce numéro n’est plus bon",
+      "body": "La télé en affiche maintenant un autre. Écrivez-le ici : il disparaît au bout d’une minute.",
+      "buttons": ["C’est fait", "Je ne les vois pas"],
+      "aloud": "Ce numéro n’est plus bon. Il a peut-être expiré, ou un chiffre était différent. La télé en affiche maintenant un autre. Écrivez-le ici, puis touchez : C’est fait."
     }
   }
 }

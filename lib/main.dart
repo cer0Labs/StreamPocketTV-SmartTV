@@ -12,7 +12,12 @@ void main() {
   unawaited(SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
   unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   LicenseRegistry.addLicense(() async* {
-    yield LicenseEntryWithLineBreaks(['StreamPocketTV installer', 'Apps2Samsung', 'tizen-sdb'], await rootBundle.loadString('LICENSE'));
+    yield LicenseEntryWithLineBreaks([
+      'StreamPocketTV installer',
+      'Apps2Samsung',
+      'tizen-sdb',
+      'Sidee',
+    ], await rootBundle.loadString('LICENSE'));
     // Lo que va dentro y Flutter no pone en su lista. Casi todo, con la misma licencia.
     final apache = await rootBundle.loadString('assets/licenses/apache-2.0.txt');
     for (final (names, owner) in const [

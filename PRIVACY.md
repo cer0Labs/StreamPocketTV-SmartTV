@@ -7,8 +7,8 @@ hace no recibe ningún dato de quien la usa.
 
 **Con quién habla**
 
-- **Con los aparatos de tu casa.** Para encontrar la tele pregunta a cada dirección de tu red si es una tele Samsung o LG. Después habla solo con la que
-  elijas.
+- **Con los aparatos de tu casa.** Para encontrar la tele pregunta a cada dirección de tu red si es una tele Samsung, LG o con VIDAA (Hisense y otras). Después
+  habla solo con la que elijas.
 - **Con Samsung**, si tu tele es de 2023 o más nueva. Entras en tu cuenta en la página de Samsung, que se abre dentro de la aplicación: ella no ve tu
   contraseña. Con ese acceso pide a Samsung un certificado para tu tele, y le envía el identificador de la tele. El correo de tu cuenta
   solo se lo envía si Samsung lo exige; entonces forma parte del certificado, que va dentro de la aplicación que se instala en tu tele. El acceso
@@ -21,6 +21,7 @@ hace no recibe ningún dato de quien la usa.
 
 - El nombre de tu tele, su dirección en tu casa y el permiso que da para usar el móvil como mando.
 - Si es LG, la clave que da la tele para instalar en ella y el código que la abre. No salen del móvil.
+- Si lleva VIDAA, el permiso que da la tele al escribir su número. Ante ella, el móvil se presenta con un nombre inventado, no con el suyo.
 - La clave y los certificados con los que se firma lo que se instala en tu tele. Solo eso entra en la copia de seguridad del móvil, y solo si va
   cifrada: sin esa clave, para poner una versión nueva habría que borrar antes la aplicación de la tele.
 
@@ -38,8 +39,8 @@ data from the people who use it.
 
 **Who it talks to**
 
-- **Devices at home.** To find the TV it asks every address on your home network whether it is a Samsung or LG TV. After that it only talks to the one you
-  choose.
+- **Devices at home.** To find the TV it asks every address on your home network whether it is a Samsung or LG TV, or one running VIDAA (Hisense and
+  others). After that it only talks to the one you choose.
 - **Samsung**, if your TV is from 2023 or later. You sign in on Samsung's own page, opened inside the app, which never sees your password. With that
   access it asks Samsung for a certificate for your TV, and sends the TV's identifier. Your account's e-mail is only sent if Samsung insists; it
   is then part of the certificate, which travels inside the app installed on your TV. The access is used once and not stored, and the Samsung
@@ -52,6 +53,7 @@ data from the people who use it.
 
 - Your TV's name, its address at home, and the permission it gives to use the phone as a remote.
 - For an LG, the key the TV gives to install on it and the code that opens it. They do not leave the phone.
+- For a VIDAA TV, the permission it gives when you type its number. The phone introduces itself with a made-up name, not its own.
 - The key and certificates that sign what is installed on your TV. Only these go into the phone's backup, and only if it is encrypted: without that
   key, the app would have to be deleted from the TV before installing a new version.
 

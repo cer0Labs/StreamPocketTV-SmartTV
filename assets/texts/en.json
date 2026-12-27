@@ -58,7 +58,9 @@
     "permissionIphone": "Local Network",
     "permissionAndroid": "Nearby devices",
     "unknownLg": "LG TV",
-    "lgCode": "The 6 letters shown on the TV"
+    "lgCode": "The 6 letters shown on the TV",
+    "unknownVidaa": "Hisense TV",
+    "vidaaPin": "The 4 digits shown on the TV"
   },
   "screens": {
     "account": {
@@ -691,6 +693,48 @@
       "body": "That way the TV doesn’t remove it. If it is ever missing, come back here and we’ll put it back.",
       "buttons": ["Got it"],
       "aloud": "One last thing. Open {app} on the TV at least once a month. That way the TV doesn’t remove it. If it is ever missing, come back here and we’ll put it back. We have finished: you did very well."
+    },
+    "found.vidaa": {
+      "title": "Is this your TV?",
+      "body": "Check the name. If you only have one TV at home, this is it.",
+      "buttons": ["Yes, this is it", "Not this one"],
+      "aloud": "I found a TV. It is called {name}. If you only have one TV at home, this is it. Tap: Yes, this is it."
+    },
+    "tooOld.vidaa": {
+      "title": "This TV won’t let me in",
+      "body": "Some TVs don’t accept apps put on from a phone. You did nothing wrong.",
+      "buttons": ["Close", "Look for another TV"],
+      "aloud": "This TV won’t let me in. Some TVs don’t accept apps put on from a phone. You did nothing wrong."
+    },
+    "anotherDay.vidaa": {
+      "title": "How to open it on the TV",
+      "body": "On the remote, press the button with a house and go to the end of your apps: look for this picture.",
+      "buttons": ["Got it"],
+      "aloud": "This is how to open it on the TV. On the remote, press the button with a house, and go to the end of your apps. Look for a picture like this one. Below it says {app}."
+    },
+    "upToDate.vidaa": {
+      "title": "{app} is up to date",
+      "body": "There is nothing else to do: it updates by itself. On the TV, it is at the end of your apps.",
+      "buttons": ["Close", "Install on another TV"],
+      "aloud": "{app} is up to date. There is nothing else to do: it updates by itself. On the TV, it is at the end of your apps."
+    },
+    "vidaaPin": {
+      "title": "Type the number shown on the TV",
+      "body": "Four digits have appeared on the TV. Type them here.",
+      "buttons": ["Done", "I can’t see them"],
+      "aloud": "A number with four digits has appeared on the TV. Type the same number here, and tap: Done."
+    },
+    "vidaaPin.again": {
+      "title": "Look at the TV again",
+      "body": "The number has just appeared again, in a window. It goes away in a minute. Type it here.",
+      "buttons": ["Done", "Ask someone"],
+      "aloud": "Look at the TV again. The number has just appeared again, in a window. It goes away by itself in a minute. Type it here, and tap: Done."
+    },
+    "vidaaPin.wrong": {
+      "title": "That number no longer works",
+      "body": "The TV now shows a new one. Type it here: it goes away in a minute.",
+      "buttons": ["Done", "I can’t see them"],
+      "aloud": "That number no longer works. Maybe it took too long, or one digit was different. The TV now shows a new one. Type it here, and tap: Done."
     }
   }
 }

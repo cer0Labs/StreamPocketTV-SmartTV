@@ -58,7 +58,9 @@
     "permissionIphone": "Lokales Netzwerk",
     "permissionAndroid": "Geräte in der Nähe",
     "unknownLg": "LG-Fernseher",
-    "lgCode": "Die 6 Zeichen vom Fernseher"
+    "lgCode": "Die 6 Zeichen vom Fernseher",
+    "unknownVidaa": "Hisense-Fernseher",
+    "vidaaPin": "Die 4 Ziffern vom Fernseher"
   },
   "screens": {
     "account": {
@@ -691,6 +693,48 @@
       "body": "Dann löscht der Fernseher sie nicht. Wenn sie einmal fehlt, kommen Sie hierher zurück, und wir bringen sie wieder drauf.",
       "buttons": ["Verstanden"],
       "aloud": "Noch eine letzte Sache. Öffnen Sie {app} am Fernseher mindestens einmal im Monat. Dann löscht der Fernseher sie nicht. Wenn sie einmal fehlt, kommen Sie hierher zurück, und wir bringen sie wieder drauf. Wir sind fertig: Das haben Sie sehr gut gemacht."
+    },
+    "found.vidaa": {
+      "title": "Ist das Ihr Fernseher?",
+      "body": "Achten Sie auf den Namen. Wenn Sie nur einen Fernseher zu Hause haben, ist er es.",
+      "buttons": ["Ja, das ist er", "Nein, ein anderer"],
+      "aloud": "Ich habe einen Fernseher gefunden. Er heißt {name}. Wenn Sie nur einen Fernseher zu Hause haben, ist er es. Tippen Sie auf: Ja, das ist er."
+    },
+    "tooOld.vidaa": {
+      "title": "Dieser Fernseher lässt mich nicht hinein",
+      "body": "Manche Fernseher nehmen keine Apps vom Handy an. Sie haben nichts falsch gemacht.",
+      "buttons": ["Schließen", "Anderen Fernseher suchen"],
+      "aloud": "Dieser Fernseher lässt mich nicht hinein. Manche Fernseher nehmen keine Apps vom Handy an. Sie haben nichts falsch gemacht."
+    },
+    "anotherDay.vidaa": {
+      "title": "So öffnen Sie sie am Fernseher",
+      "body": "Drücken Sie auf der Fernbedienung den Knopf mit dem Haus und gehen Sie ans Ende Ihrer Apps: Suchen Sie dieses Bild.",
+      "buttons": ["Verstanden"],
+      "aloud": "So öffnen Sie sie am Fernseher. Drücken Sie auf der Fernbedienung den Knopf mit dem Haus, und gehen Sie ans Ende Ihrer Apps. Suchen Sie ein Bild wie dieses. Darunter steht {app}."
+    },
+    "upToDate.vidaa": {
+      "title": "{app} ist aktuell",
+      "body": "Mehr müssen Sie nicht tun: Sie aktualisiert sich selbst. Am Fernseher steht sie am Ende Ihrer Apps.",
+      "buttons": ["Schließen", "Auf anderem Fernseher"],
+      "aloud": "{app} ist aktuell. Mehr müssen Sie nicht tun: Sie aktualisiert sich selbst. Am Fernseher steht sie am Ende Ihrer Apps."
+    },
+    "vidaaPin": {
+      "title": "Geben Sie die Zahl vom Fernseher ein",
+      "body": "Am Fernseher stehen jetzt vier Ziffern. Geben Sie sie hier ein.",
+      "buttons": ["Fertig", "Ich sehe sie nicht"],
+      "aloud": "Am Fernseher steht jetzt eine Zahl mit vier Ziffern. Geben Sie sie hier genauso ein und tippen Sie auf: Fertig."
+    },
+    "vidaaPin.again": {
+      "title": "Schauen Sie noch einmal zum Fernseher",
+      "body": "Die Zahl ist gerade wieder erschienen, in einem Fenster. Nach einer Minute ist sie weg. Geben Sie sie hier ein.",
+      "buttons": ["Fertig", "Jemanden fragen"],
+      "aloud": "Schauen Sie noch einmal zum Fernseher. Die Zahl ist gerade wieder erschienen, in einem Fenster. Nach einer Minute ist sie von selbst weg. Geben Sie sie hier ein und tippen Sie auf: Fertig."
+    },
+    "vidaaPin.wrong": {
+      "title": "Diese Zahl gilt nicht mehr",
+      "body": "Der Fernseher zeigt jetzt eine neue. Geben Sie sie hier ein: Nach einer Minute ist sie weg.",
+      "buttons": ["Fertig", "Ich sehe sie nicht"],
+      "aloud": "Diese Zahl gilt nicht mehr. Vielleicht hat es zu lange gedauert, oder eine Ziffer war anders. Der Fernseher zeigt jetzt eine neue. Geben Sie sie hier ein und tippen Sie auf: Fertig."
     }
   }
 }

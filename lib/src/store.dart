@@ -27,7 +27,8 @@ class KnownTv {
   final String host;
   final String name;
 
-  /// El pase para usar el móvil como mando sin que la tele vuelva a preguntar.
+  /// El pase para que la tele no vuelva a preguntar: en una Samsung, el de usar el móvil como mando; con VIDAA, lo que da ella al escribir su
+  /// número.
   final String pass;
 
   /// La versión de la app que se le puso. Vacía si aún no se ha terminado.
@@ -50,7 +51,7 @@ class KnownTv {
   /// En una LG, si la app alarga sola el plazo del modo desarrollador. Si no, hay que hacerlo a mano en la tele.
   final bool renews;
 
-  bool get isLg => app.isLg;
+  TvBrand get brand => app.brand;
 
   KnownTv copyWith({
     String? host,
@@ -86,7 +87,7 @@ class KnownTv {
     'package': package,
     'usesAccount': usesAccount,
     'app': app.name,
-    if (isLg) ...{'key': key, 'code': code, 'renews': renews},
+    if (brand == TvBrand.lg) ...{'key': key, 'code': code, 'renews': renews},
   };
 
   static KnownTv? fromJson(Object? json) {
