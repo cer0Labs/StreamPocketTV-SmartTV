@@ -35,6 +35,34 @@ void main() {
       expect(house.tv.apps[TvAppSource.appId]?.version, '0.1.0');
     });
 
+    test('en una de 2017, el móvil no vuelve a la primera casilla: se vaciaría', () async {
+      final house = await House.build(tizen: '3.0', year: 2017);
+      final person = Person(house, await house.openGuide());
+      await person.follow();
+      expect(person.times(Screen.writing), 1);
+      expect(person.seen, isNot(contains(Screen.chooseOn)));
+      expect(house.tv.developerHost, phoneHost);
+    });
+
+    test('si le pasa a una de 2018 a 2021, el móvil lo rellena otra vez de la otra manera', () async {
+      final house = await House.build(tizen: '5.0', year: 2019);
+      house.tv.menu.emptiesBoxes = true;
+      final person = Person(house, await house.openGuide());
+      await person.follow();
+      expect(person.times(Screen.writing), 2);
+      expect(person.seen, isNot(contains(Screen.chooseOn)));
+      expect(house.tv.developerHost, phoneHost);
+    });
+
+    test('con el mando también sale bien en una de 2017', () async {
+      final house = await House.build(tizen: '3.0', year: 2017);
+      house.tv.allowsRemote = false;
+      final person = Person(house, await house.openGuide());
+      await person.follow();
+      expect(person.seen, containsAllInOrder([Screen.chooseOn, Screen.boxByHand, Screen.compare, Screen.pressAccept, Screen.halfDone]));
+      expect(house.tv.developerHost, phoneHost);
+    });
+
     test('se le pone el paquete de su edad, y se la actualiza con el suyo', () async {
       final house = await House.build(tizen: '5.5', year: 2020);
       await Person(house, await house.openGuide(bundled: '0.3.0', oldBundled: '0.2.0')).follow();

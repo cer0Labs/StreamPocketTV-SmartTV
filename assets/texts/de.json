@@ -402,10 +402,10 @@
     },
     "pressAccept": {
       "title": "Wählen Sie unten im Fenster „{tvAccept}“",
-      "body": "Drücken Sie nach unten und dann nach links. Wenn der Knopf weiß ist, drücken Sie in die Mitte.",
+      "body": "Drücken Sie nach unten. Wird „{tvCancel}“ weiß, gehen Sie nach links. Ist „{tvAccept}“ weiß, drücken Sie in die Mitte.",
       "buttons": ["Fertig", "Ich sehe kein Fenster"],
-      "aloud": "Wählen Sie jetzt den Knopf {tvAccept}. Er ist unten in demselben Fenster. Drücken Sie am Ring nach unten und dann nach links. Wenn er weiß wird, drücken Sie in die Mitte. Tippen Sie dann auf: Fertig.",
-      "more": "Unten sind zwei Knöpfe. Der richtige ist der linke: „{tvAccept}“."
+      "aloud": "Wählen Sie jetzt den Knopf {tvAccept}. Er ist unten in demselben Fenster. Drücken Sie am Ring nach unten. Wird {tvCancel} weiß, gehen Sie nach links. Wenn {tvAccept} weiß wird, drücken Sie in die Mitte. Tippen Sie dann auf: Fertig.",
+      "more": "Unten sind zwei Knöpfe. Der richtige ist der linke: „{tvAccept}“. Gehen Sie nicht zu den Feldern zurück: Bei manchen Fernsehern werden sie leer."
     },
     "pressHome": {
       "title": "Drücken Sie den Knopf mit dem Haus",

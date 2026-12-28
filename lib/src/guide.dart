@@ -178,6 +178,13 @@ class Guide extends ChangeNotifier {
   int _lostTries = 0;
   int _sleepTries = 0;
   bool _isFilledByPhone = false;
+
+  /// Si al bajar de la última casilla hay que ir a la izquierda para llegar a «Aceptar». En las de 2017 no: se cae en él, y a la izquierda está
+  /// la primera casilla, que se vacía al volver a ella.
+  bool _goesLeft = true;
+
+  /// Si el móvil ya ha rellenado la ventana de las dos maneras.
+  bool _hasTriedBoth = false;
   bool _isWriting = false;
   bool _hasSeenVpn = false;
 
@@ -474,6 +481,12 @@ class Guide extends ChangeNotifier {
         notifyListeners();
       case (Screen.compare, 0):
         _go(_isFilledByPhone && usesPhone ? Screen.checking : Screen.pressAccept);
+      // De las de 2018 a 2021 no se sabe adónde se baja desde la última casilla: si no ha salido bien, el móvil prueba de la otra manera.
+      case (Screen.compare, _) when _isFilledByPhone && usesPhone && _home == HomeKind.row && !_hasTriedBoth:
+        _hasTriedBoth = true;
+        _goesLeft = !_goesLeft;
+        _isFilledByPhone = false;
+        _go(Screen.writing);
       case (Screen.compare, _):
         _compareTries++;
         _isFilledByPhone = false;
@@ -826,7 +839,8 @@ class Guide extends ChangeNotifier {
 
   Future<void> _prepare() async {
     _allowTries = _driveTries = _codeTries = _compareTries = 0;
-    _isFilledByPhone = _isConfirmed = false;
+    _isFilledByPhone = _isConfirmed = _hasTriedBoth = false;
+    _goesLeft = _tv!.year != 2017;
     _home = switch (_tv!) {
       TvInfo(year: final year?) when year < 2022 => HomeKind.row,
       TvInfo(hasIconMenu: true) => HomeKind.icons,
@@ -921,8 +935,8 @@ class Guide extends ChangeNotifier {
   }
 
   /// Rellena la ventana: «On», las cuatro casillas y, sin pulsarlo, «Aceptar». Se abre con «On» ya marcado. De ahí se cae en la
-  /// tercera casilla, y desde la última, en «Cancelar»: por eso se va después a la izquierda. Ni una tecla de más hacia los lados,
-  /// porque se ha visto dar la vuelta y acabar en «Off».
+  /// tercera casilla, y desde la última, en «Cancelar»: por eso se va después a la izquierda, menos en las de 2017 ([_goesLeft]). Ni una tecla
+  /// de más hacia los lados, porque se ha visto dar la vuelta y acabar en «Off».
   Future<void> _driveWindow() async {
     final isHere = _stay();
     await _press([RemoteKey.up, RemoteKey.up, RemoteKey.enter]);
@@ -936,7 +950,7 @@ class Guide extends ChangeNotifier {
       await _press(RemoteKey.digits(part));
       await _pause(pace.key);
     }
-    await _press([RemoteKey.down, RemoteKey.left]);
+    await _press([RemoteKey.down, if (_goesLeft) RemoteKey.left]);
     if (!isHere()) return;
     _isFilledByPhone = usesPhone;
     _go(usesPhone ? Screen.compare : Screen.chooseOn);

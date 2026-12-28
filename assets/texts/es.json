@@ -402,10 +402,10 @@
     },
     "pressAccept": {
       "title": "Elige «{tvAccept}», abajo en esa ventana",
-      "body": "Pulsa hacia abajo y luego a la izquierda. Cuando esté blanco, pulsa en el centro.",
+      "body": "Pulsa hacia abajo. Si se pone blanco «{tvCancel}», ve a la izquierda. Con «{tvAccept}» en blanco, pulsa en el centro.",
       "buttons": ["Ya está", "No veo la ventana"],
-      "aloud": "Ahora elige el botón {tvAccept}. Está abajo, en esa misma ventana. Pulsa hacia abajo en el aro, y luego a la izquierda. Cuando se ponga blanco, pulsa en el centro. Luego toca: Ya está.",
-      "more": "Abajo hay dos botones. El bueno es el de la izquierda: «{tvAccept}»."
+      "aloud": "Ahora elige el botón {tvAccept}. Está abajo, en esa misma ventana. Pulsa hacia abajo en el aro. Si se pone blanco {tvCancel}, ve a la izquierda. Cuando {tvAccept} se ponga blanco, pulsa en el centro. Luego toca: Ya está.",
+      "more": "Abajo hay dos botones. El bueno es el de la izquierda: «{tvAccept}». No vuelvas a las casillas: en algunas teles se vacían."
     },
     "pressHome": {
       "title": "Pulsa el botón con una casa",

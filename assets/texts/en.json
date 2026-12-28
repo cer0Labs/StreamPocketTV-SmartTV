@@ -402,10 +402,10 @@
     },
     "pressAccept": {
       "title": "Choose “{tvAccept}”, at the bottom",
-      "body": "Press down and then left. When it is white, press the centre.",
+      "body": "Press down. If “{tvCancel}” turns white, go left. When “{tvAccept}” is white, press the centre.",
       "buttons": ["Done", "I don’t see the window"],
-      "aloud": "Now choose the {tvAccept} button. It is at the bottom of that same window. Press down on the ring, and then left. When it turns white, press the centre. Then tap: Done.",
-      "more": "There are two buttons at the bottom. The right one to choose is the one on the left: “{tvAccept}”."
+      "aloud": "Now choose the {tvAccept} button. It is at the bottom of that same window. Press down on the ring. If {tvCancel} turns white, go left. When {tvAccept} turns white, press the centre. Then tap: Done.",
+      "more": "There are two buttons at the bottom. The right one to choose is the one on the left: “{tvAccept}”. Do not go back to the boxes: on some TVs they empty."
     },
     "pressHome": {
       "title": "Press the button with a house",

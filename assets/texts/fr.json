@@ -402,10 +402,10 @@
     },
     "pressAccept": {
       "title": "Choisissez « {tvAccept} », tout en bas",
-      "body": "Appuyez vers le bas puis vers la gauche. Quand il est blanc, appuyez au centre.",
+      "body": "Appuyez vers le bas. Si « {tvCancel} » devient blanc, allez à gauche. Quand « {tvAccept} » est blanc, appuyez au centre.",
       "buttons": ["C’est fait", "Je ne vois pas la fenêtre"],
-      "aloud": "Maintenant, choisissez le bouton {tvAccept}. Il est en bas de cette même fenêtre. Appuyez vers le bas sur l’anneau, puis vers la gauche. Quand il devient blanc, appuyez au centre. Puis touchez : C’est fait.",
-      "more": "En bas, il y a deux boutons. Le bon est celui de gauche : « {tvAccept} »."
+      "aloud": "Maintenant, choisissez le bouton {tvAccept}. Il est en bas de cette même fenêtre. Appuyez vers le bas sur l’anneau. Si {tvCancel} devient blanc, allez à gauche. Quand {tvAccept} devient blanc, appuyez au centre. Puis touchez : C’est fait.",
+      "more": "En bas, il y a deux boutons. Le bon est celui de gauche : « {tvAccept} ». Ne revenez pas aux cases : sur certaines télés, elles se vident."
     },
     "pressHome": {
       "title": "Appuyez sur le bouton avec une maison",

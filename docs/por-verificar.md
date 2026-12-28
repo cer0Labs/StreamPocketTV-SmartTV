@@ -24,7 +24,7 @@ Probada una de 2017 (`17_KANTM_UHD`, Tizen 3) en diciembre de 2026: **se instala
 que no se sabe con detalle todavía:
 
 - a. Al pulsar la casa, ¿sale la fila de abajo, con «APPS» a la izquierda de lo iluminado?
-- b. ¿Se abre la ventana al escribir el móvil 1 2 3 4 5 en la página de las apps? ¿Es como la de las nuevas, y la rellena bien?
+- b. En una de 2018 a 2021 (en las de 2017 ya se sabe: [teles-samsung.md](teles-samsung.md#la-ventana-del-modo-desarrollador)): ¿adónde se baja desde la última casilla, a «Aceptar» o a «Cancelar»? ¿Se vacía una casilla al volver a ella?
 - c. ¿Se guarda el número al reiniciarla? En una MU6670 de 2017, alguien contó que salía vacío.
 - d. ¿Reproduce 4K, HDR y DTS?
 - e. Todo lo mismo en una de 2018 a 2021.

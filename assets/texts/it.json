@@ -402,10 +402,10 @@
     },
     "pressAccept": {
       "title": "Scegli «{tvAccept}», in fondo alla finestra",
-      "body": "Premi in giù e poi a sinistra. Quando è bianco, premi al centro.",
+      "body": "Premi in giù. Se diventa bianco «{tvCancel}», vai a sinistra. Quando «{tvAccept}» è bianco, premi al centro.",
       "buttons": ["Fatto", "Non vedo la finestra"],
-      "aloud": "Adesso scegli il pulsante {tvAccept}. È in basso, in quella stessa finestra. Premi in giù sull’anello, e poi a sinistra. Quando diventa bianco, premi al centro. Poi tocca: Fatto.",
-      "more": "In basso ci sono due pulsanti. Quello giusto è a sinistra: «{tvAccept}»."
+      "aloud": "Adesso scegli il pulsante {tvAccept}. È in basso, in quella stessa finestra. Premi in giù sull’anello. Se diventa bianco {tvCancel}, vai a sinistra. Quando {tvAccept} diventa bianco, premi al centro. Poi tocca: Fatto.",
+      "more": "In basso ci sono due pulsanti. Quello giusto è a sinistra: «{tvAccept}». Non tornare alle caselle: su alcune TV si svuotano."
     },
     "pressHome": {
       "title": "Premi il pulsante con una casa",

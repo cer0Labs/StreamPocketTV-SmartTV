@@ -46,6 +46,7 @@ ScreenCopy copyFor(Guide guide, Copy copy) {
       'tvAppSettings': copy.tv('appSettings'),
       'tvDone': copy.tv('done'),
       'tvAccept': copy.tv('accept'),
+      'tvCancel': copy.tv('cancel'),
       'tvClose': copy.tv('close'),
       'tvDelete': copy.tv('delete'),
     },

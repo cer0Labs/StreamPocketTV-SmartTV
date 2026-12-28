@@ -270,6 +270,8 @@ class Person {
       press(menu.focus == 'on' || menu.focus == 'off' ? 'DOWN' : 'UP');
     }
     if (focus == 'on') return press('UP');
+    // Con una mirada ve que desde cualquier casilla se baja a «Aceptar», y que si vuelve a una se vacía.
+    if (focus == 'ok' && menu.emptiesBoxes) return press('DOWN');
     final target = focus == 'ok' ? 1 : int.parse(focus);
     while (int.parse(menu.focus) != target) {
       press(int.parse(menu.focus) < target ? 'RIGHT' : 'LEFT');

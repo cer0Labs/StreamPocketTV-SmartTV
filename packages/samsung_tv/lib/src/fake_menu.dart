@@ -44,6 +44,10 @@ class FakeMenu {
   bool takesPhoneDigits = true;
   bool jumps = false;
 
+  /// Si una casilla se vacía al volver a ella, y desde las casillas se baja a «Aceptar», como en las de 2017. Desde ahí, a la izquierda, lo
+  /// que hay es la primera casilla. Visto en una MU8005, y contado de una MU6670.
+  bool emptiesBoxes = false;
+
   FakePlace place = FakePlace.channel;
   int word = 0;
   int row = 0;
@@ -133,6 +137,8 @@ class FakeMenu {
       'KEY_ENTER' => _choose(),
       // Desde «On» se cae en la tercera casilla, la que tiene justo debajo.
       'KEY_DOWN' when box == null => focus == 'on' ? '2' : (focus == 'off' ? '3' : focus),
+      'KEY_DOWN' when emptiesBoxes => 'ok',
+      'KEY_LEFT' when emptiesBoxes && focus == 'ok' => '0',
       'KEY_DOWN' => box! == 1 ? 'ok' : (box == 0 ? 'ok' : 'cancel'),
       'KEY_UP' when box != null => 'on',
       'KEY_UP' when focus == 'ok' => '1',
@@ -143,7 +149,10 @@ class FakeMenu {
       'KEY_LEFT' => const {'off': 'on', 'cancel': 'ok'}[focus] ?? focus,
       _ => focus,
     };
-    if (next != focus) _isNewBox = true;
+    if (next != focus) {
+      _isNewBox = true;
+      if (emptiesBoxes && int.tryParse(next) != null) boxes[int.parse(next)] = '';
+    }
     focus = next;
   }
 

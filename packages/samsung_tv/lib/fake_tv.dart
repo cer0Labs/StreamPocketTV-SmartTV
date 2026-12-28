@@ -107,7 +107,7 @@ class FakeTv {
       isDeveloperOn = isOn;
       developerHost = boxes.join('.');
     },
-  );
+  )..emptiesBoxes = year == 2017;
 
   /// Si no cuenta los cambios hasta reiniciarse: no se sabe si las de verdad lo hacen.
   bool tellsLate = false;

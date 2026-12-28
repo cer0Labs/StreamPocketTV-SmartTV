@@ -50,6 +50,12 @@ a la derecha, con «Permitir» ya marcado, y dura unos 30 segundos.
 Está en inglés en todos los idiomas, menos sus botones. «On» viene marcado. Dos trampas, vistas en grabaciones: desde «On» se baja a la
 **tercera** casilla, no a la primera; y desde la última se baja a «Cancelar», no a «Aceptar». En los dos casos hay que ir a la izquierda.
 
+En las de 2017 es distinto. Visto en una UE65MU8005 en diciembre de 2026: el móvil rellenaba bien las cuatro, y al ir a «Aceptar» la primera se quedaba
+vacía. De una MU6670 cuentan lo mismo en el [foro de Samsung](https://forum.developer.samsung.com/t/developer-mode-ip-address/8646): **al volver a una casilla, se
+vacía**. Lo que se deduce es que desde la última se baja directamente a «Aceptar», y que a la izquierda de ese botón está la primera casilla. Por eso
+en ellas el móvil baja y ya no va a la izquierda: comprobado en esa misma tele, con el instalador 1.3.5. De las de 2018 a 2021 no se sabe: se empieza como en las nuevas, y si la persona dice que no está
+igual, el móvil lo rellena otra vez sin ir a la izquierda.
+
 En cuanto se acepta, `developerIP` ya dice lo que se ha escrito, aunque el puerto siga cerrado hasta reiniciarla.
 
 La dirección se compara **letra por letra**: `192.168.001.034` no vale. Las teles en árabe o en hebreo la guardan del revés.

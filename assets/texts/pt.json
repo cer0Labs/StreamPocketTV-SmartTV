@@ -402,10 +402,10 @@
     },
     "pressAccept": {
       "title": "Escolhe «{tvAccept}», no fundo da janela",
-      "body": "Carrega para baixo e depois para a esquerda. Quando estiver branco, carrega no centro.",
+      "body": "Carrega para baixo. Se «{tvCancel}» ficar branco, vai para a esquerda. Com «{tvAccept}» a branco, carrega no centro.",
       "buttons": ["Já está", "Não vejo a janela"],
-      "aloud": "Agora escolhe o botão {tvAccept}. Está em baixo, nessa mesma janela. Carrega para baixo no anel, e depois para a esquerda. Quando ficar branco, carrega no centro. Depois toca em: Já está.",
-      "more": "Em baixo há dois botões. O certo é o da esquerda: «{tvAccept}»."
+      "aloud": "Agora escolhe o botão {tvAccept}. Está em baixo, nessa mesma janela. Carrega para baixo no anel. Se {tvCancel} ficar branco, vai para a esquerda. Quando {tvAccept} ficar branco, carrega no centro. Depois toca em: Já está.",
+      "more": "Em baixo há dois botões. O certo é o da esquerda: «{tvAccept}». Não voltes às caixas: em algumas TVs ficam vazias."
     },
     "pressHome": {
       "title": "Carrega no botão com uma casa",
