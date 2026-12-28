@@ -36,7 +36,7 @@
     "googleBody": "Touchez le lien du bas, celui qui parle de Google. Écrivez votre adresse Google, et Samsung y envoie un code.",
     "understood": "Compris",
     "tryAgain": "Réessayer",
-    "aboutBody": "Cette application de téléphone met {app} sur votre télé Samsung ou LG. Elle est gratuite et son code est ouvert. Elle n’est ni faite ni approuvée par Samsung ou LG.",
+    "aboutBody": "Cette application de téléphone met {app} sur votre télé Samsung, LG ou Hisense. Elle est gratuite et son code est ouvert. Elle n’est ni faite ni approuvée par Samsung, LG ou Hisense.",
     "ordinal1": "première",
     "ordinal2": "deuxième",
     "ordinal3": "troisième",
@@ -578,7 +578,7 @@
       "title": "On va mettre {app} sur votre télé",
       "body": "Allumez la télé et prenez sa télécommande, celle fournie avec elle. Je vous guide pas à pas, sans se presser.",
       "buttons": ["Commencer"],
-      "aloud": "Bonjour. On va mettre {app} sur votre télé Samsung ou LG. Allumez la télé et prenez sa télécommande : celle fournie avec elle, pas celle de votre box Internet. Je vous guide pas à pas, sans se presser. Quand vous voulez, touchez le grand bouton du bas : Commencer."
+      "aloud": "Bonjour. On va mettre {app} sur votre télé Samsung, LG ou Hisense. Allumez la télé et prenez sa télécommande : celle fournie avec elle, pas celle de votre box Internet. Je vous guide pas à pas, sans se presser. Quand vous voulez, touchez le grand bouton du bas : Commencer."
     },
     "whichHome": {
       "title": "À quoi ressemble votre télé ?",

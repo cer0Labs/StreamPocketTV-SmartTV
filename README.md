@@ -5,7 +5,7 @@ Una app de móvil que pone StreamPocketTV en la tele, paso a paso y sin saber de
 - **Samsung, de 2017 en adelante:** funciona.
 - **LG, de 2018 en adelante:** hecho, pero sin probar en una tele de verdad. LG borra las apps puestas así si pasan 1000 horas sin alargar el plazo: la app lo alarga sola cada vez
   que se abre.
-- **VIDAA (Hisense y otras):** el instalador ya sabe hacerlo, pero falta la app que poner en ellas. Hasta entonces, ni las busca.
+- **VIDAA (Hisense y otras):** hecho, pero sin probar en una tele de verdad. Ahí la app es una página web, y solo entra en servidores con `https`.
 
 *A phone app that installs StreamPocketTV on a Samsung TV (2017 or newer), one step at a time, for people with no technical knowledge. LG is on its way.
 [English summary below](#in-english).*

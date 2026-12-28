@@ -36,7 +36,7 @@
     "googleBody": "Tippen Sie unten auf den Link, in dem Google vorkommt. Schreiben Sie Ihre Google-Adresse, und Samsung schickt einen Code dorthin.",
     "understood": "Verstanden",
     "tryAgain": "Noch einmal versuchen",
-    "aboutBody": "Diese Handy-App bringt {app} auf Ihren Fernseher von Samsung oder LG. Sie ist kostenlos und quelloffen. Sie ist nicht von Samsung oder LG gemacht oder genehmigt.",
+    "aboutBody": "Diese Handy-App bringt {app} auf Ihren Fernseher von Samsung, LG oder Hisense. Sie ist kostenlos und quelloffen. Sie ist nicht von Samsung, LG oder Hisense gemacht oder genehmigt.",
     "ordinal1": "erste",
     "ordinal2": "zweite",
     "ordinal3": "dritte",
@@ -578,7 +578,7 @@
       "title": "Wir bringen {app} auf den Fernseher",
       "body": "Schalten Sie den Fernseher ein und nehmen Sie seine eigene Fernbedienung. Ich führe Sie Schritt für Schritt, ohne Eile.",
       "buttons": ["Anfangen"],
-      "aloud": "Guten Tag. Wir bringen {app} auf Ihren Fernseher von Samsung oder LG. Schalten Sie den Fernseher ein und nehmen Sie seine eigene Fernbedienung, nicht die von Ihrem Internet- oder Fernsehanbieter. Ich führe Sie Schritt für Schritt, ohne Eile. Wenn Sie so weit sind, tippen Sie auf den großen Knopf unten: Anfangen."
+      "aloud": "Guten Tag. Wir bringen {app} auf Ihren Fernseher von Samsung, LG oder Hisense. Schalten Sie den Fernseher ein und nehmen Sie seine eigene Fernbedienung, nicht die von Ihrem Internet- oder Fernsehanbieter. Ich führe Sie Schritt für Schritt, ohne Eile. Wenn Sie so weit sind, tippen Sie auf den großen Knopf unten: Anfangen."
     },
     "whichHome": {
       "title": "Welches Bild gleicht Ihrem Fernseher?",

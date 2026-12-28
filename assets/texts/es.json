@@ -36,7 +36,7 @@
     "googleBody": "Toca el enlace de abajo, el que habla de Google. Escribe tu correo de Google, y Samsung te manda un código a ese correo.",
     "understood": "Entendido",
     "tryAgain": "Probar otra vez",
-    "aboutBody": "Esta aplicación del móvil pone {app} en tu tele Samsung o LG. Es gratis y de código abierto. No está hecha ni aprobada por Samsung ni por LG.",
+    "aboutBody": "Esta aplicación del móvil pone {app} en tu tele Samsung, LG o Hisense. Es gratis y de código abierto. No está hecha ni aprobada por Samsung, LG ni Hisense.",
     "ordinal1": "primera",
     "ordinal2": "segunda",
     "ordinal3": "tercera",
@@ -578,7 +578,7 @@
       "title": "Vamos a poner {app} en tu tele",
       "body": "Enciende la tele y coge su mando, el que vino con ella. Yo te guío paso a paso, sin prisa.",
       "buttons": ["Empezar"],
-      "aloud": "Hola. Vamos a poner {app} en tu tele Samsung o LG. Enciende la tele y coge su mando: el que vino con ella, no el de Movistar, Orange o Vodafone. Yo te guío paso a paso, sin prisa. Cuando quieras, toca el botón grande de abajo: Empezar."
+      "aloud": "Hola. Vamos a poner {app} en tu tele Samsung, LG o Hisense. Enciende la tele y coge su mando: el que vino con ella, no el de Movistar, Orange o Vodafone. Yo te guío paso a paso, sin prisa. Cuando quieras, toca el botón grande de abajo: Empezar."
     },
     "whichHome": {
       "title": "¿A cuál se parece tu tele?",

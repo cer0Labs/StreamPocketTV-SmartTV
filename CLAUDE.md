@@ -1,8 +1,7 @@
 Instalador de StreamPocketTV en la tele: una app de móvil (Flutter; Android primero, iPhone después) que cualquiera pueda usar solo, aunque sea mayor y
 no sepa de tecnología. Eso manda sobre todo lo demás.
 
-Vale para varias marcas. Samsung funciona; LG está hecha y sin probar en una tele de verdad; VIDAA (Hisense), igual, y además
-le falta la app que poner. Sustituye a
+Vale para varias marcas. Samsung funciona; LG y VIDAA (Hisense) están hechas y sin probar en una tele de verdad. Sustituye a
 `../StreamPocketTV-samsung`, de donde viene el historial: allí no se toca nada.
 
 Los otros proyectos, al lado de este:

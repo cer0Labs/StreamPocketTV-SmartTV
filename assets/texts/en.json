@@ -36,7 +36,7 @@
     "googleBody": "Tap the link below, the one about Google. Type your Google email, and Samsung sends a code to it.",
     "understood": "Got it",
     "tryAgain": "Try again",
-    "aboutBody": "This phone app puts {app} on your Samsung or LG TV. It is free and open source. It is not made or approved by Samsung or LG.",
+    "aboutBody": "This phone app puts {app} on your Samsung, LG or Hisense TV. It is free and open source. It is not made or approved by Samsung, LG or Hisense.",
     "ordinal1": "first",
     "ordinal2": "second",
     "ordinal3": "third",
@@ -578,7 +578,7 @@
       "title": "Let’s put {app} on your TV",
       "body": "Turn on the TV and take its remote, the one it came with. I’ll guide you step by step, no hurry.",
       "buttons": ["Start"],
-      "aloud": "Hello. Let’s put {app} on your Samsung or LG TV. Turn on the TV and take its remote: the one it came with, not the one from your TV or internet company. I’ll guide you step by step, no hurry. When you like, tap the big button at the bottom: Start."
+      "aloud": "Hello. Let’s put {app} on your Samsung, LG or Hisense TV. Turn on the TV and take its remote: the one it came with, not the one from your TV or internet company. I’ll guide you step by step, no hurry. When you like, tap the big button at the bottom: Start."
     },
     "whichHome": {
       "title": "Which one looks like your TV?",

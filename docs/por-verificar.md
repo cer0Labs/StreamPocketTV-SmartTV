@@ -77,4 +77,4 @@ Está hecho leyendo cómo lo hacen otros ([teles-vidaa.md](teles-vidaa.md)). **N
 33. ¿Vuelve a entrar otro día sin otro número? ¿Y pasados treinta días?
 34. ¿Cambia su identificador en la red? ¿Las hay que no cuentan nada de sí mismas?
 
-Antes de publicar un instalador que las admita: que la bienvenida y «Sobre esta aplicación» digan también Hisense, en los ocho idiomas.
+El icono abre `https://streampocket.app/web/`: `dart run tool/bring_vidaa.dart https://streampocket.app/web/ --version 2`.

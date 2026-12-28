@@ -36,7 +36,7 @@
     "googleBody": "Tocca il collegamento in basso, quello che parla di Google. Scrivi il tuo indirizzo Google, e Samsung ci manda un codice.",
     "understood": "Ho capito",
     "tryAgain": "Riprova",
-    "aboutBody": "Questa applicazione del telefono mette {app} sulla tua TV Samsung o LG. È gratis e a codice aperto. Non è fatta né approvata da Samsung o da LG.",
+    "aboutBody": "Questa applicazione del telefono mette {app} sulla tua TV Samsung, LG o Hisense. È gratis e a codice aperto. Non è fatta né approvata da Samsung, da LG o da Hisense.",
     "ordinal1": "prima",
     "ordinal2": "seconda",
     "ordinal3": "terza",
@@ -578,7 +578,7 @@
       "title": "Mettiamo {app} sulla tua TV",
       "body": "Accendi la TV e prendi il suo telecomando, quello che era nella scatola. Ti guido io passo dopo passo, senza fretta.",
       "buttons": ["Comincia"],
-      "aloud": "Ciao. Mettiamo {app} sulla tua TV Samsung o LG. Accendi la TV e prendi il suo telecomando: quello che era nella scatola, non quello di Sky o di altri. Ti guido io passo dopo passo, senza fretta. Quando vuoi, tocca il pulsante grande in basso: Comincia."
+      "aloud": "Ciao. Mettiamo {app} sulla tua TV Samsung, LG o Hisense. Accendi la TV e prendi il suo telecomando: quello che era nella scatola, non quello di Sky o di altri. Ti guido io passo dopo passo, senza fretta. Quando vuoi, tocca il pulsante grande in basso: Comincia."
     },
     "whichHome": {
       "title": "A quale somiglia la tua TV?",
