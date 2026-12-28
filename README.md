@@ -72,7 +72,8 @@ Hay dos claves que no se suben nunca:
 
 En **cada** publicación de GitHub, aunque solo cambie el instalador, van siete ficheros:
 
-1. El APK.
+1. El APK, siempre con el nombre `StreamPocketTV-SmartTV.apk`, sin la versión: es el que descargan los botones de Samsung, LG y Hisense de
+   [streampocket.app](https://streampocket.app).
 2. `assets/tv/StreamPocketTV.wgt`, **ya firmado** por `tool/bring_app.dart`, con el nombre `StreamPocketTV-<versión>.wgt`: es lo que se descargan los
    móviles que ya tienen el instalador. Solo lo aceptan si lo firmó la misma clave que el que llevan dentro.
 3. `assets/tv/StreamPocketTV-2017.wgt`, con el nombre `StreamPocketTV-2017-<versión>.wgt`: lo mismo, para las teles de 2017 a 2021. Los dos, siempre
