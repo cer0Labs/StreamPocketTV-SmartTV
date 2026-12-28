@@ -39,6 +39,8 @@ Cómo se trabaja:
 - Cada vez que cambia la versión del instalador se publica en GitHub, en cuanto ese cambio está en `main`: los botones de streampocket.app descargan la
   última publicada, y hasta entonces dan la anterior. Cómo, en README.md, «Publicar una versión». No está hecho hasta comprobar que el enlace de la web
   descarga ese mismo APK.
+- Con cada una se suben también los paquetes de la tele a `../StreamPocketTV-SmartTV-binaries`, que es privado: de ahí los coge el Mac para compilar la
+  versión de iPhone. Si no, los compilaría con los viejos.
 
 Trampas ya encontradas:
 - En los dibujos no va ningún código ni número de ejemplo que haya que copiar de la tele: alguien copiaría el del dibujo.

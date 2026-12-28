@@ -93,6 +93,13 @@ curl -sL https://github.com/cer0Labs/StreamPocketTV-SmartTV/releases/latest/down
 sha256sum build/publicacion-<versión>/StreamPocketTV-SmartTV.apk   # tiene que salir lo mismo
 ```
 
+Y a la vez, los paquetes de la tele van al repositorio privado `StreamPocketTV-SmartTV-binaries`, que está al lado de este. En su README se cambia
+también la versión:
+
+```
+cp assets/tv/*.wgt assets/tv/*.ipk assets/tv/*.sig assets/tv/vidaa.json ../StreamPocketTV-SmartTV-binaries/tv/
+```
+
 ### Probarla sin tele
 
 ```
