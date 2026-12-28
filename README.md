@@ -35,9 +35,9 @@ La versión de Android está completa. La de iPhone usa el mismo código y compi
 
 ## Descargarla
 
-Aquí aún no hay ninguna publicación. Mientras tanto, la que solo vale para Samsung está en
-[StreamPocketTV-samsung](https://github.com/cer0Labs/StreamPocketTV-samsung/releases/latest). De los ficheros que hay, solo hace falta el APK: los que acaban en
-`.wgt` los coge la app sola.
+La última versión se descarga desde [streampocket.app](https://streampocket.app) o desde
+[las publicaciones de este repositorio](https://github.com/cer0Labs/StreamPocketTV-SmartTV/releases/latest). De los ficheros que
+hay ahí, solo hace falta el APK: los demás los coge la app sola.
 
 ## Privacidad
 
