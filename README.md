@@ -85,6 +85,14 @@ En **cada** publicación de GitHub, aunque solo cambie el instalador, van siete 
 
 Tiene que ser una publicación normal: las marcadas como «pre-release» no las ven.
 
+Se hace cada vez que cambia la versión del instalador, con el cambio ya en `main` y los siete ficheros en `build/publicacion-<versión>`:
+
+```
+gh release create v<versión> build/publicacion-<versión>/* --target main --title "<versión>" --notes "<qué cambia>"
+curl -sL https://github.com/cer0Labs/StreamPocketTV-SmartTV/releases/latest/download/StreamPocketTV-SmartTV.apk | sha256sum
+sha256sum build/publicacion-<versión>/StreamPocketTV-SmartTV.apk   # tiene que salir lo mismo
+```
+
 ### Probarla sin tele
 
 ```
