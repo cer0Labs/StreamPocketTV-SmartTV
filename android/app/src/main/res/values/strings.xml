@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Install on TV</string>
+    <!-- El nombre de la app, igual en todos los idiomas. Con el que se presenta a las teles Samsung es otro (`TvRemote.name`), y no se cambia: guardan el permiso con él. -->
+    <string name="app_name" translatable="false">StreamPocket TV - SmartTV</string>
 </resources>

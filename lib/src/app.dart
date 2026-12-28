@@ -61,7 +61,7 @@ class _InstallerAppState extends State<InstallerApp> {
   Widget build(BuildContext context) {
     final (guide, copy) = (_guide, _copy);
     return MaterialApp(
-      title: 'StreamPocketTV',
+      title: 'StreamPocket TV - SmartTV',
       debugShowCheckedModeBanner: false,
       theme: appTheme(),
       locale: copy == null ? null : Locale(copy.language),
