@@ -42,6 +42,9 @@ que no se sabe con detalle todavía:
 14. ¿Contesta `GET /api/v2/applications/StrmPocket.StreamPocketTV` si está, y 404 si no?
 15. ¿Qué pasa si se corta la wifi a medias?
 
+Que la app se actualiza sola ya se ha visto en una Samsung. Falta en las demás: con el menú abierto, abajo a la izquierda, tiene que pasar a la versión
+nueva al abrirla por segunda vez. Si sale un número detrás, dice por qué no ha podido.
+
 ## Con personas
 
 Tres o cuatro personas de más de 70 años, con su móvil y una tele que no sea la suya. Decirles solo «pon esto en la tele» y no ayudar. Apuntar
@@ -66,6 +69,7 @@ más cambiaría:
 27. ¿Cambia el identificador al alargarlo?
 28. En una de 2018 a 2021: ¿dice su versión en el saludo, y le toca su paquete (`webOS (4.4.0)` en los datos de ayuda)? ¿Va fluida la app? ¿Reproduce 4K, HDR
     y DTS? ¿Entra en un servidor de Plex con conexión segura, o hay que actualizar antes la tele?
+29. ¿Se actualiza sola, como las Samsung?
 
 ## VIDAA
 

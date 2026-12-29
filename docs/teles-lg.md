@@ -53,6 +53,9 @@ con otras no se sabe qué pasaría.
 **El paquete no va firmado.** En una Samsung, el móvil sabe que una actualización es nuestra por la firma del `.wgt`. Aquí la firma va al lado, en un
 `.ipk.sig`: SHA-512 con RSA de todo el fichero, con la clave de autor de la de Samsung. La tele ni se entera.
 
+**Se actualiza sola** desde la 0.1.5, igual que [la de Samsung](teles-samsung.md#se-actualiza-sola). Sin probar en una LG de verdad. El plazo de 1000 horas
+sigue contando igual: actualizarse no lo alarga, lo alarga la app al abrirse.
+
 ## Trampas
 
 - `dartssh2` solo firma con SHA-256. La herramienta de LG, si la tele no anuncia nada, firma con SHA-1. Se le ofrecen las dos (`LgKey.identities`).

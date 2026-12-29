@@ -110,6 +110,14 @@ Por eso la app de la tele ya viene firmada de casa para las de 2017 a 2022, y pa
   certificate».
 - Samsung les pone la fecha unos segundos por delante: «not valid yet» se arregla esperando y enviando lo mismo, no volviendo a entrar.
 
+## Se actualiza sola
+
+Desde la 0.1.5, la app busca su versión nueva mientras se usa y la estrena la próxima vez que se abre, sin pasar por el instalador. Visto en una Samsung de
+verdad el 29 de diciembre de 2026: de la 0.1.5 a la 0.1.6. Con el menú abierto, la versión sale abajo a la izquierda. A las que tienen una anterior hay que
+pasarles el instalador una vez.
+
+Los certificados no tienen que ver con esto: la tele solo los mira al instalar. Lo descargado va firmado con la clave de autor, y eso lo comprueba la app.
+
 ## Lo que contesta al instalar
 
 Dice que ha ido bien aunque no sea verdad: se lee el texto y después se mira si la app está. Y no siempre se despide: hay teles que dejan el
