@@ -11,7 +11,7 @@ Las Hisense con Google TV o Fire TV no llevan VIDAA: ahí se usa la app de Andro
 
 Nada. Una app es una **página web**, y lo que se pone en la tele es un icono que la abre. Por eso:
 
-- La página tiene que estar publicada en algún sitio. La hace `../StreamPocketTV-vidaa`.
+- La página tiene que estar publicada en algún sitio. La hace `../StreamPocketTV-teles`, en su carpeta `hisense`.
 - Se pone al día sola. Solo hay que volver a poner el icono si cambia la dirección o el dibujo.
 - La dirección no se puede cambiar sin que la persona pierda su sesión: la tele la guarda por dirección.
 

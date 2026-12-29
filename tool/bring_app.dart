@@ -3,7 +3,7 @@
 ///     dart run tool/bring_app.dart [carpeta] [--keys carpeta]
 ///
 /// Son dos paquetes, el normal y el de las teles de 2017 a 2021. Sin carpeta, los coge del proyecto de al lado, que los hace con
-/// `npm run wgt` y `npm run antiguas:wgt`. Sin la de las claves, las busca en `tizen`, junto a la
+/// `npm run paquetes`. Sin la de las claves, las busca en `tizen`, junto a la
 /// clave de Android que dice `android/key.properties`. Son cuatro ficheros que no están en el repositorio: `author.key.pem`,
 /// `author.chain.pem`, `distributor.key.pem` y `distributor.chain.pem` (en README.md se explica de dónde salen).
 ///
@@ -24,7 +24,7 @@ const _appId = 'StrmPocket.StreamPocketTV';
 
 void main(List<String> arguments) {
   final keys = keysFolder(arguments);
-  final from = pathsIn(arguments).firstOrNull ?? '../StreamPocketTV-tizen/build/sin-firmar';
+  final from = pathsIn(arguments).firstOrNull ?? '../StreamPocketTV-teles/samsung/build/sin-firmar';
   final packages = [
     for (final (name, script) in const [('StreamPocketTV.wgt', 'wgt'), ('StreamPocketTV-2017.wgt', 'antiguas:wgt')])
       (name: name, package: _bring(File('$from/$name'), script, keys)),
@@ -43,7 +43,7 @@ void main(List<String> arguments) {
 }
 
 TvPackage _bring(File from, String script, Directory keys) {
-  if (!from.existsSync()) stop('No está ${from.path}. Hazlo antes con «npm run $script» en StreamPocketTV-tizen.');
+  if (!from.existsSync()) stop('No está ${from.path}. Hazlo antes con «npm run $script -w samsung» en StreamPocketTV-teles.');
   final package = TvPackage.read(from.readAsBytesSync());
   if (package.appId != _appId) stop('Es otra app: ${package.appId}');
   if (!keys.existsSync()) return package;

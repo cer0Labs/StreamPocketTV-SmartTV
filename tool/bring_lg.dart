@@ -2,8 +2,8 @@
 ///
 ///     dart run tool/bring_lg.dart [carpeta] [--keys carpeta]
 ///
-/// Son dos paquetes, el normal y el de las teles de 2018 a 2021. Sin carpeta, los coge del proyecto de al lado, que los hace con `npm run package` y
-/// `npm run antiguas:package`: los de la versión que diga su `package.json`.
+/// Son dos paquetes, el normal y el de las teles de 2018 a 2021. Sin carpeta, los coge del proyecto de al lado, que los hace con `npm run paquetes`: los
+/// de la versión que diga su `package.json`.
 ///
 /// LG no pide ninguna firma. Se hace para el instalador: así sabe que una versión que se descargue de GitHub es nuestra. Va en un fichero aparte,
 /// con el mismo nombre y `.sig` detrás, y es de la misma clave que firma la de Samsung (`author.key.pem`, ver `bring_app.dart`). Hay que haber traído antes
@@ -19,10 +19,10 @@ import 'package:samsung_tv/samsung_tv.dart';
 import 'keys.dart';
 
 const _appId = 'com.lab0126.streampockettv';
-const _project = '../StreamPocketTV-webOS';
+const _project = '../StreamPocketTV-teles';
 
 void main(List<String> arguments) {
-  final from = pathsIn(arguments).firstOrNull ?? '$_project/build';
+  final from = pathsIn(arguments).firstOrNull ?? '$_project/lg/build';
   final name = '${_appId}_${_version()}_all.ipk';
   final packages = [
     for (final (to, path, script) in [
@@ -48,7 +48,7 @@ void main(List<String> arguments) {
 }
 
 LgPackage _read(File from, String script) {
-  if (!from.existsSync()) stop('No está ${from.path}. Hazlo antes con «npm run $script» en StreamPocketTV-webOS.');
+  if (!from.existsSync()) stop('No está ${from.path}. Hazlo antes con «npm run $script -w lg» en StreamPocketTV-teles.');
   final package = LgPackage.read(from.readAsBytesSync());
   if (package.appId != _appId) stop('Es otra app: ${package.appId}');
   if (package.version != _version()) stop('${from.path} es la versión ${package.version}, y tenía que ser la ${_version()}');

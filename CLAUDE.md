@@ -4,13 +4,11 @@ no sepa de tecnología. Eso manda sobre todo lo demás.
 Vale para varias marcas. Samsung funciona; LG y VIDAA (Hisense) están hechas y sin probar en una tele de verdad. Sustituye a
 `../StreamPocketTV-samsung`, de donde viene el historial: allí no se toca nada.
 
-Los otros proyectos, al lado de este:
-- `../StreamPocketTV-tizen` hace la app de la tele. Su `npm run wgt` y su `npm run antiguas:wgt` (teles de 2017 a 2021) dejan los dos
-  paquetes que se meten aquí con `dart run tool/bring_app.dart`. Van siempre a la vez y con la misma versión.
-- `../StreamPocketTV-webOS` hace la de LG. Su `npm run package` y su `npm run antiguas:package` (teles de 2018 a 2021) dejan en `build` los dos paquetes
-  que se meten aquí con `dart run tool/bring_lg.dart`. También van siempre a la vez y con la misma versión.
-- `../StreamPocketTV-vidaa` hace la de VIDAA, que es una página web: aquí solo se dice dónde está, con `dart run tool/bring_vidaa.dart`. Sin ese
-  dato, el instalador ni busca esas teles.
+La app de la tele se hace en un solo proyecto, al lado de este: `../StreamPocketTV-teles`, con una carpeta por marca y la misma versión en todas. Su
+`npm run paquetes` los hace todos:
+- Samsung: los dos (el normal y el de las teles de 2017 a 2021) se meten aquí con `dart run tool/bring_app.dart`.
+- LG: los dos (el normal y el de las teles de 2018 a 2021) se meten aquí, después, con `dart run tool/bring_lg.dart`.
+- VIDAA: es una página web. Aquí solo se dice dónde está, con `dart run tool/bring_vidaa.dart`. Sin ese dato, el instalador ni busca esas teles.
 - Esa app es de código cerrado y este repositorio es público: ni el `.wgt` ni el `.ipk` entran nunca en git. Sí se adjunta, ya firmado, a cada publicación de
   GitHub: cómo, en README.md, «Publicar una versión».
 
@@ -58,7 +56,7 @@ Trampas ya encontradas:
 - `flutter test` tarda: los tests de la guía van en varios ficheros para que se pasen a la vez.
 - A una LG solo se le dan las órdenes que le da la herramienta oficial: su usuario puede muy poco. La tele de mentira se comprueba con esa herramienta.
 - El `.ipk` de LG no va firmado por dentro. Su firma va en otro fichero (`.ipk.sig`) y es de la misma clave que la de Samsung: sin ella no se descarga.
-- La app de LG caduca a las 1000 horas. Se alarga sola al abrirse, con el identificador que le pasa el instalador (`lg/devMode.ts`, en su proyecto). Si no se
+- La app de LG caduca a las 1000 horas. Se alarga sola al abrirse, con el identificador que le pasa el instalador (`lg/src/devMode.ts`, en su proyecto). Si no se
   ha podido comprobar que eso funciona, se le explica a la persona el botón «EXTEND».
 - El emulador de Android pierde lo que le llega por una conexión que lleve callada tres segundos. No es un fallo de la app: se ve igual con `nc`.
 - En Windows, un puerto cerrado tarda dos segundos en contestar, y tapa tests con los tiempos mal puestos que en Linux, donde los pasa GitHub, fallan.
